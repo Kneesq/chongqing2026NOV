@@ -2626,18 +2626,24 @@ const EXPENSE_CAT_ICONS = {
   other: "📦"
 };
 
+const DEFAULT_EXCHANGE_RATE = 1.59;
+const DEFAULT_POOL_PER_PERSON_MYR = 1000;
+const DEFAULT_PEOPLE = 6;
+const STORAGE_KEY_POOL = "cq2026_pool_per_person_myr_v1";
+
 const DEFAULT_LEDGER_ENTRIES = [
   {
     id: "pre-flight",
     section: "pre",
     title: "往返机票（6人 · 海南航空 PEN ⇄ CKG）",
     amount: 8934,
-    unitAmount: 8934,
+    unitAmount: 1489,
     splitMode: "total",
     headcount: 6,
     currency: "MYR",
     category: "flight",
-    note: "6人往返机票总计（人均 RM 1,489.00）",
+    usePool: false,
+    note: "6人往返机票总计",
     photo: ""
   },
   {
@@ -2645,11 +2651,12 @@ const DEFAULT_LEDGER_ENTRIES = [
     section: "pre",
     title: "重庆住宿（湖广·富山江景美宿 6晚）",
     amount: 1968.9,
-    unitAmount: 1968.9,
+    unitAmount: 328.15,
     splitMode: "total",
     headcount: 6,
     currency: "MYR",
     category: "stay",
+    usePool: false,
     note: "三居室整套民宿 11/30–12/6（6晚总计）",
     photo: ""
   },
@@ -2663,6 +2670,7 @@ const DEFAULT_LEDGER_ENTRIES = [
     headcount: 6,
     currency: "MYR",
     category: "insurance",
+    usePool: false,
     note: "每位 RM 44.60 × 6 位",
     photo: ""
   },
@@ -2671,12 +2679,13 @@ const DEFAULT_LEDGER_ENTRIES = [
     section: "pre",
     title: "包车费用（2天1夜 · 龚滩古镇 & 武隆）",
     amount: 2531,
-    unitAmount: 2531,
+    unitAmount: 421.83,
     splitMode: "total",
     headcount: 6,
     currency: "CNY",
     category: "transport",
-    note: "12/2–12/3 两天一夜包车总计",
+    usePool: true,
+    note: "12/2–12/3 两天一夜包车总计（从公费扣除）",
     photo: ""
   },
   {
@@ -2684,21 +2693,32 @@ const DEFAULT_LEDGER_ENTRIES = [
     section: "pre",
     title: "龚滩古镇住宿（12月2日 1晚）",
     amount: 535.93,
-    unitAmount: 535.93,
+    unitAmount: 89.32,
     splitMode: "total",
     headcount: 6,
     currency: "CNY",
     category: "stay",
-    note: "12月2日龚滩古镇夜宿房费",
+    usePool: true,
+    note: "12月2日龚滩古镇夜宿房费（从公费扣除）",
     photo: ""
   }
 ];
 
 let ledgerEntriesCache = [];
+let poolPerPersonMyrCache = DEFAULT_POOL_PER_PERSON_MYR;
 let pendingReceiptDataUrl = "";
 let selectedExpenseCat = "food";
 let selectedSplitMode = "total";
+let selectedUsePool = true;
 let isSyncingCloud = false;
+
+function isEntryFromPool(entry) {
+  if (typeof entry.usePool === "boolean") return entry.usePool;
+  if (entry.section !== "pre") return true;
+  if (entry.id === "pre-charter" || entry.id === "pre-gongtan-stay") return true;
+  if (entry.currency === "CNY") return true;
+  return false;
+}
 
 function setCloudSyncStatus(state, message) {
   const bar = document.getElementById("cloudSyncBar");
@@ -2730,6 +2750,21 @@ function saveLocalLedgerCache(entries) {
   }
 }
 
+function getPoolPerPersonMyr() {
+  return Number.isFinite(poolPerPersonMyrCache) && poolPerPersonMyrCache >= 0
+    ? poolPerPersonMyrCache
+    : DEFAULT_POOL_PER_PERSON_MYR;
+}
+
+function saveLocalPoolCache(val) {
+  poolPerPersonMyrCache = Number.isFinite(val) && val >= 0 ? val : DEFAULT_POOL_PER_PERSON_MYR;
+  try {
+    localStorage.setItem(STORAGE_KEY_POOL, String(poolPerPersonMyrCache));
+  } catch {
+    // ignore
+  }
+}
+
 function formatSyncTime() {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, "0");
@@ -2755,6 +2790,19 @@ async function fetchCloudLedger({ silent = false } = {}) {
       const rateInput = document.getElementById("exchangeRateInput");
       if (rateInput && document.activeElement !== rateInput) {
         rateInput.value = String(data.rate);
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_RATE, String(data.rate));
+      } catch {
+        // ignore
+      }
+    }
+
+    if (data && Number.isFinite(Number(data.poolPerPersonMyr)) && Number(data.poolPerPersonMyr) >= 0) {
+      saveLocalPoolCache(Number(data.poolPerPersonMyr));
+      const poolInput = document.getElementById("poolPerPersonInput");
+      if (poolInput && document.activeElement !== poolInput) {
+        poolInput.value = String(poolPerPersonMyrCache);
       }
     }
 
@@ -2800,9 +2848,10 @@ async function mutateCloudLedger(mutatorFn, successToast) {
 
     const updatedEntries = mutatorFn([...latestEntries]);
     const payload = {
-      version: 1,
+      version: 2,
       rate: getExchangeRate(),
-      people: 6,
+      people: DEFAULT_PEOPLE,
+      poolPerPersonMyr: getPoolPerPersonMyr(),
       updatedAt: new Date().toISOString(),
       entries: updatedEntries
     };
@@ -2832,18 +2881,26 @@ async function mutateCloudLedger(mutatorFn, successToast) {
 function getExchangeRate() {
   const input = document.getElementById("exchangeRateInput");
   const val = parseFloat(input && input.value);
-  return Number.isFinite(val) && val > 0 ? val : 1.65;
+  return Number.isFinite(val) && val > 0 ? val : DEFAULT_EXCHANGE_RATE;
 }
 
 function formatMoney(currency, amount) {
   const n = Number(amount) || 0;
-  const formatted = n.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return currency === "MYR" ? `RM ${formatted}` : `¥ ${formatted}`;
+  const sign = n < 0 ? "-" : "";
+  const formatted = Math.abs(n).toLocaleString("zh-CN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return currency === "MYR" ? `${sign}RM ${formatted}` : `${sign}¥ ${formatted}`;
 }
 
 function renderLedger() {
   const entries = ledgerEntriesCache.length ? ledgerEntriesCache : loadLocalLedgerCache();
   const rate = getExchangeRate();
+  const people = DEFAULT_PEOPLE;
+  const poolPerPersonMyr = getPoolPerPersonMyr();
+  const poolTotalMyr = poolPerPersonMyr * people;
+  const poolTotalCny = poolTotalMyr * rate;
 
   let totalCny = 0;
   let totalMyr = 0;
@@ -2851,6 +2908,7 @@ function renderLedger() {
   let preMyr = 0;
   let dailyCny = 0;
   let dailyMyr = 0;
+  let poolSpentCny = 0;
 
   entries.forEach((e) => {
     const amt = Number(e.amount) || 0;
@@ -2863,22 +2921,75 @@ function renderLedger() {
       if (e.section === "pre") preCny += amt;
       else dailyCny += amt;
     }
+
+    if (isEntryFromPool(e) && amt > 0) {
+      poolSpentCny += e.currency === "MYR" ? amt * rate : amt;
+    }
   });
 
+  const poolRemainingCny = poolTotalCny - poolSpentCny;
+  const poolRemainingPerPersonCny = poolRemainingCny / people;
+  const poolRemainingPerPersonMyr = poolRemainingPerPersonCny / rate;
+  const poolPct = poolTotalCny > 0 ? Math.max(0, Math.min(100, (poolRemainingCny / poolTotalCny) * 100)) : 0;
+
   const combinedMyr = totalMyr + totalCny / rate;
-  const perPersonMyr = combinedMyr / 6;
+  const perPersonMyr = combinedMyr / people;
 
   const setElText = (id, txt) => {
     const el = document.getElementById(id);
     if (el) el.textContent = txt;
   };
 
+  // 更新公费卡片
+  const poolCard = document.getElementById("poolCard");
+  if (poolCard) {
+    poolCard.classList.toggle("is-over", poolRemainingCny < 0);
+  }
+  setElText("poolRemainingCny", formatMoney("CNY", poolRemainingCny));
+  if (poolRemainingCny >= 0) {
+    setElText(
+      "poolRemainingSub",
+      `人均剩余 ${formatMoney("CNY", poolRemainingPerPersonCny)} / 位（约 ${formatMoney("MYR", poolRemainingPerPersonMyr)}）`
+    );
+  } else {
+    const deficitPerPersonCny = Math.abs(poolRemainingPerPersonCny);
+    const deficitPerPersonMyr = deficitPerPersonCny / rate;
+    setElText(
+      "poolRemainingSub",
+      `⚠️ 已超出公费！每人需补 ${formatMoney("CNY", deficitPerPersonCny)}（约 ${formatMoney("MYR", deficitPerPersonMyr)}）`
+    );
+  }
+
+  const fillEl = document.getElementById("poolProgressFill");
+  if (fillEl) fillEl.style.width = `${poolPct.toFixed(1)}%`;
+
+  setElText("poolTotalCnyVal", formatMoney("CNY", poolTotalCny));
+  setElText(
+    "poolTotalMetaVal",
+    `${formatMoney("MYR", poolTotalMyr)}（${formatMoney("MYR", poolPerPersonMyr)}/位）· 人均 ${formatMoney("CNY", poolTotalCny / people)}`
+  );
+  setElText("poolSpentCnyVal", formatMoney("CNY", poolSpentCny));
+  setElText("poolSpentPerPersonVal", `人均已扣 ${formatMoney("CNY", poolSpentCny / people)} / 位`);
+  setElText("poolRateEcho", String(rate));
+
+  // 更新总账卡片（每项都显示人均）
   setElText("totalCnyVal", formatMoney("CNY", totalCny));
+  setElText("totalCnyPerPersonVal", `人均 ${formatMoney("CNY", totalCny / people)} / 位`);
   setElText("totalMyrVal", formatMoney("MYR", totalMyr));
+  setElText("totalMyrPerPersonVal", `人均 ${formatMoney("MYR", totalMyr / people)} / 位`);
   setElText("totalCombinedVal", formatMoney("MYR", combinedMyr));
-  setElText("totalPerPersonVal", `6 人人均约 ${formatMoney("MYR", perPersonMyr)}`);
-  setElText("preTripSubStat", `¥${preCny.toFixed(0)} / RM${preMyr.toFixed(0)}`);
-  setElText("dailySubStat", `¥${dailyCny.toFixed(0)} / RM${dailyMyr.toFixed(0)}`);
+  setElText(
+    "totalPerPersonVal",
+    `${people} 人人均约 ${formatMoney("MYR", perPersonMyr)}（约 ${formatMoney("CNY", perPersonMyr * rate)}）`
+  );
+  setElText(
+    "preTripSubStat",
+    `¥${preCny.toFixed(0)}(人均¥${(preCny / people).toFixed(0)}) / RM${preMyr.toFixed(0)}(人均RM${(preMyr / people).toFixed(0)})`
+  );
+  setElText(
+    "dailySubStat",
+    `¥${dailyCny.toFixed(0)}(人均¥${(dailyCny / people).toFixed(0)}) / RM${dailyMyr.toFixed(0)}(人均RM${(dailyMyr / people).toFixed(0)})`
+  );
 
   const container = document.getElementById("ledgerSections");
   if (!container) return;
@@ -2887,37 +2998,48 @@ function renderLedger() {
     const list = entries.filter((e) => e.section === group.id);
     let gCny = 0;
     let gMyr = 0;
+    let gPoolCny = 0;
     list.forEach((e) => {
-      if (e.currency === "MYR") gMyr += Number(e.amount) || 0;
-      else gCny += Number(e.amount) || 0;
+      const amt = Number(e.amount) || 0;
+      if (e.currency === "MYR") gMyr += amt;
+      else gCny += amt;
+      if (isEntryFromPool(e) && amt > 0) {
+        gPoolCny += e.currency === "MYR" ? amt * rate : amt;
+      }
     });
 
     const subParts = [];
-    if (gCny > 0) subParts.push(formatMoney("CNY", gCny));
-    if (gMyr > 0) subParts.push(formatMoney("MYR", gMyr));
-    const subText = subParts.length ? `小计：${subParts.join(" + ")}` : "暂无已填金额";
+    if (gCny > 0) subParts.push(`${formatMoney("CNY", gCny)}（人均 ${formatMoney("CNY", gCny / people)}）`);
+    if (gMyr > 0) subParts.push(`${formatMoney("MYR", gMyr)}（人均 ${formatMoney("MYR", gMyr / people)}）`);
+    const poolPart = gPoolCny > 0 ? ` · 扣公费 ${formatMoney("CNY", gPoolCny)}` : "";
+    const subText = subParts.length ? `小计：${subParts.join(" + ")}${poolPart}` : "暂无已填金额";
 
     const itemsHtml = list.length
       ? list
           .map((item) => {
             const amt = Number(item.amount) || 0;
+            const hc = Math.max(1, Number(item.headcount) || people);
+            const perHead =
+              item.splitMode === "per_person" && Number(item.unitAmount) > 0
+                ? Number(item.unitAmount)
+                : amt / hc;
+            const fromPool = isEntryFromPool(item);
             const icon = EXPENSE_CAT_ICONS[item.category] || "📦";
             const photoBtn = item.photo
               ? `<button type="button" class="expense-thumb-btn" data-view-photo="${item.id}" title="点击查看账单照片"><img src="${item.photo}" alt="账单照片" /></button>`
               : "";
 
-            let splitBadge = "";
+            let badgesHtml = "";
             if (amt > 0) {
-              if (item.splitMode === "per_person" && Number(item.unitAmount) > 0) {
-                const hc = Number(item.headcount) || 6;
-                splitBadge = `<span class="expense-split-badge">${formatMoney(item.currency, item.unitAmount)}/位 × ${hc}人</span>`;
-              } else {
-                splitBadge = `<span class="expense-split-badge">整笔总数</span>`;
-              }
+              const perPersonTag = `<span class="expense-split-badge">人均 ${formatMoney(item.currency, perHead)}/位（${hc}人）</span>`;
+              const poolTag = fromPool
+                ? `<span class="expense-pool-badge is-pool">🏦 扣公费${item.currency === "MYR" ? ` ${formatMoney("CNY", amt * rate)}` : ""}</span>`
+                : `<span class="expense-pool-badge is-self">👤 各自另付</span>`;
+              badgesHtml = `<div class="expense-badges-row">${perPersonTag}${poolTag}</div>`;
             }
 
             return `
-              <div class="expense-item">
+              <div class="expense-item ${fromPool ? "is-from-pool" : ""}">
                 <div class="expense-left">
                   <span class="expense-cat-icon" aria-hidden="true">${icon}</span>
                   <div class="expense-info">
@@ -2931,7 +3053,7 @@ function renderLedger() {
                     <span class="expense-amount ${amt === 0 ? "is-zero" : ""}">
                       ${amt === 0 ? "待填金额" : formatMoney(item.currency, amt)}
                     </span>
-                    ${splitBadge}
+                    ${badgesHtml}
                   </div>
                   <button type="button" class="expense-op-btn" data-edit-exp="${item.id}">编辑</button>
                   <button type="button" class="expense-op-btn is-del" data-del-exp="${item.id}">删</button>
@@ -2940,7 +3062,7 @@ function renderLedger() {
             `;
           })
           .join("")
-      : `<p class="ledger-empty">当天还没有记账，点右上角「＋ 加入开销」或「📷 拍照记账」即可上传共享</p>`;
+      : `<p class="ledger-empty">当天还没有记账，点右上角「＋ 加入开销」或「📷 拍照记账」（默认自动扣公费）</p>`;
 
     return `
       <section class="ledger-group ${group.isPre ? "is-pre" : ""}">
@@ -3003,31 +3125,40 @@ function setSelectedExpenseCat(cat) {
   });
 }
 
+function updatePoolModeUI() {
+  document.querySelectorAll("#poolModeToggle .pool-mode-btn").forEach((btn) => {
+    const isPoolBtn = btn.dataset.pool === "true";
+    btn.classList.toggle("is-active", isPoolBtn === selectedUsePool);
+  });
+}
+
 function updateSplitModeUI() {
   document.querySelectorAll("#splitModeToggle .split-mode-btn").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.split === selectedSplitMode);
   });
 
   const labelEl = document.getElementById("expenseAmountLabel");
-  const perBox = document.getElementById("perPersonBox");
   const amtInput = document.getElementById("expenseAmountInput");
   const hcInput = document.getElementById("expenseHeadcountInput");
   const currSelect = document.getElementById("expenseCurrencySelect");
   const preview = document.getElementById("perPersonPreview");
 
+  const val = parseFloat(amtInput && amtInput.value) || 0;
+  const hc = Math.max(1, parseInt(hcInput && hcInput.value, 10) || DEFAULT_PEOPLE);
+  const curr = (currSelect && currSelect.value) || "CNY";
+
   if (selectedSplitMode === "per_person") {
     if (labelEl) labelEl.textContent = "每位金额";
-    if (perBox) perBox.hidden = false;
-    const unit = parseFloat(amtInput && amtInput.value) || 0;
-    const hc = Math.max(1, parseInt(hcInput && hcInput.value, 10) || 6);
-    const curr = (currSelect && currSelect.value) || "CNY";
-    const total = unit * hc;
+    const total = val * hc;
     if (preview) {
-      preview.textContent = `自动折算总金额：${formatMoney(curr, total)}（${formatMoney(curr, unit)} × ${hc} 位）`;
+      preview.textContent = `总金额：${formatMoney(curr, total)}（人均 ${formatMoney(curr, val)} × ${hc} 位）`;
     }
   } else {
     if (labelEl) labelEl.textContent = "总金额";
-    if (perBox) perBox.hidden = true;
+    const perHead = val / hc;
+    if (preview) {
+      preview.textContent = `分摊 ${hc} 位 · 人均：${formatMoney(curr, perHead)} / 位`;
+    }
   }
 }
 
@@ -3065,7 +3196,8 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
     nameInput.value = entry.title;
     currSelect.value = entry.currency || "CNY";
     selectedSplitMode = entry.splitMode === "per_person" ? "per_person" : "total";
-    hcInput.value = String(entry.headcount || 6);
+    selectedUsePool = isEntryFromPool(entry);
+    hcInput.value = String(entry.headcount || DEFAULT_PEOPLE);
     if (selectedSplitMode === "per_person") {
       amtInput.value = entry.unitAmount ? String(entry.unitAmount) : "";
     } else {
@@ -3079,15 +3211,18 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
     idInput.value = "";
     secSelect.value = section;
     nameInput.value = "";
-    currSelect.value = section === "pre" ? "MYR" : "CNY";
+    // 之后的门票、每天每餐开销默认以人民币并从公费扣除
+    currSelect.value = "CNY";
     selectedSplitMode = "total";
-    hcInput.value = "6";
+    selectedUsePool = true;
+    hcInput.value = String(DEFAULT_PEOPLE);
     amtInput.value = "";
     noteInput.value = "";
-    setSelectedExpenseCat(section === "pre" ? "other" : "food");
+    setSelectedExpenseCat(section === "pre" ? "ticket" : "food");
     updateReceiptPreview("");
   }
 
+  updatePoolModeUI();
   updateSplitModeUI();
   modal.hidden = false;
 
@@ -3165,31 +3300,45 @@ function closeLightbox() {
 function exportLedgerSummary() {
   const entries = ledgerEntriesCache.length ? ledgerEntriesCache : loadLocalLedgerCache();
   const rate = getExchangeRate();
+  const people = DEFAULT_PEOPLE;
+  const poolTotalMyr = getPoolPerPersonMyr() * people;
+  const poolTotalCny = poolTotalMyr * rate;
+
   let totalCny = 0;
   let totalMyr = 0;
+  let poolSpentCny = 0;
 
-  const lines = ["【重庆临时之旅 · 共享账单汇总】"];
+  const lines = ["【重庆临时之旅 · 共享账本与公费汇总】"];
   LEDGER_GROUPS.forEach((group) => {
     const list = entries.filter((e) => e.section === group.id && (Number(e.amount) || 0) > 0);
     if (!list.length) return;
     lines.push(`\n${group.title}`);
     list.forEach((it) => {
       const amt = Number(it.amount) || 0;
+      const hc = Math.max(1, Number(it.headcount) || people);
+      const perHead = amt / hc;
       if (it.currency === "MYR") totalMyr += amt;
       else totalCny += amt;
-      const splitPart =
-        it.splitMode === "per_person" && Number(it.unitAmount) > 0
-          ? ` [${formatMoney(it.currency, it.unitAmount)}/位 × ${it.headcount || 6}人]`
-          : "";
+      const fromPool = isEntryFromPool(it);
+      if (fromPool) poolSpentCny += it.currency === "MYR" ? amt * rate : amt;
+      const poolFlag = fromPool ? " [扣公费]" : "";
       const notePart = it.note ? `（${it.note}）` : "";
-      lines.push(`- ${it.title}：${formatMoney(it.currency, amt)}${splitPart}${notePart}`);
+      lines.push(
+        `- ${it.title}：${formatMoney(it.currency, amt)}（人均 ${formatMoney(it.currency, perHead)}）${poolFlag}${notePart}`
+      );
     });
   });
 
+  const poolRemain = poolTotalCny - poolSpentCny;
   const combinedMyr = totalMyr + totalCny / rate;
-  lines.push(`\n人民币合计：${formatMoney("CNY", totalCny)}`);
-  lines.push(`马币合计：${formatMoney("MYR", totalMyr)}`);
-  lines.push(`按 1 RM = ${rate} ¥ 折合约：${formatMoney("MYR", combinedMyr)}（6人均约 ${formatMoney("MYR", combinedMyr / 6)}）`);
+
+  lines.push(`\n🏦 公费账户（${formatMoney("MYR", poolTotalMyr)} × ${rate} = ${formatMoney("CNY", poolTotalCny)}）`);
+  lines.push(`- 公费已扣：${formatMoney("CNY", poolSpentCny)}（人均 ${formatMoney("CNY", poolSpentCny / people)}）`);
+  lines.push(`- 公费剩余：${formatMoney("CNY", poolRemain)}（人均 ${formatMoney("CNY", poolRemain / people)}）`);
+  lines.push(`\n💰 全程总计`);
+  lines.push(`- 人民币支出：${formatMoney("CNY", totalCny)}（人均 ${formatMoney("CNY", totalCny / people)}）`);
+  lines.push(`- 马币支出：${formatMoney("MYR", totalMyr)}（人均 ${formatMoney("MYR", totalMyr / people)}）`);
+  lines.push(`- 折合总计：${formatMoney("MYR", combinedMyr)}（${people}人均约 ${formatMoney("MYR", combinedMyr / people)}）`);
 
   copyText(lines.join("\n"));
 }
@@ -3197,10 +3346,15 @@ function exportLedgerSummary() {
 function initLedger() {
   ledgerEntriesCache = loadLocalLedgerCache();
 
+  const savedPool = parseFloat(localStorage.getItem(STORAGE_KEY_POOL));
+  if (Number.isFinite(savedPool) && savedPool >= 0) {
+    poolPerPersonMyrCache = savedPool;
+  }
+
   const rateInput = document.getElementById("exchangeRateInput");
   if (rateInput) {
     const savedRate = localStorage.getItem(STORAGE_KEY_RATE);
-    if (savedRate) rateInput.value = savedRate;
+    rateInput.value = savedRate || String(DEFAULT_EXCHANGE_RATE);
     rateInput.addEventListener("change", () => {
       try {
         localStorage.setItem(STORAGE_KEY_RATE, rateInput.value);
@@ -3208,9 +3362,58 @@ function initLedger() {
         // ignore
       }
       renderLedger();
-      mutateCloudLedger((list) => list, "参考汇率已同步云端");
+      mutateCloudLedger((list) => list, "汇率已同步云端 ✓");
     });
   }
+
+  // 公费入金编辑区
+  const togglePoolBtn = document.getElementById("togglePoolEditBtn");
+  const poolEditBox = document.getElementById("poolEditBox");
+  const poolInput = document.getElementById("poolPerPersonInput");
+  const poolPreview = document.getElementById("poolEditTotalPreview");
+  const savePoolBtn = document.getElementById("savePoolConfigBtn");
+
+  const syncPoolEditPreview = () => {
+    const val = parseFloat(poolInput && poolInput.value) || 0;
+    if (poolPreview) poolPreview.textContent = formatMoney("MYR", val * DEFAULT_PEOPLE);
+  };
+
+  if (poolInput) {
+    poolInput.value = String(getPoolPerPersonMyr());
+    syncPoolEditPreview();
+    poolInput.addEventListener("input", syncPoolEditPreview);
+  }
+
+  if (togglePoolBtn && poolEditBox) {
+    togglePoolBtn.addEventListener("click", () => {
+      poolEditBox.hidden = !poolEditBox.hidden;
+      if (!poolEditBox.hidden && poolInput) {
+        poolInput.value = String(getPoolPerPersonMyr());
+        syncPoolEditPreview();
+      }
+    });
+  }
+
+  if (savePoolBtn && poolInput) {
+    savePoolBtn.addEventListener("click", async () => {
+      const val = parseFloat(poolInput.value);
+      if (!Number.isFinite(val) || val < 0) {
+        showToast("请输入有效的每人公费金额");
+        return;
+      }
+      saveLocalPoolCache(val);
+      renderLedger();
+      const ok = await mutateCloudLedger((list) => list, "公费总额已更新并同步云端 ✓");
+      if (ok && poolEditBox) poolEditBox.hidden = true;
+    });
+  }
+
+  document.querySelectorAll("#poolModeToggle .pool-mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedUsePool = btn.dataset.pool === "true";
+      updatePoolModeUI();
+    });
+  });
 
   document.querySelectorAll("#splitModeToggle .split-mode-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -3257,7 +3460,7 @@ function initLedger() {
       const title = document.getElementById("expenseTitleInput").value.trim();
       const currency = document.getElementById("expenseCurrencySelect").value;
       const rawAmount = parseFloat(document.getElementById("expenseAmountInput").value);
-      const headcount = Math.max(1, parseInt(document.getElementById("expenseHeadcountInput").value, 10) || 6);
+      const headcount = Math.max(1, parseInt(document.getElementById("expenseHeadcountInput").value, 10) || DEFAULT_PEOPLE);
       const note = document.getElementById("expenseNoteInput").value.trim();
 
       if (!title || !Number.isFinite(rawAmount) || rawAmount < 0) {
@@ -3270,16 +3473,22 @@ function initLedger() {
           ? Math.round(rawAmount * headcount * 100) / 100
           : Math.round(rawAmount * 100) / 100;
 
+      const unitAmount =
+        selectedSplitMode === "per_person"
+          ? Math.round(rawAmount * 100) / 100
+          : Math.round((totalAmount / headcount) * 100) / 100;
+
       const record = {
         id: id || `exp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         section,
         title,
         amount: totalAmount,
-        unitAmount: selectedSplitMode === "per_person" ? rawAmount : totalAmount,
+        unitAmount,
         splitMode: selectedSplitMode,
         headcount,
         currency,
         category: selectedExpenseCat,
+        usePool: selectedUsePool,
         note,
         photo: pendingReceiptDataUrl
       };
@@ -3329,7 +3538,6 @@ function initLedger() {
   renderLedger();
   fetchCloudLedger({ silent: false });
 
-  // 查看账本页面时每 30 秒静默刷新一次，方便大家看到彼此的新增记录
   setInterval(() => {
     if (currentMainTab === "ledger" && !isSyncingCloud) {
       fetchCloudLedger({ silent: true });

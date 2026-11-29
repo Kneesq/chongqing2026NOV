@@ -429,21 +429,70 @@
           <span id="cloudSyncText">☁️ 正在连接云端共享账本...</span>
         </div>
 
-        <!-- 总账概览 -->
+        <!-- 🏦 旅游公费账户卡片（以人民币显示） -->
+        <div class="pool-card" id="poolCard">
+          <div class="pool-card-head">
+            <div>
+              <span class="pool-kicker">SHARED PUBLIC FUND · CNY</span>
+              <h3 class="pool-title">🏦 旅游公费账户（人民币）</h3>
+            </div>
+            <button type="button" class="pool-edit-btn" id="togglePoolEditBtn">✏️ 调整公费</button>
+          </div>
+
+          <!-- 可折叠公费入金调整区 -->
+          <div class="pool-edit-box" id="poolEditBox" hidden>
+            <div class="pool-edit-row">
+              <label for="poolPerPersonInput">每人交公费 (RM)：</label>
+              <input type="number" id="poolPerPersonInput" class="headcount-input" step="50" min="0" value="1000" />
+              <span>× 6 位 = <strong id="poolEditTotalPreview">RM 6,000.00</strong></span>
+            </div>
+            <div class="pool-edit-actions">
+              <button type="button" class="copy-btn amap-btn-sm" id="savePoolConfigBtn">☁️ 保存公费并同步云端</button>
+            </div>
+          </div>
+
+          <div class="pool-balance-hero">
+            <div class="pool-balance-label">当前公费剩余（人民币）</div>
+            <div class="pool-balance-val" id="poolRemainingCny">¥ 0.00</div>
+            <div class="pool-balance-sub" id="poolRemainingSub">人均剩余 ¥ 0.00 / 位（约 RM 0.00）</div>
+          </div>
+
+          <div class="pool-progress-track" aria-hidden="true">
+            <div class="pool-progress-fill" id="poolProgressFill" style="width: 100%"></div>
+          </div>
+
+          <div class="pool-stats-grid">
+            <div class="pool-stat-item">
+              <span class="pool-stat-label">公费总存入</span>
+              <strong class="pool-stat-val" id="poolTotalCnyVal">¥ 9,540.00</strong>
+              <span class="pool-stat-sub" id="poolTotalMetaVal">RM 6,000（RM 1,000/位）· 人均 ¥ 1,590.00</span>
+            </div>
+            <div class="pool-stat-item is-spent">
+              <span class="pool-stat-label">公费已扣除</span>
+              <strong class="pool-stat-val" id="poolSpentCnyVal">¥ 0.00</strong>
+              <span class="pool-stat-sub" id="poolSpentPerPersonVal">人均已扣 ¥ 0.00 / 位</span>
+            </div>
+          </div>
+          <p class="pool-note">💡 包车、龚滩古镇住宿、之后加入的门票以及每天每餐开销均自动从公费扣除（以 1 RM = <strong id="poolRateEcho">1.59</strong> ¥ 换算）。</p>
+        </div>
+
+        <!-- 总账概览（全部显示人均） -->
         <div class="ledger-summary-card" id="ledgerSummaryCard">
           <div class="ledger-totals-grid">
             <div class="ledger-total-box is-cny">
-              <span class="ledger-total-label">人民币支出 (CNY)</span>
+              <span class="ledger-total-label">人民币总支出 (CNY)</span>
               <strong class="ledger-total-amount" id="totalCnyVal">¥ 0.00</strong>
+              <span class="ledger-total-sub" id="totalCnyPerPersonVal">人均 ¥ 0.00 / 位</span>
             </div>
             <div class="ledger-total-box is-myr">
-              <span class="ledger-total-label">马币支出 (MYR)</span>
+              <span class="ledger-total-label">马币总支出 (MYR)</span>
               <strong class="ledger-total-amount" id="totalMyrVal">RM 0.00</strong>
+              <span class="ledger-total-sub" id="totalMyrPerPersonVal">人均 RM 0.00 / 位</span>
             </div>
             <div class="ledger-total-box is-combined">
-              <span class="ledger-total-label">合计约合（按参考汇率）</span>
+              <span class="ledger-total-label">全程总花费约合</span>
               <strong class="ledger-total-amount" id="totalCombinedVal">RM 0.00</strong>
-              <span class="ledger-total-sub" id="totalPerPersonVal">6 人人均约 RM 0.00</span>
+              <span class="ledger-total-sub" id="totalPerPersonVal">6 人人均约 RM 0.00 / 位</span>
             </div>
           </div>
 
@@ -455,8 +504,8 @@
               每日开销小计：<strong id="dailySubStat">¥0 / RM0</strong>
             </div>
             <label class="rate-inline-box">
-              <span>参考汇率 1 RM ≈</span>
-              <input type="number" id="exchangeRateInput" class="rate-input" step="0.01" min="0.1" value="1.65" />
+              <span>汇率 1 RM =</span>
+              <input type="number" id="exchangeRateInput" class="rate-input" step="0.01" min="0.1" value="1.59" />
               <span>¥</span>
             </label>
           </div>
@@ -512,7 +561,7 @@
         <div class="form-row">
           <label for="expenseSectionSelect" class="form-label">记在哪一栏</label>
           <select id="expenseSectionSelect" class="form-control">
-            <option value="pre">出发前费用（航班/住宿/保险等）</option>
+            <option value="pre">出发前费用（航班/住宿/保险/包车/门票等）</option>
             <option value="day0">出发日 · 11月29日（周日）海口转机</option>
             <option value="day1">Day 1 · 11月30日（周一）</option>
             <option value="day2">Day 2 · 12月1日（周二）</option>
@@ -526,7 +575,16 @@
 
         <div class="form-row">
           <label for="expenseTitleInput" class="form-label">消费项目</label>
-          <input type="text" id="expenseTitleInput" class="form-control" placeholder="例如：德福火锅、包车费、往返机票" required maxlength="50" />
+          <input type="text" id="expenseTitleInput" class="form-control" placeholder="例如：德福火锅、景点门票、包车费" required maxlength="50" />
+        </div>
+
+        <!-- 扣款来源：公费扣除 vs 各自另付 -->
+        <div class="form-row">
+          <label class="form-label">扣款方式</label>
+          <div class="split-mode-toggle" id="poolModeToggle" role="group" aria-label="选择是否从公费扣除">
+            <button type="button" class="pool-mode-btn is-active" data-pool="true">🏦 从公费扣除</button>
+            <button type="button" class="pool-mode-btn" data-pool="false">👤 各自另付（不扣公费）</button>
+          </div>
         </div>
 
         <!-- 计费方式：总数 vs 每位 -->
@@ -552,14 +610,14 @@
           </div>
         </div>
 
-        <!-- 选择「每位金额」时显示人数与实时合计 -->
-        <div class="per-person-box" id="perPersonBox" hidden>
+        <!-- 人数与实时人均/总金额预览（始终可见，方便看人均） -->
+        <div class="per-person-box" id="perPersonBox">
           <div class="per-person-row">
-            <label for="expenseHeadcountInput" class="per-person-label">计算人数：</label>
+            <label for="expenseHeadcountInput" class="per-person-label">分摊人数：</label>
             <input type="number" id="expenseHeadcountInput" class="headcount-input" min="1" max="30" step="1" value="6" />
             <span>位</span>
           </div>
-          <div class="per-person-preview" id="perPersonPreview">自动折算总金额：¥ 0.00</div>
+          <div class="per-person-preview" id="perPersonPreview">人均：¥ 0.00 / 位</div>
         </div>
 
         <div class="form-row">

@@ -3908,3 +3908,234 @@ input {
   color: rgba(255, 245, 210, 0.92);
   line-height: 1.15;
 }
+
+/* ==========================================================================
+   旅游公费账户卡片（人民币余额）& 全项目人均/公费徽章
+   ========================================================================== */
+.pool-card {
+  background: linear-gradient(155deg, #1f5f42 0%, #2b7a56 58%, #348a62 100%);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 20px 18px;
+  box-shadow: 0 10px 26px rgba(31, 95, 66, 0.24);
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pool-card.is-over {
+  background: linear-gradient(155deg, #a62b17 0%, #c83e26 100%);
+  box-shadow: 0 10px 26px rgba(166, 43, 23, 0.28);
+}
+
+.pool-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pool-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 2px;
+}
+
+.pool-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.pool-edit-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.pool-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.pool-edit-box {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink-primary);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pool-edit-box[hidden] {
+  display: none !important;
+}
+
+.pool-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.pool-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pool-balance-hero {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.pool-balance-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.pool-balance-val {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 4px 0;
+  letter-spacing: -0.01em;
+}
+
+.pool-balance-sub {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #fff3c4;
+}
+
+.pool-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.pool-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #ffe082, #8ce99a);
+  transition: width 0.3s ease;
+}
+
+.pool-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .pool-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pool-stat-item {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pool-stat-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pool-stat-val {
+  font-size: 1.24rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.pool-stat-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.pool-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 弹窗扣款方式切换按钮 */
+.pool-mode-btn {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  font-weight: 900;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.pool-mode-btn.is-active {
+  background: var(--accent-sage);
+  border-color: var(--accent-sage-dark);
+  color: #ffffff;
+}
+
+/* 每笔账单下方的 人均 + 扣公费 徽章行 */
+.expense-item.is-from-pool {
+  border-left: 5px solid var(--accent-sage);
+}
+
+.expense-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.expense-pool-badge {
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.expense-pool-badge.is-pool {
+  background: var(--bg-soft-sage);
+  color: var(--accent-sage-dark);
+  border: 1px solid #a9d9b7;
+}
+
+.expense-pool-badge.is-self {
+  background: #f5efe6;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-soft);
+}
