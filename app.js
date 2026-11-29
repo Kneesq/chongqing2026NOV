@@ -917,7 +917,7 @@ let activeDayMap = null;
 const DEFAULT_ARRIVAL_DATE = "2026-11-30";
 const STORAGE_KEY_CHECKS = "cq2026_reservation_checks_v1";
 const STORAGE_KEY_DATE = "cq2026_departure_date_v2";
-const STORAGE_KEY_FONT = "cq2026_font_scale_v1";
+const STORAGE_KEY_FONT = "cq2026_font_scale_v2";
 
 function loadCheckedMap() {
   try {
@@ -1009,28 +1009,33 @@ function computeBookingDate(departureStr, visitDayIndex, advanceDays) {
    字号切换初始化
    ========================================================================== */
 function initFontScale() {
-  const saved = localStorage.getItem(STORAGE_KEY_FONT) || "normal";
+  const validScales = ["large", "medium", "small"];
+  const rawSaved = localStorage.getItem(STORAGE_KEY_FONT);
+  const saved = validScales.includes(rawSaved) ? rawSaved : "large";
   applyFontScale(saved);
 
   document.querySelectorAll(".font-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const scale = btn.dataset.scale;
+      const scale = validScales.includes(btn.dataset.scale) ? btn.dataset.scale : "large";
       applyFontScale(scale);
       try {
         localStorage.setItem(STORAGE_KEY_FONT, scale);
       } catch {
         // ignore
       }
-      const names = { normal: "大字模式", large: "超大字模式", xlarge: "特大字模式" };
-      showToast(`已切换为：${names[scale] || "大字模式"}`);
+      const names = { large: "大字号", medium: "中字号", small: "小字号" };
+      showToast(`已切换为：${names[scale] || "大字号"}`);
     });
   });
 }
 
 function applyFontScale(scale) {
+  document.documentElement.setAttribute("data-font-scale", scale);
   document.body.setAttribute("data-font-scale", scale);
   document.querySelectorAll(".font-btn").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.scale === scale);
+    const isActive = btn.dataset.scale === scale;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-pressed", isActive ? "true" : "false");
   });
 }
 

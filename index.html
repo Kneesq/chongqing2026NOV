@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-font-scale="large">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,7 +15,7 @@
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-font-scale="normal">
+<body data-font-scale="large">
   <!-- 顶部栏：左侧「重庆」Logo + 「重庆临时之旅」+ 当前所在栏目，右侧紧邻字号切换 -->
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -27,9 +27,9 @@
 
       <div class="font-control" role="group" aria-label="字号大小切换">
         <span class="font-control-label">字号</span>
-        <button type="button" class="font-btn is-active" data-scale="normal" id="fontNormalBtn">大字</button>
-        <button type="button" class="font-btn" data-scale="large" id="fontLargeBtn">超大</button>
-        <button type="button" class="font-btn" data-scale="xlarge" id="fontXlargeBtn">特大</button>
+        <button type="button" class="font-btn is-active" data-scale="large" id="fontLargeBtn" aria-pressed="true">大</button>
+        <button type="button" class="font-btn" data-scale="medium" id="fontMediumBtn" aria-pressed="false">中</button>
+        <button type="button" class="font-btn" data-scale="small" id="fontSmallBtn" aria-pressed="false">小</button>
       </div>
     </div>
   </header>
