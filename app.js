@@ -102,8 +102,8 @@ const ITINERARY_DAYS = [
   {
     day: 1,
     dateLabel: "11月30日（周一）",
-    shortTitle: "抵达与经典夜景",
-    title: "Day 1｜抵达山城与经典夜景",
+    shortTitle: "解放碑与洪崖洞",
+    title: "Day 1｜抵达山城 · 解放碑与洪崖洞夜景",
     route: ["14:15 抵达江北机场 T3", "湖广·富山江景美宿入住", "解放碑", "白象居", "洪崖洞夜景", "江滩公园看全景"],
     driverPins: [
       {
@@ -145,7 +145,7 @@ const ITINERARY_DAYS = [
       {
         time: "傍晚",
         title: "解放碑 & 白象居",
-        desc: "在「八一广场」下车打卡解放碑与八一好吃街；随后乘车至「白象居3号楼」拍索道穿楼经典机位。",
+        desc: "在「八一广场」下车打卡解放碑与八一好吃街；随后顺路到「白象居3号楼」拍索道穿楼经典机位。",
         tags: [{ text: "免费免预约", type: "free" }],
         metro: {
           title: "周边地铁站参考",
@@ -165,7 +165,7 @@ const ITINERARY_DAYS = [
           title: "洪崖洞 ➔ 江滩公园（晚高峰强烈推荐搭地铁过江！）",
           detail: "千厮门大桥晚高峰极易堵车！推荐在 <strong>小什字站</strong> 乘 <span class=\"line-chip line-6\">6号线</span> 坐 <strong>1 站</strong> 至 <strong>大剧院站</strong>（2号/3号口出，3 分钟过江直达江滩公园看洪崖洞全景）；看完再坐 <span class=\"line-chip line-6\">6号线</span> 1 站回 <strong>小什字站</strong> 步行 5 分钟回民宿！"
         },
-        tip: "避坑提醒：洪崖洞所有电梯和通道均免费，无需进景区挤电梯，也不要相信收费快速通道。"
+        tip: "避坑提醒：洪崖洞所有电梯和通道均免费，无需进景区挤电梯，也不要相信收费快速通道。今晚记得预约明日三峡博物馆！"
       }
     ],
     dining: {
@@ -205,108 +205,106 @@ const ITINERARY_DAYS = [
   {
     day: 2,
     dateLabel: "12月1日（周二）",
-    shortTitle: "古建索道与南岸",
-    title: "Day 2｜巴渝古建、跨江索道与南岸江景",
-    route: ["湖广会馆", "长江索道（过江）", "下浩里", "龙门浩老街", "弹子石老街／钟楼广场夜景"],
+    shortTitle: "三峡博物馆与李子坝",
+    title: "Day 2｜三峡博物馆、人民大礼堂与轻轨穿楼",
+    route: ["三峡博物馆", "人民大礼堂", "2号线江景单轨 ➔ 李子坝轻轨穿楼", "鹅岭公园（瞰胜楼）", "山城步道（由上往下漫步）"],
     driverPins: [
       {
-        spot: "湖广会馆",
-        pin: "湖广会馆东门",
-        mapQuery: "湖广会馆东门",
-        reason: "直接进古建筑群正门，避免绕外围马路（就在我们民宿附近）。"
+        spot: "三峡博物馆 & 人民大礼堂",
+        pin: "重庆中国三峡博物馆",
+        mapQuery: "重庆中国三峡博物馆",
+        reason: "上午人少安静，馆内平缓有直梯；走出正门即人民广场，对面就是红墙绿瓦的人民大礼堂。"
       },
       {
-        spot: "长江索道",
-        pin: "长江索道南站",
-        mapQuery: "长江索道南站",
-        reason: "风景好且排队人数比北站少一半，建议只买单程。"
+        spot: "李子坝轻轨穿楼",
+        pin: "李子坝观景台",
+        mapQuery: "李子坝观景台",
+        reason: "在马路下层，才是拍轻轨列车穿楼的最佳机位，旁边就是李子坝梁山鸡。"
       },
       {
-        spot: "下浩里／龙门浩老街",
-        pin: "上新街1号口",
-        mapQuery: "上新街地铁站1号口",
-        reason: "从上往下逛不废腿，园内览月台旁、比利时大使馆旧址旁、福门天桥等处设有便民直梯和扶梯。"
+        spot: "鹅岭公园（瞰胜楼）",
+        pin: "鹅岭公园正门",
+        mapQuery: "鹅岭公园",
+        reason: "就在李子坝上方不远，登瞰胜楼可 360° 俯瞰长江与嘉陵江两江全景。"
       },
       {
-        spot: "弹子石老街",
-        pin: "弹子石广场观景台",
-        mapQuery: "弹子石广场观景台",
-        reason: "视野开阔，适合看两岸灯光夜景。"
+        spot: "山城步道（傍晚省力下坡）",
+        pin: "山城步道领事巷入口（通远门）",
+        mapQuery: "山城步道领事巷",
+        reason: "从上方领事巷入口一路下坡漫步至中兴路，看老城悬崖江景与灯火完全不费腿。"
       }
     ],
     timeline: [
       {
         time: "上午 09:00–12:00",
-        title: "湖广会馆（巴渝古建筑群）",
-        desc: "开放时间 09:00–18:00（17:00停止检票）。就在民宿附近，明黄色古建群非常出片，游览节奏舒缓。",
+        title: "重庆中国三峡博物馆 & 人民大礼堂",
+        desc: "12月1日为周二正常开馆（周一闭馆）！三峡博物馆免费参观（09:00–17:00，16:30停止入馆），重点看壮丽三峡与重庆城市变迁展厅；出馆过广场步行 3 分钟即打卡气势恢宏的人民大礼堂（外观广场免费，内部门票 8 元）。",
         tags: [
-          { text: "需提前3天预约", type: "book" },
-          { text: "门票 32元", type: "ticket" }
+          { text: "均需提前1天预约", type: "book" },
+          { text: "博物馆免费 / 大礼堂8元", type: "ticket" }
         ],
         metro: {
-          title: "步行 / 地铁参考",
-          detail: "距离我们民宿非常近，也可从 <span class=\"line-chip line-1\">1号线</span> <span class=\"line-chip line-6\">6号线</span> <strong>小什字站</strong>（7/8号口）步行约 8 分钟或包车直达东门。"
+          title: "民宿出发 & 两馆交通指引",
+          detail: "民宿打车/包车约 12 分钟直达三峡博物馆；若乘地铁可乘 <span class=\"line-chip line-1\">1号线</span> / <span class=\"line-chip line-2\">2号线</span> 至 <strong>大礼堂站</strong>（<span class=\"line-chip line-10\">10号线</span>）或 <strong>曾家岩站</strong>（A口步行约 8 分钟）。"
         },
-        tip: "省力路线：建议从移民博物馆出来后，直接去齐安公所看戏台喝茶歇脚，再逛广东公所和禹王宫。"
+        tip: "馆内规定：三峡博物馆内严禁使用闪光灯、自拍杆和三脚架；记得顺手预约 Day 5 的「湖广会馆」（提前3天）。"
       },
       {
-        time: "下午",
-        title: "长江索道（过江体验）",
-        desc: "运行时间 08:00–22:00（21:30停止入场）。体验山城特色跨江空中巴士，建议只买单程。",
+        time: "中午至下午",
+        title: "2号线江景单轨 ➔ 李子坝轻轨穿楼 ➔ 鹅岭公园（瞰胜楼）",
+        desc: "逛完三峡博物馆顺路去吃李子坝梁山鸡，并在下层观景台打卡轻轨穿楼奇观；下午登鹅岭公园瞰胜楼俯瞰两江交汇全景，也可顺道在鹅岭二厂喝杯茶歇脚。",
         tags: [
-          { text: "当天线上预约", type: "book" },
-          { text: "单程 30元", type: "ticket" }
+          { text: "免费免预约", type: "free" },
+          { text: "体验2号线江景单轨", type: "ticket" }
         ],
         metro: {
-          title: "长江索道两端地铁站",
-          detail: "索道北站近 <span class=\"line-chip line-1\">1号线</span> <span class=\"line-chip line-6\">6号线</span> <strong>小什字站</strong>（5B口）；索道南站近 <span class=\"line-chip line-6\">6号线</span> <span class=\"line-chip line-loop\">环线</span> <strong>上新街站</strong>。"
-        },
-        tip: "天气提醒：大雾、暴雨、大风天气可能临时停运，出行前请先查看官方公告。"
+          title: "三峡博物馆 ➔ 李子坝（推荐亲身体验 2 号线临江单轨！）",
+          detail: "步行至 <span class=\"line-chip line-2\">2号线</span> <strong>曾家岩站</strong>，坐 <strong>2 站</strong> 至 <strong>李子坝站</strong>，一路贴着嘉陵江飞驰并亲身经历列车穿楼！下楼即达李子坝观景台；前往鹅岭公园打车约 8 分钟或近 <span class=\"line-chip line-1\">1号线</span> <strong>鹅岭站</strong>（1号/2A口）。"
+        }
       },
       {
-        time: "傍晚至夜间",
-        title: "下浩里 ➔ 龙门浩老街 ➔ 弹子石老街／钟楼广场夜景",
-        desc: "从上新街1号口由上往下漫步老街，江景茶馆随时歇脚；天黑后到弹子石广场观景台欣赏两江交汇灯光夜景。",
-        tags: [{ text: "免费免预约", type: "free" }],
+        time: "傍晚（自由慢逛）",
+        title: "山城步道（领事巷 ➔ 悬空栈道 ➔ 中兴路）",
+        desc: "沿着老重庆悬崖栈道由上往下轻松漫步，一路有老茶馆、防空洞与长江落日夜景；走完靠近较场口与十八梯，吃顿热乎晚餐早点回民宿休息，养精蓄锐准备明早出发去龚滩古镇！",
+        tags: [
+          { text: "一路下坡不废腿", type: "free" },
+          { text: "次日出发龚滩古镇", type: "book" }
+        ],
         metro: {
-          title: "南岸老街串游 & 晚高峰回民宿地铁指引",
-          detail: "下浩里/龙门浩紧邻 <span class=\"line-chip line-6\">6号线</span> <span class=\"line-chip line-loop\">环线</span> <strong>上新街站</strong>（1号/2号口）；前往弹子石可包车或乘 <span class=\"line-chip line-loop\">环线</span> <strong>上新街站</strong> ➔ 2 站至 <strong>弹子石站</strong>。若晚高峰回民宿堵车，从 <strong>上新街站</strong> 乘 <span class=\"line-chip line-6\">6号线</span> 仅 <strong>1 站</strong> 即达 <strong>小什字站</strong>！"
-        },
-        tip: "省力设施：园内览月台旁、比利时大使馆旧址旁、福门天桥等处均设有便民直梯和扶梯。"
+          title: "逛完回民宿超方便",
+          detail: "山城步道出口步行约 5 分钟即达 <span class=\"line-chip line-1\">1号线</span> <span class=\"line-chip line-2\">2号线</span> <strong>较场口站</strong>，乘 <span class=\"line-chip line-1\">1号线</span> 仅 <strong>1 站</strong> 回 <strong>小什字站</strong> 步行 5 分钟到民宿！"
+        }
       }
     ],
     dining: {
       breakfast: [
-        { name: "鬼包子 / 范孃孃糯米团（解放碑片区）", mapQuery: "鬼包子", detail: "酱肉包配热小米粥，或手工糯米裹黄豆粉白糖夹油条，暖胃好消化。" }
+        { name: "⭐ 必吃 · 重庆碗杂面（花市豌杂面 / 民宿周边）", mapQuery: "花市豌杂面 解放碑", detail: "绵密炖豌豆 + 香浓杂酱，推荐干溜碗杂面（约 12–15 元），可嘱咐免辣或微辣，开启文化之旅！" }
       ],
       lunch: [
-        { name: "海关荤豆花（南岸 / 市区）", mapQuery: "海关荤豆花", detail: "三鲜小锅约30元，含猪肝、瘦肉、豆芽、番茄、鹌鹑蛋等，汤鲜温润，长辈很爱吃。" },
-        { name: "下浩里 / 龙门浩江景茶馆", mapQuery: "下浩里老街", detail: "逛老街累了随时进江景茶馆喝杯热茶歇脚吃点心。" }
+        { name: "李子坝梁山鸡（公园二鸡哥店）", mapQuery: "李子坝梁山鸡", detail: "看完轻轨穿楼步行可达！招牌药膳芋儿鸡软糯入味，芋头一抿就化，可点微辣或沙参汤锅。" }
       ],
       dinner: [
-        { name: "南大人烤肉（南滨路一线江景）", mapQuery: "南大人烤肉 南滨路", detail: "营业时间 16:00–24:00，边吃烤肉边赏南滨路一线夜景。" },
-        { name: "弹子石老街江湖菜 / 清汤鱼", mapQuery: "弹子石老街", detail: "老街内有多家川菜与清汤鱼馆，可按长辈口味点不辣或微辣。" }
+        { name: "三条凳饭店 / 较场口温和家常菜", mapQuery: "三条凳饭店 解放碑", detail: "走完山城步道顺路吃软烂蹄花汤、清炒时蔬与红烧肘子，吃得舒服早点休息准备明早包车出发。" },
+        { name: "王胖娃面（现炒番茄杂酱面 / 莲藕抄手）", mapQuery: "王胖娃面", detail: "若中午吃得饱，晚上来碗清爽酸甜不辣的番茄杂酱面或莲藕抄手也很惬意。" }
       ]
     },
     mapRoute: {
-      color: "#d95f24",
-      subtitle: "住宿出发 ➔ 湖广会馆 ➔ 长江索道过江 ➔ 下浩里/龙门浩 ➔ 上新街站(环线) ➔ 弹子石老街",
+      color: "#c75a16",
+      subtitle: "住宿出发 ➔ 三峡博物馆 & 人民大礼堂 ➔ 曾家岩站(2号线) ➔ 李子坝穿楼 ➔ 鹅岭公园 ➔ 山城步道",
       stops: [
-        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "从住宿出发，步行约 5 分钟即达湖广会馆东门", metro: "步行出发", query: "湖广·富山江景美宿(重庆解放碑店)" },
-        { name: "湖广会馆东门", lat: 29.5608, lng: 106.5844, note: "清代明黄古建群，齐安公所喝茶看戏", metro: "逛完步行至小什字/索道北站", query: "湖广会馆东门" },
-        { name: "长江索道北站", lat: 29.5596, lng: 106.5841, note: "近小什字 5B 口，乘空中索道跨长江（或包车去南站反向坐）", metro: "索道出发站", query: "长江索道北站" },
-        { name: "长江索道南站", lat: 29.5554, lng: 106.5889, note: "抵达南岸，步行进入下浩里与龙门浩老街", metro: "近 6号线/环线 上新街站", query: "长江索道南站" },
-        { name: "下浩里 / 龙门浩", lat: 29.5589, lng: 106.5936, note: "上新街1号口由上往下逛，多部直梯扶梯不废腿", metro: "紧邻上新街地铁站", query: "上新街地铁站1号口" },
-        { name: "上新街站（环线）", isMetro: true, lat: 29.5579, lng: 106.5944, note: "进站乘 环线（坐 2 站）前往弹子石站", metro: "环线 上车站", query: "上新街地铁站" },
-        { name: "弹子石站 · 弹子石老街", isMetro: true, lat: 29.5798, lng: 106.5924, note: "观景台赏两江交汇璀璨夜景（返程可乘6号线回小什字）", metro: "环线 下车站", query: "弹子石广场观景台" }
+        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "早上在周边吃碗杂面后出发前往三峡博物馆（打车约12分钟）", metro: "近 1/6号线 小什字站", query: "湖广·富山江景美宿(重庆解放碑店)" },
+        { name: "三峡博物馆 & 人民大礼堂", lat: 29.5625, lng: 106.5512, note: "周二正常开放！上午参观三峡博物馆，出馆过广场拍人民大礼堂", metro: "近 10号线 大礼堂站", query: "重庆中国三峡博物馆" },
+        { name: "曾家岩站（2号线）", isMetro: true, lat: 29.5619, lng: 106.5503, note: "步行约 7 分钟进站，乘 2 号线江景单轨（坐 2 站）去李子坝", metro: "2号线 上车站", query: "曾家岩地铁站" },
+        { name: "李子坝站 · 轻轨穿楼", isMetro: true, lat: 29.5550, lng: 106.5387, note: "亲身坐轻轨穿楼后下楼至观景台拍照，顺路吃李子坝梁山鸡", metro: "2号线 下车站", query: "李子坝观景台" },
+        { name: "鹅岭公园（瞰胜楼）", lat: 29.5512, lng: 106.5356, note: "登瞰胜楼俯瞰两江全景，可在园内或鹅岭二厂喝茶歇脚", metro: "近 1号线 鹅岭站", query: "鹅岭公园" },
+        { name: "山城步道（领事巷）", lat: 29.5535, lng: 106.5698, note: "傍晚由上往下轻松漫步老街栈道，出口乘 1 号线 1 站回小什字", metro: "近 1/2号线 较场口站", query: "山城步道领事巷" }
       ],
       segments: [
+        { mode: "car" },
         { mode: "walk" },
-        { mode: "walk" },
-        { mode: "cable", lineColor: "#d95f24" },
-        { mode: "walk" },
-        { mode: "walk" },
-        { mode: "metro", lineColor: "#c98600" }
+        { mode: "metro", lineColor: "#0f7b3e" },
+        { mode: "car" },
+        { mode: "car" }
       ]
     }
   },
@@ -480,156 +478,197 @@ const ITINERARY_DAYS = [
   {
     day: 5,
     dateLabel: "12月4日（周五）",
-    shortTitle: "历史文化与商圈",
-    title: "Day 5｜巴渝历史文化与现代商圈",
-    route: ["鹅岭公园（瞰胜楼）", "李子坝轻轨穿楼", "三峡博物馆", "人民大礼堂", "观音桥商圈"],
+    shortTitle: "观音桥商圈慢游",
+    title: "Day 5｜湖广会馆慢游与观音桥时尚商圈",
+    route: ["自然醒休整", "湖广会馆（民宿旁）", "观音桥北仓文创街区", "塔坪社区 &「我在重庆」大屏", "星光68水族馆 & 观音桥好吃街"],
     driverPins: [
       {
-        spot: "李子坝轻轨穿楼",
-        pin: "李子坝观景台",
-        mapQuery: "李子坝观景台",
-        reason: "在马路下层，才是拍轻轨列车穿楼的最佳机位。"
+        spot: "湖广会馆（上午顺路）",
+        pin: "湖广会馆东门",
+        mapQuery: "湖广会馆东门",
+        reason: "就在我们解放碑民宿旁边，步行 5 分钟直达正门，轻松慢逛明黄古建筑群。"
       },
       {
-        spot: "观音桥商圈",
+        spot: "观音桥商圈（强烈推荐下车点）",
         pin: "久悠茶坊",
         mapQuery: "久悠茶坊",
-        reason: "避开建新北路严重堵车，下车即北仓，步行5分钟到塔坪社区及「我在重庆」大屏，一路下坡不废腿。"
+        reason: "避开建新北路严重堵车！下车即文艺北仓，步行 5 分钟一路下坡到塔坪社区、「我在重庆」大屏及观音桥步行街。"
+      },
+      {
+        spot: "观音桥室内逛街",
+        pin: "星光68广场",
+        mapQuery: "重庆星光68广场",
+        reason: "商场内有亚洲大型室内免费水族馆，逛累了吹空调看鱼歇脚，长辈和全家都喜欢。"
       }
     ],
     timeline: [
       {
-        time: "上午",
-        title: "鹅岭公园（瞰胜楼俯瞰全景）➔ 李子坝轻轨穿楼",
-        desc: "先登鹅岭公园瞰胜楼俯瞰两江与城市全景，再顺路到马路下层的「李子坝观景台」打卡轻轨穿楼奇观。",
-        tags: [{ text: "免费免预约", type: "free" }],
+        time: "上午（自然醒慢游）",
+        title: "自然醒休整 ➔ 湖广会馆（巴渝古建筑群）",
+        desc: "前两天走完龚滩古镇与武隆山水，今早不赶时间！睡醒吃顿早点后，步行 5 分钟到民宿旁的湖广会馆（09:00–18:00，17:00停止检票），看明黄清代古建、去齐安公所喝茶看戏。",
+        tags: [
+          { text: "需提前3天预约", type: "book" },
+          { text: "门票 32元 · 步行5分钟", type: "ticket" }
+        ],
         metro: {
-          title: "上午地铁站参考",
-          detail: "民宿出发可包车或乘 <span class=\"line-chip line-1\">1号线</span> <strong>小什字站</strong> ➔ 5 站至 <strong>鹅岭站</strong>（1号/2A口出）；李子坝轻轨穿楼打卡点即 <span class=\"line-chip line-2\">2号线</span> <strong>李子坝站</strong>！"
+          title: "就在民宿旁",
+          detail: "从湖广·富山美宿步行约 5 分钟即达湖广会馆东门；近 <span class=\"line-chip line-1\">1号线</span> <span class=\"line-chip line-6\">6号线</span> <strong>小什字站</strong>（7/8号口）。"
+        },
+        tip: "省力路线：建议从移民博物馆出来后，直接去齐安公所看戏台喝茶歇脚，再逛广东公所和禹王宫。"
+      },
+      {
+        time: "中午至下午",
+        title: "观音桥北仓文创街区 ➔ 塔坪社区 ➔「我在重庆」大屏",
+        desc: "导航「久悠茶坊」避开主干道堵车，由上往下轻松逛文艺北仓与充满烟火气的塔坪社区小巷，接着步行 5 分钟打卡地标「我在重庆」网红大屏。",
+        tags: [
+          { text: "免费免预约", type: "free" },
+          { text: "一路下坡不废腿", type: "free" }
+        ],
+        metro: {
+          title: "民宿 / 解放碑前往观音桥地铁指引",
+          detail: "若不想遇堵车，可从 <strong>小什字站</strong> 乘 <span class=\"line-chip line-1\">1号线</span> ➔ <strong>两路口站</strong> 换乘 <span class=\"line-chip line-3\">3号线</span> ➔ <strong>观音桥站</strong>（约 25 分钟）；若打车/包车请直接定位「久悠茶坊」。"
         }
       },
       {
-        time: "下午",
-        title: "三峡博物馆 & 人民大礼堂",
-        desc: "三峡博物馆（免费，09:00–17:00，16:30停止入馆）；对面即人民大礼堂（外观广场免费，内部门票 8元，08:00–18:00，17:30停止售票）。",
-        tags: [
-          { text: "均需提前1天预约", type: "book" },
-          { text: "大礼堂内部 8元", type: "ticket" }
-        ],
-        metro: {
-          title: "李子坝 ➔ 三峡博物馆（推荐亲身体验 2 号线江景单轨！）",
-          detail: "从 <span class=\"line-chip line-2\">2号线</span> <strong>李子坝站</strong> 上车，坐 <strong>2 站</strong> 至 <strong>曾家岩站</strong>（A口出步行约 8 分钟即达人民大礼堂与三峡博物馆，一路欣赏嘉陵江风景）；两馆正对面还设有 <span class=\"line-chip line-10\">10号线</span> <strong>大礼堂站</strong>。三峡博物馆与人民大礼堂隔广场相对，<strong>步行 3–5 分钟</strong>即可！"
-        },
-        tip: "馆内规定：三峡博物馆内严禁使用闪光灯、自拍杆和三脚架。"
-      },
-      {
         time: "傍晚至夜间",
-        title: "观音桥商圈（北仓 ➔ 塔坪 ➔ 我在重庆大屏）",
-        desc: "在「久悠茶坊」下车逛文艺北仓，步行5分钟可达塔坪社区与「我在重庆」网红大屏。",
-        tags: [{ text: "一路下坡不废腿", type: "free" }],
+        title: "星光68免费大水族馆 ➔ 观音桥步行街 & 好吃街夜市",
+        desc: "逛观音桥步行街、大融城与星光68广场（中庭室内大水族馆免费观赏），傍晚逛观音桥好吃街尝遍地道小吃与手作酸奶，感受重庆最具活力的繁华商圈夜生活。",
+        tags: [{ text: "逛街美食一站搞定", type: "free" }],
         metro: {
-          title: "晚高峰前往观音桥 & 返回民宿地铁指引",
-          detail: "晚高峰建新北路极易堵车！可从 <span class=\"line-chip line-10\">10号线</span> <strong>大礼堂站</strong> ➔ <strong>鲤鱼池站</strong> 换 <span class=\"line-chip line-9\">9号线</span> ➔ <strong>观音桥站</strong>（或包车导航「久悠茶坊」）。逛完回民宿乘 <span class=\"line-chip line-3\">3号线</span> <strong>观音桥站</strong> ➔ <strong>两路口站</strong> 换 <span class=\"line-chip line-1\">1号线</span> ➔ <strong>小什字站</strong>。"
+          title: "晚高峰回民宿地铁备选",
+          detail: "晚高峰建新北路车流较多，推荐乘 <span class=\"line-chip line-3\">3号线</span> <strong>观音桥站</strong> ➔ <strong>两路口站</strong> 换乘 <span class=\"line-chip line-1\">1号线</span> ➔ <strong>小什字站</strong> 轻松回民宿。"
         }
       }
     ],
     dining: {
       breakfast: [
-        { name: "⭐ 必吃 · 重庆碗杂面（花市豌杂面 / 民宿周边）", mapQuery: "花市豌杂面 解放碑", detail: "绵密炖豌豆 + 香浓杂酱，推荐干溜碗杂面（约 12–15 元），可嘱咐免辣或微辣，开启活力一天！" }
+        { name: "鬼包子 / 范孃孃糯米团（解放碑片区）", mapQuery: "鬼包子", detail: "自然醒后吃个酱肉包配热小米粥，或手工糯米裹黄豆粉白糖夹油条，暖胃舒服。" }
       ],
       lunch: [
-        { name: "李子坝梁山鸡（公园二鸡哥店）", mapQuery: "李子坝梁山鸡", detail: "看完轻轨穿楼步行可达！药膳江湖菜，芋儿一抿就化，可点微辣。" }
+        { name: "海关荤豆花 / 观音桥温和家常菜", mapQuery: "海关荤豆花", detail: "三鲜小锅约 30 元，含猪肝、瘦肉、豆芽、番茄、鹌鹑蛋等，汤鲜温润，长辈很爱吃。" },
+        { name: "王胖娃面（现炒番茄杂酱面 / 莲藕抄手）", mapQuery: "王胖娃面", detail: "酸甜鲜香、清爽不辣，配北仓逛街刚刚好。" }
       ],
       dinner: [
-        { name: "王胖娃面（现炒番茄杂酱面 / 莲藕抄手）", mapQuery: "王胖娃面", detail: "酸甜鲜香、清爽不辣，长辈吃着很舒服。" },
-        { name: "观音桥美食街 & 李若桃酸奶", mapQuery: "观音桥好吃街", detail: "逛商圈顺便尝鲜小吃，配一杯白糯米手作酸奶清爽解腻。" }
+        { name: "观音桥好吃街 & 李若桃白糯米酸奶", mapQuery: "观音桥好吃街", detail: "逛商圈尝鲜烤脑花/锅巴土豆/冰粉等重庆小吃，配一杯白糯米手作酸奶清爽解腻。" },
+        { name: "观音桥星光68 / 大融城地道川菜或清汤鱼", mapQuery: "观音桥星光68广场", detail: "商场内空调舒适、环境好，适合全家坐下来舒舒服服吃顿热菜。" }
       ]
     },
     mapRoute: {
-      color: "#c75a16",
-      subtitle: "住宿出发 ➔ 小什字站(1号线) ➔ 鹅岭站 ➔ 李子坝站(2号线) ➔ 曾家岩站/三峡博物馆 ➔ 观音桥",
+      color: "#8f3cc7",
+      subtitle: "住宿出发 ➔ 湖广会馆 ➔ 久悠茶坊(北仓) ➔ 塔坪/我在重庆大屏 ➔ 观音桥步行街 & 星光68",
       stops: [
-        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "从住宿出发，步行约 5 分钟到小什字地铁站", metro: "步行至小什字站", query: "湖广·富山江景美宿(重庆解放碑店)" },
-        { name: "小什字站（1号线）", isMetro: true, lat: 29.5603, lng: 106.5825, note: "乘 1 号线（坐 5 站）前往鹅岭站", metro: "1号线 上车站", query: "小什字地铁站" },
-        { name: "鹅岭站 · 鹅岭公园", isMetro: true, lat: 29.5512, lng: 106.5356, note: "1号/2A口出登瞰胜楼俯瞰两江全景", metro: "1号线 下车站", query: "鹅岭公园" },
-        { name: "李子坝站（2号线）", isMetro: true, lat: 29.5550, lng: 106.5387, note: "拍轻轨穿楼后直接进站乘 2 号线江景单轨（坐 2 站）", metro: "2号线 上车站", query: "李子坝观景台" },
-        { name: "曾家岩站 · 三峡博物馆", isMetro: true, lat: 29.5619, lng: 106.5503, note: "A口出步行游三峡博物馆与对面人民大礼堂", metro: "2号线 下车站 / 近10号线大礼堂站", query: "重庆中国三峡博物馆" },
-        { name: "观音桥站 · 久悠茶坊", isMetro: true, lat: 29.5754, lng: 106.5326, note: "10号线换9号线至观音桥（或包车直达），一路下坡逛北仓塔坪", metro: "3/9号线 观音桥站", query: "久悠茶坊" }
+        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "自然醒吃早餐后步行约 5 分钟到湖广会馆", metro: "步行出发", query: "湖广·富山江景美宿(重庆解放碑店)" },
+        { name: "湖广会馆东门", lat: 29.5608, lng: 106.5844, note: "明黄清代古建筑群，齐安公所喝茶看戏", metro: "逛完乘车前往观音桥", query: "湖广会馆东门" },
+        { name: "北仓文创街区（久悠茶坊）", lat: 29.5754, lng: 106.5326, note: "下车即北仓，避开建新北路堵车，一路下坡不废腿", metro: "近 3/9号线 观音桥站", query: "久悠茶坊" },
+        { name: "塔坪社区 · 我在重庆大屏", lat: 29.5738, lng: 106.5321, note: "步行 5 分钟打卡文艺社区与地标网红大屏", metro: "步行直达", query: "我在重庆打卡点 观音桥" },
+        { name: "观音桥步行街 & 星光68", lat: 29.5724, lng: 106.5308, note: "免费看星光68室内大水族馆、逛观音桥好吃街吃晚餐", metro: "3/9号线 观音桥站（乘3换1回小什字）", query: "重庆星光68广场" }
       ],
       segments: [
         { mode: "walk" },
-        { mode: "metro", lineColor: "#d92626" },
+        { mode: "car" },
         { mode: "walk" },
-        { mode: "metro", lineColor: "#0f7b3e" },
-        { mode: "metro", lineColor: "#6531a8" }
+        { mode: "walk" }
       ]
     }
   },
   {
     day: 6,
     dateLabel: "12月5日（周六）",
-    shortTitle: "采买伴手礼休整",
-    title: "Day 6｜悠闲采买伴手礼与自由逛街",
-    route: ["自然醒休整", "大型超市 / 菜市场采买伴手礼", "解放碑周边漫步", "整理打包行李"],
+    shortTitle: "下浩里与南岸夜景",
+    title: "Day 6｜下浩里、龙门浩老街、南岸夜景与伴手礼",
+    route: ["解放碑大超市采买伴手礼", "长江索道过江", "下浩里老街", "龙门浩老街", "弹子石老街／钟楼广场收官夜景"],
     driverPins: [
       {
-        spot: "伴手礼采买",
-        pin: "大型超市 / 本地菜市场",
+        spot: "上午采买伴手礼",
+        pin: "大型超市 / 本地菜市场（解放碑）",
         mapQuery: "解放碑大型超市",
-        reason: "切勿在景区或特产店购买，大型超市或菜市场平价且正宗。"
+        reason: "切勿在景区或特产店购买！上午先在正规大超市买好火锅底料、怪味胡豆、陈麻花放回民宿，下午轻装逛南岸。"
       },
       {
-        spot: "民宿休息",
-        pin: "湖广·富山江景美宿(重庆解放碑店)",
-        mapQuery: "湖广·富山江景美宿(重庆解放碑店)",
-        reason: "采买完回民宿整理行李，晚上早点休息迎接次日返程。"
+        spot: "长江索道",
+        pin: "长江索道南站（或北站）",
+        mapQuery: "长江索道南站",
+        reason: "南站排队人数通常比北站少一半，建议只买单程体验跨江视野。"
+      },
+      {
+        spot: "下浩里 & 龙门浩老街",
+        pin: "上新街1号口",
+        mapQuery: "上新街地铁站1号口",
+        reason: "从上往下逛完全不废腿，园内览月台旁、比利时大使馆旧址旁、福门天桥等处设有便民直梯和扶梯。"
+      },
+      {
+        spot: "弹子石老街（收官夜景）",
+        pin: "弹子石广场观景台",
+        mapQuery: "弹子石广场观景台",
+        reason: "视野开阔，直面来福士与两江交汇灯火，重庆最后一晚完美收官。"
       }
     ],
     timeline: [
       {
         time: "上午",
-        title: "自然醒休整 & 解放碑附近悠闲吃早餐",
-        desc: "前几天逛了山城夜景与武隆山水，今天安排轻松慢节奏，睡到自然醒，慢慢品尝重庆地道早点。",
-        tags: [{ text: "轻松慢游", type: "free" }]
+        title: "解放碑大型超市采买伴手礼 ➔ 放回民宿轻装出行",
+        desc: "趁上午超市人少，把火锅底料、怪味胡豆、江津米花糖、陈麻花等重庆特产一次性买齐放回民宿，下午双手空空轻松玩南岸！",
+        tags: [{ text: "平价正宗·避开景区店", type: "free" }],
+        tip: "打包提示：液体或牛油火锅底料记得装入托运行李箱，切勿随身携带过安检。"
       },
       {
-        time: "下午",
-        title: "大型超市 / 本地菜市场采买伴手礼",
-        desc: "火锅底料、怪味胡豆、江津米花糖、陈麻花等重庆特产，直接在正规大超市或本地菜市场选购，明码标价又正宗。",
-        tags: [{ text: "避开景区高价特产店", type: "free" }],
-        tip: "打包提示：液体或牛油火锅底料记得放入托运行李箱，切勿随身携带过安检。"
+        time: "中午至下午",
+        title: "长江索道过江 ➔ 下浩里老街 ➔ 龙门浩老街",
+        desc: "乘「长江索道」（单程 30 元，当天线上预约）跨江直达南岸，随后从上新街 1 号口由上往下漫步下浩里与龙门浩老街，青砖灰瓦配东水门大桥与江景茶馆，出片又舒服。",
+        tags: [
+          { text: "下浩里/龙门浩免费", type: "free" },
+          { text: "索道当天预约·单程30元", type: "book" }
+        ],
+        metro: {
+          title: "不想排队坐索道？地铁 1 站直达下浩里！",
+          detail: "从民宿旁 <strong>小什字站</strong> 乘 <span class=\"line-chip line-6\">6号线</span> 仅 <strong>1 站</strong> 过江即达 <strong>上新街站</strong>（1号口出就是下浩里与龙门浩老街顶部入口，一路往下逛）！"
+        },
+        tip: "省力设施：园内览月台旁、比利时大使馆旧址旁、福门天桥等处均设有便民直梯和扶梯；大雾/大风天索道可能停运，出行前先看公告。"
       },
       {
-        time: "晚上",
-        title: "告别山城晚餐 & 收拾行李早休息",
-        desc: "回民宿前吃一顿全家都爱吃的重庆晚餐，整理好所有证件、充电宝（随身带）与托运行李。",
-        tags: [{ text: "次日 08:00 出发机场", type: "book" }]
+        time: "傍晚至夜间",
+        title: "弹子石老街／钟楼广场江景收官夜 ➔ 回民宿打包行李",
+        desc: "天黑后到南滨路弹子石广场观景台欣赏来福士与两江交汇的璀璨夜景，吃一顿丰盛的告别晚餐；饭后回民宿打包好所有行李与证件，早点休息准备明早 08:00 退房送机。",
+        tags: [
+          { text: "南岸收官夜景", type: "free" },
+          { text: "次日 08:00 出发机场", type: "book" }
+        ],
+        metro: {
+          title: "下浩里 ➔ 弹子石 & 晚高峰回民宿指引",
+          detail: "从 <strong>上新街站</strong> 乘 <span class=\"line-chip line-loop\">环线</span> 坐 <strong>2 站</strong> 即达 <strong>弹子石站</strong>（或沿南滨路打车/包车）。回民宿若晚高峰堵车，从 <strong>上新街站</strong> 乘 <span class=\"line-chip line-6\">6号线</span> 仅 <strong>1 站</strong> 即回 <strong>小什字站</strong>！"
+        }
       }
     ],
     dining: {
       breakfast: [
-        { name: "鬼包子 / 范孃孃糯米团", mapQuery: "鬼包子", detail: "自然醒后吃个酱肉包配热小米粥，或手工糯米团，暖心满足。" }
+        { name: "⭐ 必吃补打卡 · 重庆碗杂面 / 鬼包子", mapQuery: "花市豌杂面 解放碑", detail: "离渝前再吃一碗心心念念的干溜碗杂面或热腾腾的酱肉包配小米粥！" }
       ],
       lunch: [
-        { name: "三条凳饭店 / 解放碑家常菜", mapQuery: "三条凳饭店 解放碑", detail: "采买特产前吃顿软烂蹄花汤与家常炒菜，轻松舒服。" }
+        { name: "下浩里 / 龙门浩江景茶馆 & 简餐", mapQuery: "下浩里老街", detail: "边喝盖碗茶边眺望长江与东水门大桥，逛老街节奏最惬意。" },
+        { name: "南岸本地江湖菜 / 豆花饭", mapQuery: "龙门浩老街", detail: "上新街与老街周边有多家口碑老馆子，可点清淡家常炒菜配豆花。" }
       ],
       dinner: [
-        { name: "尘香传统川菜馆 / 告别老火锅", mapQuery: "尘香传统川菜馆 解放碑", detail: "返程前一晚在解放碑老店聚餐，吃顿大家都爱吃的告别晚餐。" }
+        { name: "南大人烤肉（南滨路一线江景告别餐）", mapQuery: "南大人烤肉 南滨路", detail: "营业时间 16:00–24:00，边吃烤肉边赏南滨路与来福士一线璀璨夜景。" },
+        { name: "弹子石老街清汤鱼 / 尘香传统川菜", mapQuery: "弹子石老街", detail: "若偏好合家欢中餐，可在弹子石老街点清汤鱼与不辣川菜，吃顿圆满告别晚餐。" }
       ]
     },
     mapRoute: {
-      color: "#1c7ed6",
-      subtitle: "住宿出发 ➔ 小什字站(1号线) ➔ 较场口站/大型超市 ➔ 八一好吃街",
+      color: "#d95f24",
+      subtitle: "住宿出发(采买伴手礼) ➔ 长江索道过江 ➔ 下浩里 & 龙门浩老街 ➔ 上新街站(环线) ➔ 弹子石老街",
       stops: [
-        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "自然醒从住宿出发，步行约 5 分钟到小什字站", metro: "步行至小什字站", query: "湖广·富山江景美宿(重庆解放碑店)" },
-        { name: "小什字站（1号线）", isMetro: true, lat: 29.5603, lng: 106.5825, note: "乘 1 号线坐 1 站至较场口站（或步行约12分钟）", metro: "1号线 上车站", query: "小什字地铁站" },
-        { name: "较场口站 · 解放碑大超市", isMetro: true, lat: 29.5582, lng: 106.5762, note: "平价采买火锅底料、怪味胡豆、陈麻花等特产", metro: "1号线 下车站", query: "解放碑大型超市" },
-        { name: "解放碑八一好吃街", lat: 29.5574, lng: 106.5770, note: "自由补打卡小吃或甜品，轻松逛回民宿打包", metro: "步行返回", query: "重庆八一广场" }
+        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "上午先在附近大超市买齐伴手礼放回民宿，轻装出发", metro: "步行出发", query: "湖广·富山江景美宿(重庆解放碑店)" },
+        { name: "长江索道北站", lat: 29.5596, lng: 106.5841, note: "近小什字 5B 口，乘索道飞渡长江（也可坐6号线1站到上新街）", metro: "索道出发站", query: "长江索道北站" },
+        { name: "长江索道南站", lat: 29.5554, lng: 106.5889, note: "抵达南岸，步行顺路进入下浩里与龙门浩老街", metro: "近 6号线/环线 上新街站", query: "长江索道南站" },
+        { name: "下浩里 & 龙门浩老街", lat: 29.5589, lng: 106.5936, note: "上新街1号口由上往下漫步，直梯扶梯不废腿，江景茶馆喝茶拍照", metro: "紧邻上新街地铁站", query: "上新街地铁站1号口" },
+        { name: "上新街站（环线）", isMetro: true, lat: 29.5579, lng: 106.5944, note: "乘 环线（坐 2 站）前往弹子石站", metro: "环线 上车站", query: "上新街地铁站" },
+        { name: "弹子石站 · 弹子石老街", isMetro: true, lat: 29.5798, lng: 106.5924, note: "观景台赏两江交汇收官夜景，饭后返程回民宿打包行李", metro: "环线 下车站（返程6号线回小什字）", query: "弹子石广场观景台" }
       ],
       segments: [
         { mode: "walk" },
-        { mode: "metro", lineColor: "#d92626" },
-        { mode: "walk" }
+        { mode: "cable", lineColor: "#d95f24" },
+        { mode: "walk" },
+        { mode: "walk" },
+        { mode: "metro", lineColor: "#c98600" }
       ]
     }
   },
@@ -696,65 +735,65 @@ const ITINERARY_DAYS = [
 
 const RESERVATION_GROUPS = [
   {
-    id: "advance-3",
-    title: "提前 3 天预约",
-    badgeText: "最先安排",
-    badgeClass: "timing-3d",
-    items: [
-      {
-        id: "huguang",
-        name: "湖广会馆（Day 2 · 12月1日游玩）",
-        account: "重庆湖广会馆",
-        detail: "门票 32元 · 09:00–18:00（17:00停止检票）",
-        visitDayIndex: 2,
-        advanceDays: 3
-      }
-    ]
-  },
-  {
     id: "advance-1",
     title: "提前 1 天预约",
-    badgeText: "Day 4 晚记得约",
+    badgeText: "Day 1 抵达当天记得约",
     badgeClass: "timing-1d",
     items: [
       {
         id: "sanxia",
-        name: "三峡博物馆（Day 5 · 12月4日游玩）",
+        name: "三峡博物馆（Day 2 · 12月1日周二游玩）",
         account: "重庆中国三峡博物馆",
-        detail: "免费 · 09:00–17:00（16:30停止入馆）",
-        visitDayIndex: 5,
+        detail: "免费 · 09:00–17:00（16:30停止入馆，周一闭馆）",
+        visitDayIndex: 2,
         advanceDays: 1
       },
       {
         id: "dalitang",
-        name: "人民大礼堂（Day 5 · 12月4日游玩）",
+        name: "人民大礼堂（Day 2 · 12月1日周二游玩）",
         account: "重庆市人民大礼堂",
         detail: "外观免费 / 内部 8元 · 08:00–18:00（17:30停止售票）",
-        visitDayIndex: 5,
+        visitDayIndex: 2,
         advanceDays: 1
+      }
+    ]
+  },
+  {
+    id: "advance-3",
+    title: "提前 3 天预约",
+    badgeText: "Day 2 记得顺手约",
+    badgeClass: "timing-3d",
+    items: [
+      {
+        id: "huguang",
+        name: "湖广会馆（Day 5 · 12月4日周五游玩）",
+        account: "重庆湖广会馆",
+        detail: "门票 32元 · 09:00–18:00（17:00停止检票）",
+        visitDayIndex: 5,
+        advanceDays: 3
       }
     ]
   },
   {
     id: "same-day",
     title: "当天线上预约",
-    badgeText: "出行当日操作",
+    badgeText: "Day 6 出行当日操作",
     badgeClass: "timing-0d",
     items: [
       {
         id: "suodao",
-        name: "长江索道（Day 2 · 12月1日游玩）",
+        name: "长江索道（Day 6 · 12月5日周六游玩）",
         account: "长江索道",
         detail: "单程 30元 · 08:00–22:00（21:30停止入场，大雾/暴雨/大风可能停运）",
-        visitDayIndex: 2,
+        visitDayIndex: 6,
         advanceDays: 0
       },
       {
         id: "xiaodu",
-        name: "两江小渡（灵活体验）",
+        name: "两江小渡（Day 6 / 灵活体验）",
         account: "两江小渡预约预订",
         detail: "票价 15元 · 09:00–17:30（乘轮渡吹江风看两江）",
-        visitDayIndex: 2,
+        visitDayIndex: 6,
         advanceDays: 0
       }
     ]
@@ -2611,12 +2650,12 @@ const STORAGE_KEY_RATE = "cq2026_exchange_rate_v1";
 const LEDGER_GROUPS = [
   { id: "pre", title: "📌 出发前费用（航班 · 住宿 · 保险及其他）", isPre: true },
   { id: "day0", title: "出发日 · 11月29日（周日）海口转机" },
-  { id: "day1", title: "Day 1 · 11月30日（周一）抵达重庆" },
-  { id: "day2", title: "Day 2 · 12月1日（周二）古建索道与南岸" },
+  { id: "day1", title: "Day 1 · 11月30日（周一）抵达重庆 · 解放碑与洪崖洞" },
+  { id: "day2", title: "Day 2 · 12月1日（周二）三峡博物馆 · 李子坝与鹅岭" },
   { id: "day3", title: "Day 3 · 12月2日（周三）龚滩古镇与乌江画廊" },
   { id: "day4", title: "Day 4 · 12月3日（周四）仙女山·天生三桥返渝" },
-  { id: "day5", title: "Day 5 · 12月4日（周五）历史文化与商圈" },
-  { id: "day6", title: "Day 6 · 12月5日（周六）采买伴手礼休整" },
+  { id: "day5", title: "Day 5 · 12月4日（周五）湖广会馆与观音桥商圈" },
+  { id: "day6", title: "Day 6 · 12月5日（周六）下浩里·南岸夜景与伴手礼" },
   { id: "day7", title: "Day 7 · 12月6日（周日）返程送机回槟城" }
 ];
 
