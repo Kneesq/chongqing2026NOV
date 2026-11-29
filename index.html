@@ -343,7 +343,7 @@
         <div class="section-header">
           <div class="section-kicker">DAILY ITINERARY</div>
           <h2 id="itinerary-heading" class="section-title">📅 每日行程安排</h2>
-          <p class="section-desc">点击下方<strong>日期卡片</strong>查看当天行程；某天结束后点<strong>「✓ 隐藏今天」</strong>，下次打开或刷新就会直接显示下一天。</p>
+          <p class="section-desc">点击下方<strong>日期卡片</strong>查看当天行程；某天结束后点右上角<strong>「✅」</strong>隐藏，下次打开或刷新就会直接显示下一天。</p>
         </div>
 
         <!-- 已隐藏天数恢复栏（有隐藏天数时自动显示） -->
@@ -510,6 +510,9 @@
             </label>
           </div>
         </div>
+
+        <!-- 已隐藏账单天数恢复栏（有隐藏栏位时自动显示） -->
+        <div id="ledgerRestoreBar" class="day-restore-bar" hidden></div>
 
         <!-- 出发前费用栏 & 每日开销栏由 JS 渲染 -->
         <div class="ledger-sections" id="ledgerSections"></div>

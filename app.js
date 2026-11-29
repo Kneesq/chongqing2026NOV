@@ -1636,8 +1636,8 @@ function renderDayPanel() {
                       </div>
                     </div>
                   </button>
-                  <button type="button" class="stop-hide-btn" data-hide-idx="${idx}" title="此站已完成，隐藏它">
-                    ✓ 完成隐藏
+                  <button type="button" class="stop-hide-btn" data-hide-idx="${idx}" title="此站已完成，点击隐藏" aria-label="此站已完成并隐藏">
+                    ✅
                   </button>
                 </div>
               </div>
@@ -1658,7 +1658,7 @@ function renderDayPanel() {
         </div>
         <div id="dayRouteMap" class="day-map-canvas" role="region" aria-label="${mapRoute.subtitle}"></div>
         <div class="map-legend">
-          <p class="map-legend-hint">💧 地图中倒立水滴仅标数字，详细站名见下方；某站结束后可<strong>点「完成隐藏」或向左划走</strong>，下一站会自动顶到最上方：</p>
+          <p class="map-legend-hint">💧 地图中倒立水滴仅标数字，详细站名见下方；某站结束后可<strong>点右侧「✅」或向左划走</strong>，下一站会自动顶到最上方：</p>
           ${restoreBarHtml}
           <div class="map-legend-list">${legendHtml}</div>
         </div>
@@ -1672,7 +1672,7 @@ function renderDayPanel() {
     <div class="day-header">
       <div class="day-header-top">
         <span class="day-badge">${dayBadgeLabel}</span>
-        <button type="button" class="hide-day-btn" id="hideCurrentDayBtn">✓ 隐藏今天（已结束）</button>
+        <button type="button" class="hide-day-btn" id="hideCurrentDayBtn" title="今日行程已结束，点击隐藏" aria-label="隐藏今天已结束行程">✅</button>
       </div>
       <h3 class="day-title">${data.title}</h3>
       <div class="route-trail" aria-label="当日路线">${routeHtml}</div>
@@ -2646,18 +2646,57 @@ function initPackingChecklist() {
 const CLOUD_LEDGER_URL = "https://api.npoint.io/03e4b7aaeec55fd80394";
 const STORAGE_KEY_LEDGER = "cq2026_ledger_entries_v2";
 const STORAGE_KEY_RATE = "cq2026_exchange_rate_v1";
+const STORAGE_KEY_HIDDEN_LEDGER_GROUPS = "cq2026_hidden_ledger_groups_v1";
 
 const LEDGER_GROUPS = [
-  { id: "pre", title: "📌 出发前费用（航班 · 住宿 · 保险及其他）", isPre: true },
-  { id: "day0", title: "出发日 · 11月29日（周日）海口转机" },
-  { id: "day1", title: "Day 1 · 11月30日（周一）抵达重庆 · 解放碑与洪崖洞" },
-  { id: "day2", title: "Day 2 · 12月1日（周二）三峡博物馆 · 李子坝与鹅岭" },
-  { id: "day3", title: "Day 3 · 12月2日（周三）龚滩古镇与乌江画廊" },
-  { id: "day4", title: "Day 4 · 12月3日（周四）仙女山·天生三桥返渝" },
-  { id: "day5", title: "Day 5 · 12月4日（周五）湖广会馆与观音桥商圈" },
-  { id: "day6", title: "Day 6 · 12月5日（周六）下浩里·南岸夜景与伴手礼" },
-  { id: "day7", title: "Day 7 · 12月6日（周日）返程送机回槟城" }
+  { id: "pre", shortLabel: "出发前", title: "📌 出发前费用（航班 · 住宿 · 保险及其他）", isPre: true },
+  { id: "day0", shortLabel: "11/29", title: "出发日 · 11月29日（周日）海口转机" },
+  { id: "day1", shortLabel: "11/30", title: "Day 1 · 11月30日（周一）抵达重庆 · 解放碑与洪崖洞" },
+  { id: "day2", shortLabel: "12/1", title: "Day 2 · 12月1日（周二）三峡博物馆 · 李子坝与鹅岭" },
+  { id: "day3", shortLabel: "12/2", title: "Day 3 · 12月2日（周三）龚滩古镇与乌江画廊" },
+  { id: "day4", shortLabel: "12/3", title: "Day 4 · 12月3日（周四）仙女山·天生三桥返渝" },
+  { id: "day5", shortLabel: "12/4", title: "Day 5 · 12月4日（周五）湖广会馆与观音桥商圈" },
+  { id: "day6", shortLabel: "12/5", title: "Day 6 · 12月5日（周六）下浩里·南岸夜景与伴手礼" },
+  { id: "day7", shortLabel: "12/6", title: "Day 7 · 12月6日（周日）返程送机回槟城" }
 ];
+
+function loadHiddenLedgerGroups() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY_HIDDEN_LEDGER_GROUPS) || "[]");
+    const validIds = new Set(LEDGER_GROUPS.map((g) => g.id));
+    return Array.isArray(arr) ? arr.filter((id) => validIds.has(id)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHiddenLedgerGroups(arr) {
+  try {
+    localStorage.setItem(STORAGE_KEY_HIDDEN_LEDGER_GROUPS, JSON.stringify(arr));
+  } catch {
+    // ignore
+  }
+}
+
+function hideLedgerGroup(groupId) {
+  const hidden = loadHiddenLedgerGroups();
+  if (!hidden.includes(groupId)) {
+    hidden.push(groupId);
+    saveHiddenLedgerGroups(hidden);
+  }
+  renderLedger();
+}
+
+function restoreLedgerGroup(groupId) {
+  const hidden = loadHiddenLedgerGroups().filter((id) => id !== groupId);
+  saveHiddenLedgerGroups(hidden);
+  renderLedger();
+}
+
+function restoreAllLedgerGroups() {
+  saveHiddenLedgerGroups([]);
+  renderLedger();
+}
 
 const EXPENSE_CAT_ICONS = {
   food: "🍜",
@@ -3035,10 +3074,70 @@ function renderLedger() {
     `¥${dailyCny.toFixed(0)}(人均¥${(dailyCny / people).toFixed(0)}) / RM${dailyMyr.toFixed(0)}(人均RM${(dailyMyr / people).toFixed(0)})`
   );
 
+  const hiddenGroups = loadHiddenLedgerGroups();
+  const restoreBar = document.getElementById("ledgerRestoreBar");
+  if (restoreBar) {
+    if (hiddenGroups.length === 0) {
+      restoreBar.hidden = true;
+      restoreBar.innerHTML = "";
+    } else {
+      restoreBar.hidden = false;
+      const hiddenChipsHtml = hiddenGroups
+        .map((gid) => {
+          const g = LEDGER_GROUPS.find((x) => x.id === gid);
+          const lbl = g ? g.shortLabel : gid;
+          return `<button type="button" class="stop-restore-btn" data-restore-ledger="${gid}">恢复 ${lbl}</button>`;
+        })
+        .join("");
+      restoreBar.innerHTML = `
+        <span>✅ 已隐藏 ${hiddenGroups.length} 栏账单（仍计入总账与公费余额，刷新后保持记住）</span>
+        <div class="stop-restore-btns">
+          ${hiddenChipsHtml}
+          <button type="button" class="stop-restore-btn is-all" id="restoreAllLedgerBtn">恢复全部</button>
+        </div>
+      `;
+      restoreBar.querySelectorAll("[data-restore-ledger]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const gid = btn.dataset.restoreLedger;
+          const g = LEDGER_GROUPS.find((x) => x.id === gid);
+          restoreLedgerGroup(gid);
+          showToast(`已恢复「${g ? g.shortLabel : gid}」账单栏`);
+        });
+      });
+      const restoreAllBtn = restoreBar.querySelector("#restoreAllLedgerBtn");
+      if (restoreAllBtn) {
+        restoreAllBtn.addEventListener("click", () => {
+          restoreAllLedgerGroups();
+          showToast("已恢复全部账单栏");
+        });
+      }
+    }
+  }
+
   const container = document.getElementById("ledgerSections");
   if (!container) return;
 
-  container.innerHTML = LEDGER_GROUPS.map((group) => {
+  const visibleGroups = LEDGER_GROUPS.filter((g) => !hiddenGroups.includes(g.id));
+
+  if (visibleGroups.length === 0) {
+    container.innerHTML = `
+      <div class="ledger-group all-days-done-card">
+        <h3>🎉 所有日期账单栏已隐藏！</h3>
+        <p class="section-desc">所有支出均已完整计入上方总账与公费余额，点击下方按钮可随时重新展开查看。</p>
+        <button type="button" class="ledger-add-btn" id="restoreAllLedgerEmptyBtn">🔄 恢复全部账单栏</button>
+      </div>
+    `;
+    const emptyRestoreBtn = container.querySelector("#restoreAllLedgerEmptyBtn");
+    if (emptyRestoreBtn) {
+      emptyRestoreBtn.addEventListener("click", () => {
+        restoreAllLedgerGroups();
+        showToast("已恢复全部账单栏");
+      });
+    }
+    return;
+  }
+
+  container.innerHTML = visibleGroups.map((group) => {
     const list = entries.filter((e) => e.section === group.id);
     let gCny = 0;
     let gMyr = 0;
@@ -3106,14 +3205,17 @@ function renderLedger() {
             `;
           })
           .join("")
-      : `<p class="ledger-empty">当天还没有记账，点右上角「＋ 加入开销」或「📷 拍照记账」（默认自动扣公费）</p>`;
+      : `<p class="ledger-empty">当天还没有记账，点上方「＋ 加入开销」或「📷 拍照记账」（默认自动扣公费）</p>`;
 
     return `
       <section class="ledger-group ${group.isPre ? "is-pre" : ""}">
         <div class="ledger-group-head">
-          <div class="ledger-group-title-wrap">
-            <h3 class="ledger-group-title">${group.title}</h3>
-            <span class="ledger-group-subtotal">${subText}</span>
+          <div class="ledger-group-top">
+            <div class="ledger-group-title-wrap">
+              <h3 class="ledger-group-title">${group.title}</h3>
+              <span class="ledger-group-subtotal">${subText}</span>
+            </div>
+            <button type="button" class="ledger-hide-btn" data-hide-ledger="${group.id}" title="该日账单已结束，点击隐藏" aria-label="隐藏 ${group.shortLabel} 账单栏">✅</button>
           </div>
           <div class="ledger-group-actions">
             <button type="button" class="ledger-add-btn" data-add-sec="${group.id}">＋ 加入开销</button>
@@ -3124,6 +3226,15 @@ function renderLedger() {
       </section>
     `;
   }).join("");
+
+  container.querySelectorAll("[data-hide-ledger]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const gid = btn.dataset.hideLedger;
+      const g = LEDGER_GROUPS.find((x) => x.id === gid);
+      hideLedgerGroup(gid);
+      showToast(`已隐藏「${g ? g.shortLabel : gid}」，金额仍计入总账与公费`);
+    });
+  });
 
   container.querySelectorAll("[data-add-sec]").forEach((btn) => {
     btn.addEventListener("click", () => openExpenseModal({ section: btn.dataset.addSec }));
@@ -3555,7 +3666,13 @@ function initLedger() {
         saveBtn.textContent = "☁️ 保存并上传云端";
       }
 
-      if (ok) closeExpenseModal();
+      if (ok) {
+        const hidden = loadHiddenLedgerGroups();
+        if (hidden.includes(section)) {
+          restoreLedgerGroup(section);
+        }
+        closeExpenseModal();
+      }
     });
   }
 
