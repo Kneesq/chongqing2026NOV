@@ -36,6 +36,512 @@ function wgs84ToGcj02(lat, lng) {
   return [lat + dLat, lng + dLng];
 }
 
+/* ==========================================================================
+   中 / 英文界面切换（系统界面全切换 + 知名地标/地址自动中英文对照）
+   ========================================================================== */
+const STORAGE_KEY_LANG = "cq2026_lang_v1";
+let currentLang = "zh";
+
+function isEn() {
+  return currentLang === "en";
+}
+
+const I18N_UI = {
+  zh: {
+    pageTitle: "重庆临时之旅 · 资讯·行程·行李·账本",
+    brandBadge: "重庆",
+    brandText: "重庆临时之旅",
+    fontLabel: "字号",
+    fontLarge: "大",
+    fontMedium: "中",
+    fontSmall: "小",
+    tabInfo: "资讯",
+    tabItinerary: "行程",
+    tabPacking: "行李",
+    tabLedger: "账本",
+    weatherHeading: "🌤️ 行程沿途天气预报",
+    weatherDesc: "按每日所在地点自动显示（槟城 · 海口 · 重庆 · 龚滩古镇 · 武隆仙女山），每 2 小时（06:00 – 24:00）查看温度曲线与晴雨。",
+    weatherLoading: "加载预报中...",
+    flightsHeading: "✈️ 往返航班资讯",
+    flightsDesc: "海南航空联程往返（槟城 PEN ⇄ 海口 HAK ⇄ 重庆 CKG），两程海口中转均<strong>行李直挂，无需提取及重新托运</strong>。",
+    flightDepartBadge: "去程 · 出发",
+    flightDepartDate: "11月29日（周日）",
+    flightDepartTotal: "总耗时 17小时30分",
+    flightReturnBadge: "返程 · 回程",
+    flightReturnDate: "12月6日（周日）",
+    flightReturnTotal: "总耗时 8小时35分",
+    hu478: "海南航空 HU478",
+    hu478Meta: "波音 737 MAX 8 · 飞行 3h 25m",
+    hu7271: "海南航空 HU7271",
+    hu7271Meta: "波音 737-800 · 飞行 2h 15m",
+    hu7172: "海南航空 HU7172",
+    hu7172Meta: "波音 737-800 · 飞行 2h 10m",
+    hu477: "海南航空 HU477",
+    hu477Meta: "波音 737 MAX 8 · 预计飞行 3h 10m",
+    nov30Short: "11月30日",
+    airportPen: "槟城国际机场",
+    airportHak: "海口美兰国际机场 T2",
+    airportCkg: "重庆江北国际机场 T3",
+    transferOutTitle: "🕒 海口美兰 T2 中转 11小时50分",
+    transferBackTitle: "🕒 海口美兰 T2 中转 3小时15分",
+    transferBag: "✓ 行李直挂，无需提取及重新托运",
+    returnLegLabel: "回程",
+    amapCkgBtn: "🗺️ 高德地图看江北机场 T3",
+    copyCkgBtn: "📋 复制接机航站楼",
+    flightReminder: "⚠️ 送机提醒：12月6日早上请提前出发，务必前往 <strong>重庆江北国际机场 T3 航站楼</strong> 值机。",
+    stayHeading: "🏠 我们的重庆住宿",
+    stayDesc: "位于解放碑 / 湖广会馆片区，整套三居室含冰箱，适合 6 人一家舒舒服服连住 6 晚。",
+    stayBadge: "已预订 · 连住 6 晚",
+    stayAddress: "📍 地址：重庆市渝中区解放东路湖广印巷1号",
+    stayMetro: "🚇 最近地铁站：<strong>小什字站</strong>（<span class=\"line-chip line-1\">1号线</span> / <span class=\"line-chip line-6\">6号线</span>，步行约 290 米 / 5 分钟）",
+    stayCheckinDate: "11月30日（周一）",
+    stayCheckinSub: "入住时间 14:00–05:00",
+    stayNights: "🌙 6 晚",
+    stayCheckoutDate: "12月6日（周日）",
+    stayCheckoutSub: "12:00 前退房",
+    stayRoomTitle: "🛋️ 房型：三居室山景整套民宿（含冰箱）· 3 Bedrooms (1 unit)",
+    stayTagGuests: "👨‍👩‍👧‍👦 6 位成人",
+    stayTagBeds: "🛏️ 3 张大床（3 Queen Beds）",
+    stayTagMeals: "🍽️ 不含餐",
+    stayTagWifi: "📶 免费 Wi-Fi",
+    stayTagAc: "❄️ 免费空调",
+    stayTagAppliances: "🧊 冰箱 · 吹风机",
+    amapStayBtn: "🗺️ 在高德地图中打开民宿位置",
+    copyStayBtn: "📋 复制民宿名称与地址",
+    extraRefTitle: "📌 更多出行参考（景点预约清单 · 美食指南 · 避坑贴士）",
+    extraRefHint: "点此展开",
+    resHeading: "✅ 景点预约倒计时与清单",
+    resDesc: "按 11月30日抵达重庆自动换算建议预约日期，勾选会自动保存。",
+    resDateLabel: "📅 抵达重庆日期：",
+    resResetBtn: "重置为11/30",
+    foodHeading: "🍲 长辈友好美食与小吃指南",
+    foodDesc: "区分「不辣/温和家常菜」与「地道老火锅/解辣小吃」，点按钮可直接高德地图搜店。",
+    foodFilterAll: "全部推荐",
+    foodFilterMild: "🌿 不辣 / 温和家常菜",
+    foodFilterSpicy: "🌶️ 地道老火锅与解辣小吃",
+    tipsHeading: "🛡️ 避坑与出行安全贴士",
+    itinHeading: "📅 每日行程安排",
+    itinDesc: "点击下方<strong>日期卡片</strong>查看当天行程；某天结束后点右上角<strong>「✅」</strong>隐藏，下次打开或刷新就会直接显示下一天。",
+    prevDayBtn: "← 上一天",
+    nextDayBtn: "下一天 →",
+    packHeading: "🧳 必带行李清单",
+    packDesc: "出发前对照逐项打勾，勾选状态会自动保存。重庆 11 月底至 12 月初湿冷微凉，武隆山区温度更低，记得带足保暖衣物。",
+    packFilterAll: "全部",
+    packFilterTodo: "未打包",
+    packFilterDone: "已打包",
+    packInputPlaceholder: "还要带什么？输入物品名称添加...",
+    packAddBtn: "＋ 添加行李",
+    ledgerHeading: "💰 重庆共享记账本",
+    ledgerDesc: "所有增删改与账单照片都会<strong>实时上传云端</strong>，大家打开网站即可共同查看与记账，支持按<strong>总数</strong>或<strong>每位</strong>输入。",
+    ledgerRefreshBtn: "🔄 刷新同步",
+    ledgerExportBtn: "📋 复制汇总",
+    poolTitle: "🏦 旅游公费账户（人民币）",
+    poolEditBtn: "✏️ 调整公费",
+    poolPerPersonLabel: "每人交公费 (RM)：",
+    poolSaveBtn: "☁️ 保存公费并同步云端",
+    poolBalanceLabel: "当前公费剩余（人民币）",
+    poolTotalLabel: "公费总存入",
+    poolSpentLabel: "公费已扣除",
+    poolNote: "💡 包车、龚滩古镇住宿、之后加入的门票以及每天每餐开销均自动从公费扣除（以 1 RM = <strong id=\"poolRateEcho\">1.59</strong> ¥ 换算）。",
+    totalCnyLabel: "人民币总支出 (CNY)",
+    totalMyrLabel: "马币总支出 (MYR)",
+    totalCombinedLabel: "全程总花费约合",
+    preTripSubLabel: "出发前小计：",
+    dailySubLabel: "每日开销小计：",
+    rateLabel: "汇率 1 RM =",
+    footerTitle: "祝大家重庆临时之旅平安顺心、吃得开心、玩得轻松！",
+    footerNote: "温馨提示：账本记录与账单照片已同步云端，大家增删实时共看；行李勾选保存在当前设备浏览器中；航班、天气与景点信息以出行当日为准。",
+    backTopBtn: "↑ 回到页面顶部",
+    modalSectionLabel: "记在哪一栏",
+    optPre: "出发前费用（航班/住宿/保险/包车/门票等）",
+    optDay0: "出发日 · 11月29日（周日）海口转机",
+    optDay1: "Day 1 · 11月30日（周一）解放碑 · 洪崖洞",
+    optDay2: "Day 2 · 12月1日（周二）三峡博物馆 · 李子坝",
+    optDay3: "Day 3 · 12月2日（周三）龚滩古镇 · 乌江画廊",
+    optDay4: "Day 4 · 12月3日（周四）仙女山 · 天生三桥",
+    optDay5: "Day 5 · 12月4日（周五）观音桥商圈",
+    optDay6: "Day 6 · 12月5日（周六）下浩里 · 南岸夜景",
+    optDay7: "Day 7 · 12月6日（周日）返程送机",
+    modalTitleLabel: "消费项目",
+    modalTitlePlaceholder: "例如：德福火锅、景点门票、包车费",
+    modalPoolLabel: "扣款方式",
+    modalPoolYes: "🏦 从公费扣除",
+    modalPoolNo: "👤 各自另付（不扣公费）",
+    modalSplitLabel: "输入方式",
+    modalSplitTotal: "🧾 整笔总数",
+    modalSplitPer: "👤 每位金额",
+    modalCurrencyLabel: "币种",
+    optCny: "¥ 人民币 (CNY)",
+    optMyr: "RM 马币 (MYR)",
+    modalPeopleLabel: "分摊人数：",
+    modalPeopleUnit: "位",
+    modalCatLabel: "分类标签",
+    catFood: "🍜 餐饮",
+    catTransport: "🚐 交通",
+    catTicket: "🎟️ 门票",
+    catShopping: "🛍️ 购物",
+    catStay: "🏠 住宿",
+    catFlight: "✈️ 航班",
+    catInsurance: "🛡️ 保险",
+    catOther: "📦 其他",
+    modalNoteLabel: "备注（可选）",
+    modalNotePlaceholder: "例如：6人餐、微信支付、谁垫付",
+    modalReceiptLabel: "📷 账单 / 收据照片（可选，自动上传云端共看）",
+    modalCameraBtn: "📷 拍照加入账单",
+    modalAlbumBtn: "🖼️ 从相册选择",
+    modalRemoveReceipt: "✕ 移除照片",
+    modalCancelBtn: "取消",
+    modalSaveBtn: "☁️ 保存并上传云端",
+    lightboxClose: "✕ 关闭"
+  },
+  en: {
+    pageTitle: "Chongqing Trip · Info · Itinerary · Packing · Ledger",
+    brandBadge: "CQ",
+    brandText: "Chongqing Trip",
+    fontLabel: "Size",
+    fontLarge: "L",
+    fontMedium: "M",
+    fontSmall: "S",
+    tabInfo: "Info",
+    tabItinerary: "Itinerary",
+    tabPacking: "Packing",
+    tabLedger: "Ledger",
+    weatherHeading: "🌤️ Itinerary Weather",
+    weatherDesc: "Automatically shown by daily location (Penang · Haikou · Chongqing · Gongtan · Wulong Fairy Mtn), every 2 hours (06:00 – 24:00).",
+    weatherLoading: "Loading forecast...",
+    flightsHeading: "✈️ Round-Trip Flights",
+    flightsDesc: "Hainan Airlines connecting flights (Penang PEN ⇄ Haikou HAK ⇄ Chongqing CKG). Both transits include <strong>checked baggage through — no re-check needed</strong>.",
+    flightDepartBadge: "Outbound",
+    flightDepartDate: "Nov 29 (Sun)",
+    flightDepartTotal: "Total 17h 30m",
+    flightReturnBadge: "Return",
+    flightReturnDate: "Dec 6 (Sun)",
+    flightReturnTotal: "Total 8h 35m",
+    hu478: "Hainan Airlines HU478",
+    hu478Meta: "Boeing 737 MAX 8 · 3h 25m",
+    hu7271: "Hainan Airlines HU7271",
+    hu7271Meta: "Boeing 737-800 · 2h 15m",
+    hu7172: "Hainan Airlines HU7172",
+    hu7172Meta: "Boeing 737-800 · 2h 10m",
+    hu477: "Hainan Airlines HU477",
+    hu477Meta: "Boeing 737 MAX 8 · Est. 3h 10m",
+    nov30Short: "Nov 30",
+    airportPen: "槟城国际机场 Penang Intl Airport",
+    airportHak: "海口美兰国际机场 T2 Haikou Meilan T2",
+    airportCkg: "重庆江北国际机场 T3 Chongqing Jiangbei T3",
+    transferOutTitle: "🕒 Haikou Meilan T2 Layover · 11h 50m",
+    transferBackTitle: "🕒 Haikou Meilan T2 Layover · 3h 15m",
+    transferBag: "✓ Baggage checked through — no re-check needed",
+    returnLegLabel: "Return",
+    amapCkgBtn: "🗺️ Open CKG T3 in Amap",
+    copyCkgBtn: "📋 Copy Airport Terminal",
+    flightReminder: "⚠️ Reminder: Leave early on Dec 6 morning and check in at <strong>Chongqing Jiangbei Airport Terminal 3 (重庆江北国际机场 T3)</strong>.",
+    stayHeading: "🏠 Chongqing Accommodation",
+    stayDesc: "Located near 解放碑 Jiefangbei / 湖广会馆 Huguang Guild Hall — whole 3-bedroom apartment with fridge for 6 guests (6 nights).",
+    stayBadge: "Booked · 6 Nights",
+    stayAddress: "📍 Address: 重庆市渝中区解放东路湖广印巷1号 (No.1 Huguang Yinxiang, Jiefang East Rd, Yuzhong)",
+    stayMetro: "🚇 Nearest Metro: <strong>小什字站 Xiaoshizi Stn</strong> (<span class=\"line-chip line-1\">Line 1</span> / <span class=\"line-chip line-6\">Line 6</span>, ~290m / 5 min walk)",
+    stayCheckinDate: "Nov 30 (Mon)",
+    stayCheckinSub: "Check-in 14:00–05:00",
+    stayNights: "🌙 6 Nights",
+    stayCheckoutDate: "Dec 6 (Sun)",
+    stayCheckoutSub: "Check-out before 12:00",
+    stayRoomTitle: "🛋️ Room: 3-Bedroom Mountain View Homestay w/ Fridge (1 unit)",
+    stayTagGuests: "👨‍👩‍👧‍👦 6 Adults",
+    stayTagBeds: "🛏️ 3 Queen Beds",
+    stayTagMeals: "🍽️ Room Only",
+    stayTagWifi: "📶 Free Wi-Fi",
+    stayTagAc: "❄️ Free A/C",
+    stayTagAppliances: "🧊 Fridge · Hairdryer",
+    amapStayBtn: "🗺️ Open Homestay in Amap",
+    copyStayBtn: "📋 Copy Homestay & Address",
+    extraRefTitle: "📌 Travel Reference (Bookings · Food Guide · Tips)",
+    extraRefHint: "Tap to expand",
+    resHeading: "✅ Ticket Booking Checklist",
+    resDesc: "Suggested booking dates calculated from Nov 30 arrival. Checkboxes auto-save.",
+    resDateLabel: "📅 Arrival Date:",
+    resResetBtn: "Reset to Nov 30",
+    foodHeading: "🍲 Elder-Friendly Food Guide",
+    foodDesc: "Separated into mild/non-spicy dishes and classic Chongqing hotpot & snacks, with Amap search links.",
+    foodFilterAll: "All Picks",
+    foodFilterMild: "🌿 Mild / Non-Spicy",
+    foodFilterSpicy: "🌶️ Hotpot & Snacks",
+    tipsHeading: "🛡️ Travel & Safety Tips",
+    itinHeading: "📅 Daily Itinerary",
+    itinDesc: "Tap a <strong>date card</strong> below to view the day's plan; tap <strong>「✅」</strong> on the top right when finished to hide it and jump straight to the next day.",
+    prevDayBtn: "← Prev Day",
+    nextDayBtn: "Next Day →",
+    packHeading: "🧳 Packing Checklist",
+    packDesc: "Check off items as you pack (auto-saved). Chongqing is cool & damp in late Nov/early Dec, and Wulong mountains are colder — pack warm layers.",
+    packFilterAll: "All",
+    packFilterTodo: "Unpacked",
+    packFilterDone: "Packed",
+    packInputPlaceholder: "Add a custom packing item...",
+    packAddBtn: "＋ Add Item",
+    ledgerHeading: "💰 Shared Trip Ledger",
+    ledgerDesc: "All expenses and receipt photos <strong>sync live to the cloud</strong> for everyone to view & edit, with <strong>Total</strong> or <strong>Per-Person</strong> input.",
+    ledgerRefreshBtn: "🔄 Sync Cloud",
+    ledgerExportBtn: "📋 Copy Summary",
+    poolTitle: "🏦 Shared Public Fund (CNY)",
+    poolEditBtn: "✏️ Edit Fund",
+    poolPerPersonLabel: "Per-person deposit (RM):",
+    poolSaveBtn: "☁️ Save & Sync Fund",
+    poolBalanceLabel: "Public Fund Balance (CNY)",
+    poolTotalLabel: "Total Deposited",
+    poolSpentLabel: "Total Deducted",
+    poolNote: "💡 Charter car, Gongtan stay, future attraction tickets, and daily meals deduct automatically from the Public Fund (at 1 RM = <strong id=\"poolRateEcho\">1.59</strong> ¥).",
+    totalCnyLabel: "Total CNY Spent",
+    totalMyrLabel: "Total MYR Spent",
+    totalCombinedLabel: "Combined Total (Est.)",
+    preTripSubLabel: "Pre-trip: ",
+    dailySubLabel: "Daily: ",
+    rateLabel: "Rate 1 RM =",
+    footerTitle: "Wishing everyone a smooth, delicious, and joyful Chongqing trip!",
+    footerNote: "Note: Ledger records and receipt photos sync to the cloud for everyone; packing checklist saves on this device; flights, weather, and attractions are subject to actual day conditions.",
+    backTopBtn: "↑ Back to Top",
+    modalSectionLabel: "Section / Day",
+    optPre: "Pre-Trip (Flights / Stay / Insurance / Charter / Tickets)",
+    optDay0: "Departure · Nov 29 (Sun) Haikou Transit",
+    optDay1: "Day 1 · Nov 30 (Mon) 解放碑 Jiefangbei · 洪崖洞 Hongyadong",
+    optDay2: "Day 2 · Dec 1 (Tue) 三峡博物馆 Three Gorges Museum · 李子坝 Liziba",
+    optDay3: "Day 3 · Dec 2 (Wed) 龚滩古镇 Gongtan · 乌江画廊 Wujiang",
+    optDay4: "Day 4 · Dec 3 (Thu) 仙女山 Fairy Mtn · 天生三桥 Three Bridges",
+    optDay5: "Day 5 · Dec 4 (Fri) 观音桥 Guanyinqiao",
+    optDay6: "Day 6 · Dec 5 (Sat) 下浩里 Xiahaoli · South Bank",
+    optDay7: "Day 7 · Dec 6 (Sun) Return Flight",
+    modalTitleLabel: "Item Name",
+    modalTitlePlaceholder: "e.g. Hotpot dinner, Attraction tickets, Charter car",
+    modalPoolLabel: "Payment Source",
+    modalPoolYes: "🏦 Deduct from Public Fund",
+    modalPoolNo: "👤 Pay Separately (No Pool)",
+    modalSplitLabel: "Input Mode",
+    modalSplitTotal: "🧾 Total Amount",
+    modalSplitPer: "👤 Per Person",
+    modalCurrencyLabel: "Currency",
+    optCny: "¥ CNY (RMB)",
+    optMyr: "RM MYR",
+    modalPeopleLabel: "Split among:",
+    modalPeopleUnit: "ppl",
+    modalCatLabel: "Category",
+    catFood: "🍜 Dining",
+    catTransport: "🚐 Transport",
+    catTicket: "🎟️ Tickets",
+    catShopping: "🛍️ Shopping",
+    catStay: "🏠 Stay",
+    catFlight: "✈️ Flight",
+    catInsurance: "🛡️ Insurance",
+    catOther: "📦 Other",
+    modalNoteLabel: "Notes (optional)",
+    modalNotePlaceholder: "e.g. 6 ppl dinner, WeChat Pay, paid by...",
+    modalReceiptLabel: "📷 Receipt Photo (optional, syncs to cloud)",
+    modalCameraBtn: "📷 Take Photo",
+    modalAlbumBtn: "🖼️ Choose Photo",
+    modalRemoveReceipt: "✕ Remove Photo",
+    modalCancelBtn: "Cancel",
+    modalSaveBtn: "☁️ Save & Sync",
+    lightboxClose: "✕ Close"
+  }
+};
+
+/* 知名地点/地址中英文对照（仅在英文界面下自动附加英文，其余小店/地名保持原样不生硬机翻） */
+const BILINGUAL_PLACE_PAIRS = [
+  ["重庆江北国际机场T3航站楼", "Chongqing Jiangbei Airport T3"],
+  ["重庆江北国际机场 T3 航站楼", "Chongqing Jiangbei Airport T3"],
+  ["重庆江北国际机场 T3", "Chongqing Jiangbei Airport T3"],
+  ["江北国际机场 T3", "Chongqing Jiangbei Airport T3"],
+  ["海口美兰国际机场T2航站楼", "Haikou Meilan Airport T2"],
+  ["海口美兰国际机场 T2", "Haikou Meilan Airport T2"],
+  ["海口美兰机场 T2", "Haikou Meilan Airport T2"],
+  ["槟城国际机场", "Penang Intl Airport"],
+  ["湖广·富山江景美宿(重庆解放碑店)", "Huguang Fushan Riverview Homestay"],
+  ["湖广·富山江景美宿", "Huguang Fushan Homestay"],
+  ["湖广·富山美宿", "Huguang Fushan Homestay"],
+  ["重庆中国三峡博物馆", "Chongqing Three Gorges Museum"],
+  ["三峡博物馆", "Three Gorges Museum"],
+  ["人民大礼堂", "Great Hall of the People"],
+  ["仙女山国家森林公园", "Fairy Mountain National Forest Park"],
+  ["仙女山森林公园", "Fairy Mountain"],
+  ["仙女山游客接待中心", "Fairy Mountain Visitor Center"],
+  ["武隆天生三桥", "Wulong Three Natural Bridges"],
+  ["天生三桥", "Three Natural Bridges"],
+  ["龚滩古镇", "Gongtan Ancient Town"],
+  ["乌江画廊", "Wujiang Gallery"],
+  ["李子坝轻轨穿楼", "Liziba Monorail Through Building"],
+  ["李子坝观景台", "Liziba Viewing Platform"],
+  ["鹅岭公园", "Eling Park"],
+  ["鹅岭二厂", "TESTBED 2 Eling"],
+  ["山城步道", "Mountain City Trail"],
+  ["解放碑", "Jiefangbei"],
+  ["洪崖洞", "Hongyadong"],
+  ["白象居", "Baixiangju"],
+  ["湖广会馆", "Huguang Guild Hall"],
+  ["长江索道北站", "Yangtze River Cableway North Stn"],
+  ["长江索道南站", "Yangtze River Cableway South Stn"],
+  ["长江索道", "Yangtze River Cableway"],
+  ["下浩里", "Xiahaoli"],
+  ["龙门浩老街", "Longmenhao Old Street"],
+  ["弹子石老街", "Danzishi Old Street"],
+  ["弹子石广场观景台", "Danzishi Square Viewing Deck"],
+  ["大剧院江滩公园", "Grand Theatre Riverside Park"],
+  ["观音桥步行街", "Guanyinqiao Pedestrian St"],
+  ["观音桥商圈", "Guanyinqiao"],
+  ["观音桥", "Guanyinqiao"],
+  ["北仓文创街区", "Beicang Cultural Park"],
+  ["星光68广场", "Starlight 68 Plaza"],
+  ["小什字站", "Xiaoshizi Stn"],
+  ["较场口站", "Jiaochangkou Stn"],
+  ["曾家岩站", "Zengjiayan Stn"],
+  ["李子坝站", "Liziba Stn"],
+  ["上新街站", "Shangxinjie Stn"],
+  ["弹子石站", "Danzishi Stn"],
+  ["大剧院站", "Grand Theatre Stn"]
+];
+
+const BILINGUAL_PLACE_MAP = new Map(BILINGUAL_PLACE_PAIRS);
+const BILINGUAL_PLACE_REGEX = new RegExp(
+  [...BILINGUAL_PLACE_PAIRS]
+    .sort((a, b) => b[0].length - a[0].length)
+    .map(([zh]) => zh.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|"),
+  "g"
+);
+
+function bilingualPlace(text) {
+  if (!isEn() || !text) return text;
+  const str = String(text);
+  return str.replace(BILINGUAL_PLACE_REGEX, (match) => {
+    const en = BILINGUAL_PLACE_MAP.get(match);
+    if (!en || str.includes(en)) return match;
+    return `${match} ${en}`;
+  });
+}
+
+const WEEK_EN_MAP = {
+  "周一": "Mon",
+  "周二": "Tue",
+  "周三": "Wed",
+  "周四": "Thu",
+  "周五": "Fri",
+  "周六": "Sat",
+  "周日": "Sun"
+};
+
+const MONTH_EN_MAP = {
+  "11": "Nov",
+  "12": "Dec"
+};
+
+function formatDateI18n(dateStr) {
+  if (!isEn()) return dateStr;
+  const m = String(dateStr || "").match(/^(\d+)月(\d+)日$/);
+  if (!m) return dateStr;
+  const mon = MONTH_EN_MAP[m[1]] || `M${m[1]}`;
+  return `${mon} ${m[2]}`;
+}
+
+function formatWeekI18n(weekStr) {
+  if (!isEn()) return weekStr;
+  return WEEK_EN_MAP[weekStr] || weekStr;
+}
+
+function formatDateLabelI18n(dateLabel) {
+  if (!isEn()) return dateLabel;
+  const m = String(dateLabel || "").match(/^(\d+)月(\d+)日（(周.)）$/);
+  if (!m) return dateLabel;
+  const mon = MONTH_EN_MAP[m[1]] || `M${m[1]}`;
+  const wk = WEEK_EN_MAP[m[3]] || m[3];
+  return `${mon} ${m[2]} (${wk})`;
+}
+
+const DAY_SHORT_TITLE_EN = {
+  0: "Haikou Transit",
+  1: "解放碑 · 洪崖洞",
+  2: "三峡博物馆 · 李子坝",
+  3: "龚滩古镇 Gongtan",
+  4: "仙女山 · 天生三桥",
+  5: "观音桥 Guanyinqiao",
+  6: "下浩里 Xiahaoli",
+  7: "Return Flight"
+};
+
+const WEATHER_COND_EN = {
+  "晴": "Clear",
+  "多云": "Cloudy",
+  "阴": "Overcast",
+  "雨": "Rain",
+  "雷雨": "Storm"
+};
+
+const WEATHER_LOC_SHORT_EN = {
+  penang: "PEN",
+  haikou: "HAK",
+  chongqing: "CQ",
+  gongtan: "Gongtan",
+  wulong: "Wulong"
+};
+
+const WEATHER_DAY_LOC_EN = {
+  "2026-11-29": "📍 槟城 Penang ✈ 海口 Haikou",
+  "2026-11-30": "📍 海口 Haikou ✈ 重庆 Chongqing",
+  "2026-12-01": "📍 重庆市区 Chongqing",
+  "2026-12-02": "📍 重庆 Chongqing ➔ 龚滩古镇 Gongtan",
+  "2026-12-03": "📍 龚滩 Gongtan ➔ 仙女山 Fairy Mtn · 天生三桥 ➔ 重庆 CQ",
+  "2026-12-04": "📍 重庆市区 Chongqing",
+  "2026-12-05": "📍 重庆市区 Chongqing",
+  "2026-12-06": "📍 重庆 CQ ✈ 海口 HAK ✈ 槟城 PEN"
+};
+
+const PACKING_CAT_TITLE_EN = {
+  docs: "🛂 Documents & Money",
+  clothes: "🧥 Warm Clothing & Shoes (8–15°C)",
+  tech: "🔋 Electronics & Power",
+  daily: "☂️ Daily Essentials & Medicine",
+  custom: "✨ Custom Items"
+};
+
+const LEDGER_GROUP_EN = {
+  pre: { shortLabel: "Pre-Trip", title: "📌 Pre-Trip Expenses (Flights · Stay · Insurance · Charter)" },
+  day0: { shortLabel: "Nov 29", title: "Departure · Nov 29 (Sun) Haikou Transit" },
+  day1: { shortLabel: "Nov 30", title: "Day 1 · Nov 30 (Mon) 解放碑 Jiefangbei & 洪崖洞 Hongyadong" },
+  day2: { shortLabel: "Dec 1", title: "Day 2 · Dec 1 (Tue) 三峡博物馆 Three Gorges Museum & 李子坝 Liziba" },
+  day3: { shortLabel: "Dec 2", title: "Day 3 · Dec 2 (Wed) 龚滩古镇 Gongtan & 乌江画廊 Wujiang" },
+  day4: { shortLabel: "Dec 3", title: "Day 4 · Dec 3 (Thu) 仙女山 Fairy Mtn & 天生三桥 Three Bridges" },
+  day5: { shortLabel: "Dec 4", title: "Day 5 · Dec 4 (Fri) 湖广会馆 Huguang & 观音桥 Guanyinqiao" },
+  day6: { shortLabel: "Dec 5", title: "Day 6 · Dec 5 (Sat) 下浩里 Xiahaoli & South Bank" },
+  day7: { shortLabel: "Dec 6", title: "Day 7 · Dec 6 (Sun) Return to Penang" }
+};
+
+function applyStaticI18n() {
+  const dict = I18N_UI[currentLang] || I18N_UI.zh;
+  document.documentElement.setAttribute("data-lang", currentLang);
+  document.documentElement.setAttribute("lang", currentLang === "en" ? "en" : "zh-CN");
+  document.title = dict.pageTitle;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key] !== undefined) {
+      el.textContent = dict[key];
+      if (el.hasAttribute("data-label")) {
+        el.dataset.label = dict[key];
+      }
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    if (dict[key] !== undefined) {
+      el.setAttribute("placeholder", dict[key]);
+    }
+  });
+}
+
 const ITINERARY_DAYS = [
   {
     day: 0,
@@ -1013,24 +1519,29 @@ async function copyText(text, triggerBtn) {
   }
 
   if (success) {
-    showToast(`已复制：「${text}」`);
+    showToast(isEn() ? `Copied: "${text}"` : `已复制：「${text}」`);
     if (triggerBtn && triggerBtn.classList.contains("copy-btn")) {
-      const original = triggerBtn.dataset.label || "复制定位";
+      const original = triggerBtn.dataset.label || (isEn() ? "📋 Copy Pin" : "复制定位");
       triggerBtn.classList.add("is-copied");
-      triggerBtn.textContent = "✓ 已复制";
+      triggerBtn.textContent = isEn() ? "✓ Copied" : "✓ 已复制";
       setTimeout(() => {
         triggerBtn.classList.remove("is-copied");
-        triggerBtn.textContent = original;
+        triggerBtn.textContent = triggerBtn.dataset.label || original;
       }, 1800);
     }
   } else {
-    showToast("请长按文字手动复制");
+    showToast(isEn() ? "Long press text to copy manually" : "请长按文字手动复制");
   }
 }
 
 function formatMonthDay(dateObj) {
   const m = dateObj.getMonth() + 1;
   const d = dateObj.getDate();
+  if (isEn()) {
+    const mons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const wds = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    return `${mons[dateObj.getMonth()]} ${d} (${wds[dateObj.getDay()]})`;
+  }
   const weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
   return `${m}月${d}日（${weekdays[dateObj.getDay()]}）`;
 }
@@ -1062,8 +1573,10 @@ function initFontScale() {
       } catch {
         // ignore
       }
-      const names = { large: "大字号", medium: "中字号", small: "小字号" };
-      showToast(`已切换为：${names[scale] || "大字号"}`);
+      const names = isEn()
+        ? { large: "Large font", medium: "Medium font", small: "Small font" }
+        : { large: "大字号", medium: "中字号", small: "小字号" };
+      showToast(isEn() ? `Switched to: ${names[scale]}` : `已切换为：${names[scale] || "大字号"}`);
     });
   });
 }
@@ -1391,10 +1904,14 @@ function renderDayTabs() {
     if (hidden.length > 0) {
       restoreBar.hidden = false;
       restoreBar.innerHTML = `
-        <span>✓ 已隐藏 ${hidden.length} 天已结束行程（刷新后保持记住）</span>
+        <span>${
+          isEn()
+            ? `✅ ${hidden.length} finished day${hidden.length > 1 ? "s" : ""} hidden (saved across refresh)`
+            : `✓ 已隐藏 ${hidden.length} 天已结束行程（刷新后保持记住）`
+        }</span>
         <div class="map-restore-actions">
-          <button type="button" class="map-restore-btn" id="restoreLastDayBtn">↺ 恢复上一天</button>
-          <button type="button" class="map-restore-btn is-all" id="restoreAllDaysBtn">恢复全部天数</button>
+          <button type="button" class="map-restore-btn" id="restoreLastDayBtn">${isEn() ? "↺ Restore Last" : "↺ 恢复上一天"}</button>
+          <button type="button" class="map-restore-btn is-all" id="restoreAllDaysBtn">${isEn() ? "Restore All" : "恢复全部天数"}</button>
         </div>
       `;
       const lastBtn = document.getElementById("restoreLastDayBtn");
@@ -1402,13 +1919,13 @@ function renderDayTabs() {
       if (lastBtn) {
         lastBtn.addEventListener("click", () => {
           restoreLastHiddenDay();
-          showToast("已恢复上一天行程");
+          showToast(isEn() ? "Restored last hidden day" : "已恢复上一天行程");
         });
       }
       if (allBtn) {
         allBtn.addEventListener("click", () => {
           restoreAllHiddenDays();
-          showToast("已恢复全部行程日期");
+          showToast(isEn() ? "Restored all itinerary days" : "已恢复全部行程日期");
         });
       }
     } else {
@@ -1422,7 +1939,12 @@ function renderDayTabs() {
     .map((item) => {
       const active = item.day === currentDay;
       const { date, week } = splitDateLabel(item.dateLabel);
-      const subTag = item.dayTag ? `${week} · ${item.dayTag}` : `${week} · Day ${item.day}`;
+      const dispDate = formatDateI18n(date);
+      const dispWeek = formatWeekI18n(week);
+      const subTag = item.dayTag
+        ? `${dispWeek} · ${isEn() ? "Depart" : item.dayTag}`
+        : `${dispWeek} · Day ${item.day}`;
+      const dispShort = isEn() ? DAY_SHORT_TITLE_EN[item.day] || bilingualPlace(item.shortTitle) : item.shortTitle;
       return `
         <button
           type="button"
@@ -1432,9 +1954,9 @@ function renderDayTabs() {
           class="day-tab ${active ? "is-active" : ""}"
           data-day="${item.day}"
         >
-          <span class="day-tab-date">${date}</span>
+          <span class="day-tab-date">${dispDate}</span>
           <span class="day-tab-week">${subTag}</span>
-          <span class="day-tab-short">${item.shortTitle}</span>
+          <span class="day-tab-short">${dispShort}</span>
         </button>
       `;
     })
@@ -1461,16 +1983,16 @@ function renderDayPanel() {
     if (pager) pager.hidden = true;
     panel.innerHTML = `
       <div class="all-days-done-card">
-        <h3>🎉 本次重庆临时之旅的全部行程都已完成并隐藏啦！</h3>
-        <p>如果想回顾任何一天的安排，随时可以一键恢复。</p>
-        <button type="button" class="copy-btn" id="restoreAllFromEmptyBtn">↺ 恢复全部行程日期</button>
+        <h3>${isEn() ? "🎉 All itinerary days are finished & hidden!" : "🎉 本次重庆临时之旅的全部行程都已完成并隐藏啦！"}</h3>
+        <p>${isEn() ? "You can restore any day anytime with one tap." : "如果想回顾任何一天的安排，随时可以一键恢复。"}</p>
+        <button type="button" class="copy-btn" id="restoreAllFromEmptyBtn">${isEn() ? "↺ Restore All Days" : "↺ 恢复全部行程日期"}</button>
       </div>
     `;
     const btn = document.getElementById("restoreAllFromEmptyBtn");
     if (btn) {
       btn.addEventListener("click", () => {
         restoreAllHiddenDays();
-        showToast("已恢复全部行程日期");
+        showToast(isEn() ? "Restored all itinerary days" : "已恢复全部行程日期");
       });
     }
     return;
@@ -1483,17 +2005,20 @@ function renderDayPanel() {
   const routeHtml = data.route
     .map((step, idx) => {
       const arrow = idx < data.route.length - 1 ? `<span class="route-arrow" aria-hidden="true">➔</span>` : "";
-      return `<span class="route-step">${step}</span>${arrow}`;
+      return `<span class="route-step">${bilingualPlace(step)}</span>${arrow}`;
     })
     .join("");
+
+  const copyPinLabel = isEn() ? "📋 Copy Pin" : "📋 复制定位";
+  const amapLabel = isEn() ? "🗺️ Open Amap" : "🗺️ 高德地图";
 
   const driverHtml = data.driverPins
     .map(
       (pin, idx) => `
       <div class="driver-item">
         <div class="driver-item-content">
-          <span class="driver-spot">${pin.spot}</span>
-          <div class="driver-pin">📍 定位「${pin.pin}」</div>
+          <span class="driver-spot">${bilingualPlace(pin.spot)}</span>
+          <div class="driver-pin">📍 ${isEn() ? "Pin: " : "定位「"}${bilingualPlace(pin.pin)}${isEn() ? "" : "」"}</div>
           <p class="driver-reason">${pin.reason}</p>
         </div>
         <div class="driver-btn-group">
@@ -1503,16 +2028,16 @@ function renderDayPanel() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            🗺️ 高德地图
+            ${amapLabel}
           </a>
           <button
             type="button"
             class="copy-btn"
             id="copyPin-${data.day}-${idx}"
             data-copy="${pin.pin}"
-            data-label="📋 复制定位"
+            data-label="${copyPinLabel}"
           >
-            📋 复制定位
+            ${copyPinLabel}
           </button>
         </div>
       </div>
@@ -1530,7 +2055,7 @@ function renderDayPanel() {
       const metroHtml = step.metro
         ? `
           <div class="metro-box">
-            <div class="metro-box-title">🚇 ${step.metro.title}</div>
+            <div class="metro-box-title">🚇 ${bilingualPlace(step.metro.title)}</div>
             <p class="metro-box-detail">${step.metro.detail}</p>
           </div>
         `
@@ -1542,7 +2067,7 @@ function renderDayPanel() {
             <span class="timeline-time">${step.time}</span>
             <div class="timeline-tags">${tagsHtml}</div>
           </div>
-          <h4 class="timeline-title">${step.title}</h4>
+          <h4 class="timeline-title">${bilingualPlace(step.title)}</h4>
           <p class="timeline-desc">${step.desc}</p>
           ${metroHtml}
           ${tipHtml}
@@ -1552,9 +2077,9 @@ function renderDayPanel() {
     .join("");
 
   const MEAL_DEFS = [
-    { key: "breakfast", icon: "🌅", label: "早餐" },
-    { key: "lunch", icon: "☀️", label: "午餐" },
-    { key: "dinner", icon: "🌙", label: "晚餐" }
+    { key: "breakfast", icon: "🌅", label: isEn() ? "Breakfast 早餐" : "早餐" },
+    { key: "lunch", icon: "☀️", label: isEn() ? "Lunch 午餐" : "午餐" },
+    { key: "dinner", icon: "🌙", label: isEn() ? "Dinner 晚餐" : "晚餐" }
   ];
 
   const mealRowsHtml = MEAL_DEFS.map((m) => {
@@ -1565,10 +2090,10 @@ function renderDayPanel() {
             (d) => `
             <div class="dining-item">
               <div class="dining-item-head">
-                <h4 class="dining-name">${m.icon} ${d.name}</h4>
+                <h4 class="dining-name">${m.icon} ${bilingualPlace(d.name)}</h4>
                 ${
                   d.mapQuery
-                    ? `<a class="amap-btn amap-btn-sm" href="${buildAmapUrl(d.mapQuery)}" target="_blank" rel="noopener noreferrer">🗺️ 高德搜店</a>`
+                    ? `<a class="amap-btn amap-btn-sm" href="${buildAmapUrl(d.mapQuery)}" target="_blank" rel="noopener noreferrer">${isEn() ? "🗺️ Amap" : "🗺️ 高德搜店"}</a>`
                     : ""
                 }
               </div>
@@ -1577,7 +2102,7 @@ function renderDayPanel() {
           `
           )
           .join("")
-      : `<p class="ledger-empty">该餐暂无特别推荐</p>`;
+      : `<p class="ledger-empty">${isEn() ? "No specific picks for this meal" : "该餐暂无特别推荐"}</p>`;
 
     return `
       <details class="meal-row-details">
@@ -1586,7 +2111,9 @@ function renderDayPanel() {
             <span class="meal-tile-icon" aria-hidden="true">${m.icon}</span>
             <span class="meal-tile-label">${m.label}</span>
           </span>
-          <span class="meal-row-pill">${items.length} 项推荐 · 点击查看</span>
+          <span class="meal-row-pill">${
+            isEn() ? `${items.length} pick${items.length > 1 ? "s" : ""} · Tap` : `${items.length} 项推荐 · 点击查看`
+          }</span>
         </summary>
         <div class="meal-row-body">
           <div class="dining-list-single">${itemsHtml}</div>
@@ -1609,10 +2136,10 @@ function renderDayPanel() {
     hiddenList.length > 0
       ? `
         <div class="map-restore-bar">
-          <span>已划走隐藏 ${hiddenList.length} 站</span>
+          <span>${isEn() ? `${hiddenList.length} stop${hiddenList.length > 1 ? "s" : ""} hidden` : `已划走隐藏 ${hiddenList.length} 站`}</span>
           <div class="map-restore-actions">
-            <button type="button" class="map-restore-btn" id="restoreLastStopBtn">↺ 恢复上一站</button>
-            <button type="button" class="map-restore-btn is-all" id="restoreAllStopsBtn">恢复全部</button>
+            <button type="button" class="map-restore-btn" id="restoreLastStopBtn">${isEn() ? "↺ Undo" : "↺ 恢复上一站"}</button>
+            <button type="button" class="map-restore-btn is-all" id="restoreAllStopsBtn">${isEn() ? "Restore All" : "恢复全部"}</button>
           </div>
         </div>
       `
@@ -1631,12 +2158,12 @@ function renderDayPanel() {
                     <div class="legend-stop-main">
                       <span class="legend-num" style="background:${badgeBg};">${idx + 1}</span>
                       <div>
-                        <span class="legend-name">${isCurrentTop ? "📍 当前/下一站 · " : ""}${stop.name}</span>
-                        <span class="legend-sub">${stop.metro ? `🚇 ${stop.metro} · ` : ""}${stop.note}</span>
+                        <span class="legend-name">${isCurrentTop ? (isEn() ? "📍 Current / Next · " : "📍 当前/下一站 · ") : ""}${bilingualPlace(stop.name)}</span>
+                        <span class="legend-sub">${stop.metro ? `🚇 ${bilingualPlace(stop.metro)} · ` : ""}${stop.note}</span>
                       </div>
                     </div>
                   </button>
-                  <button type="button" class="stop-hide-btn" data-hide-idx="${idx}" title="此站已完成，点击隐藏" aria-label="此站已完成并隐藏">
+                  <button type="button" class="stop-hide-btn" data-hide-idx="${idx}" title="${isEn() ? "Mark stop done & hide" : "此站已完成，点击隐藏"}" aria-label="${isEn() ? "Hide completed stop" : "此站已完成并隐藏"}">
                     ✅
                   </button>
                 </div>
@@ -1644,21 +2171,29 @@ function renderDayPanel() {
             `;
           })
           .join("")
-      : `<p class="ledger-empty">本日全部站点已完成并隐藏 🎉 点上方「恢复全部」可重新查看</p>`
+      : `<p class="ledger-empty">${isEn() ? "All stops completed & hidden 🎉 Tap Restore All above to view again" : "本日全部站点已完成并隐藏 🎉 点上方「恢复全部」可重新查看"}</p>`
     : "";
 
   const mapSectionHtml = mapRoute
     ? `
-      <section class="day-map-section" aria-label="本日路线地图">
+      <section class="day-map-section" aria-label="${isEn() ? "Route Map" : "本日路线地图"}">
         <div class="day-map-head">
-          <h4 class="day-map-title">🗺️ Day ${data.day} 实景路线图（剩余 ${visibleStops.length} / ${mapRoute.stops.length} 站）</h4>
+          <h4 class="day-map-title">${
+            isEn()
+              ? `🗺️ Day ${data.day} Route Map (${visibleStops.length} / ${mapRoute.stops.length} stops left)`
+              : `🗺️ Day ${data.day} 实景路线图（剩余 ${visibleStops.length} / ${mapRoute.stops.length} 站）`
+          }</h4>
           <div class="day-map-tools">
-            <button type="button" class="map-reset-btn" id="resetMapBoundsBtn">🔄 恢复全景视野</button>
+            <button type="button" class="map-reset-btn" id="resetMapBoundsBtn">${isEn() ? "🔄 Reset View" : "🔄 恢复全景视野"}</button>
           </div>
         </div>
         <div id="dayRouteMap" class="day-map-canvas" role="region" aria-label="${mapRoute.subtitle}"></div>
         <div class="map-legend">
-          <p class="map-legend-hint">💧 地图中倒立水滴仅标数字，详细站名见下方；某站结束后可<strong>点右侧「✅」或向左划走</strong>，下一站会自动顶到最上方：</p>
+          <p class="map-legend-hint">${
+            isEn()
+              ? `💧 Pins show stop numbers on the map; tap <strong>「✅」</strong> or swipe left when done so the next stop moves to the top:`
+              : `💧 地图中倒立水滴仅标数字，详细站名见下方；某站结束后可<strong>点右侧「✅」或向左划走</strong>，下一站会自动顶到最上方：`
+          }</p>
           ${restoreBarHtml}
           <div class="map-legend-list">${legendHtml}</div>
         </div>
@@ -1666,38 +2201,49 @@ function renderDayPanel() {
     `
     : "";
 
-  const dayBadgeLabel = data.dayTag ? `${data.dayTag} · ${data.dateLabel}` : `第 ${data.day} 天 · ${data.dateLabel}`;
+  const dispDateLabel = formatDateLabelI18n(data.dateLabel);
+  const dayBadgeLabel = data.dayTag
+    ? `${isEn() ? "Departure" : data.dayTag} · ${dispDateLabel}`
+    : `${isEn() ? `Day ${data.day}` : `第 ${data.day} 天`} · ${dispDateLabel}`;
 
   panel.innerHTML = `
     <div class="day-header">
       <div class="day-header-top">
         <span class="day-badge">${dayBadgeLabel}</span>
-        <button type="button" class="hide-day-btn" id="hideCurrentDayBtn" title="今日行程已结束，点击隐藏" aria-label="隐藏今天已结束行程">✅</button>
+        <button type="button" class="hide-day-btn" id="hideCurrentDayBtn" title="${isEn() ? "Hide finished day" : "今日行程已结束，点击隐藏"}" aria-label="${isEn() ? "Hide today" : "隐藏今天已结束行程"}">✅</button>
       </div>
-      <h3 class="day-title">${data.title}</h3>
-      <div class="route-trail" aria-label="当日路线">${routeHtml}</div>
+      <h3 class="day-title">${bilingualPlace(data.title)}</h3>
+      <div class="route-trail" aria-label="${isEn() ? "Daily Route" : "当日路线"}">${routeHtml}</div>
     </div>
 
-    <details class="driver-box-details" aria-label="司机精准导航定位">
+    <details class="driver-box-details" aria-label="${isEn() ? "Driver Navigation Pins" : "司机精准导航定位"}">
       <summary class="driver-box-summary">
-        <span class="driver-box-title"><span aria-hidden="true">🚐</span> 司机精准导航定位（高德地图 / 一键复制）</span>
-        <span class="driver-summary-pill">共 ${data.driverPins.length} 个 · 点击展开</span>
+        <span class="driver-box-title"><span aria-hidden="true">🚐</span> ${
+          isEn() ? "Driver Navigation Pins (Amap / Copy)" : "司机精准导航定位（高德地图 / 一键复制）"
+        }</span>
+        <span class="driver-summary-pill">${
+          isEn() ? `${data.driverPins.length} pins · Tap` : `共 ${data.driverPins.length} 个 · 点击展开`
+        }</span>
       </summary>
       <div class="driver-box-body">
         <div class="driver-body-toolbar">
           <button type="button" class="copy-all-btn" data-copy-all="${allPinsSummary}">
-            📋 一键复制本日全部定位
+            ${isEn() ? "📋 Copy All Pins for Driver" : "📋 一键复制本日全部定位"}
           </button>
         </div>
         <div class="driver-list">${driverHtml}</div>
       </div>
     </details>
 
-    <h4 class="sub-heading"><span aria-hidden="true">🕒</span> 时间线、地铁站指引与景点亮点</h4>
+    <h4 class="sub-heading"><span aria-hidden="true">🕒</span> ${
+      isEn() ? "Timeline, Metro & Highlights" : "时间线、地铁站指引与景点亮点"
+    }</h4>
     <div class="timeline">${timelineHtml}</div>
 
     <div class="day-dining">
-      <h4 class="sub-heading"><span aria-hidden="true">🍲</span> 本日餐饮推荐（点击展开）</h4>
+      <h4 class="sub-heading"><span aria-hidden="true">🍲</span> ${
+        isEn() ? "Daily Dining (Tap to expand)" : "本日餐饮推荐（点击展开）"
+      }</h4>
       <div class="meal-rows-stack">${mealRowsHtml}</div>
     </div>
 
@@ -1709,7 +2255,11 @@ function renderDayPanel() {
     hideDayBtn.addEventListener("click", () => {
       const { date } = splitDateLabel(data.dateLabel);
       hideDayAndAdvance(data.day);
-      showToast(`已隐藏 ${date}，下次打开会直接显示下一天`);
+      showToast(
+        isEn()
+          ? `Hidden ${formatDateI18n(date)} — next day will show automatically`
+          : `已隐藏 ${date}，下次打开会直接显示下一天`
+      );
     });
   }
 
@@ -1726,7 +2276,7 @@ function renderDayPanel() {
   const handleHideStop = (idx) => {
     hideStopForDay(data.day, idx);
     renderDayPanel();
-    showToast(`已隐藏第 ${idx + 1} 站，下一站已移至最上方`);
+    showToast(isEn() ? `Stop #${idx + 1} hidden — next stop moved to top` : `已隐藏第 ${idx + 1} 站，下一站已移至最上方`);
   };
 
   panel.querySelectorAll(".stop-hide-btn").forEach((btn) => {
@@ -1764,7 +2314,7 @@ function renderDayPanel() {
     restoreLastBtn.addEventListener("click", () => {
       restoreLastStopForDay(data.day);
       renderDayPanel();
-      showToast("已恢复上一站");
+      showToast(isEn() ? "Restored last hidden stop" : "已恢复上一站");
     });
   }
 
@@ -1773,7 +2323,7 @@ function renderDayPanel() {
     restoreAllBtn.addEventListener("click", () => {
       restoreAllStopsForDay(data.day);
       renderDayPanel();
-      showToast("已恢复本日全部站点");
+      showToast(isEn() ? "Restored all stops for today" : "已恢复本日全部站点");
     });
   }
 
@@ -1784,7 +2334,9 @@ function renderDayPanel() {
   prevBtn.disabled = visIdx <= 0;
   nextBtn.disabled = visIdx < 0 || visIdx >= visibleDays.length - 1;
   const { date } = splitDateLabel(data.dateLabel);
-  indicator.textContent = `${date}（剩余第 ${visIdx + 1} / ${visibleDays.length} 天）`;
+  indicator.textContent = isEn()
+    ? `${formatDateI18n(date)} (${visIdx + 1} / ${visibleDays.length})`
+    : `${date}（剩余第 ${visIdx + 1} / ${visibleDays.length} 天）`;
 
   // 仅当「行程」面板处于可见状态时渲染 Leaflet 地图，避免隐藏容器宽高为 0
   const itinPanel = document.getElementById("panel-itinerary");
@@ -1814,7 +2366,16 @@ function renderReservations() {
   let totalItems = 0;
   let checkedCount = 0;
 
+  const resGroupTitlesEn = {
+    "advance-1": { title: "Book 1 Day Ahead", badge: "Book on Day 1" },
+    "advance-3": { title: "Book 3 Days Ahead", badge: "Book on Day 2" },
+    "same-day": { title: "Same-Day Online Booking", badge: "Book on Day 6" }
+  };
+
   const groupsHtml = RESERVATION_GROUPS.map((group) => {
+    const gTitle = isEn() && resGroupTitlesEn[group.id] ? resGroupTitlesEn[group.id].title : group.title;
+    const gBadge = isEn() && resGroupTitlesEn[group.id] ? resGroupTitlesEn[group.id].badge : group.badgeText;
+
     const itemsHtml = group.items
       .map((item) => {
         totalItems += 1;
@@ -1822,7 +2383,7 @@ function renderReservations() {
         if (isChecked) checkedCount += 1;
         const calcDate = computeBookingDate(departureDate, item.visitDayIndex, item.advanceDays);
         const calcHtml = calcDate
-          ? `<span class="res-calc-date">⏰ 建议预约日：${calcDate}</span>`
+          ? `<span class="res-calc-date">⏰ ${isEn() ? "Book by: " : "建议预约日："}${calcDate}</span>`
           : "";
 
         return `
@@ -1835,8 +2396,8 @@ function renderReservations() {
                 ${isChecked ? "checked" : ""}
               />
               <div>
-                <div class="res-item-name">${item.name}</div>
-                <div class="res-item-meta">微信公众号：「${item.account}」 · ${item.detail}</div>
+                <div class="res-item-name">${bilingualPlace(item.name)}</div>
+                <div class="res-item-meta">${isEn() ? "WeChat Official Account: " : "微信公众号：「"}${item.account}${isEn() ? "" : "」"} · ${item.detail}</div>
                 ${calcHtml}
               </div>
             </label>
@@ -1845,7 +2406,7 @@ function renderReservations() {
               class="copy-account-btn"
               data-copy="${item.account}"
             >
-              复制公众号名
+              ${isEn() ? "Copy WeChat ID" : "复制公众号名"}
             </button>
           </div>
         `;
@@ -1855,8 +2416,8 @@ function renderReservations() {
     return `
       <div class="res-group">
         <div class="res-group-header">
-          <h3 class="res-group-title">${group.title}</h3>
-          <span class="res-timing-pill ${group.badgeClass}">${group.badgeText}</span>
+          <h3 class="res-group-title">${gTitle}</h3>
+          <span class="res-timing-pill ${group.badgeClass}">${gBadge}</span>
         </div>
         <div class="res-items">${itemsHtml}</div>
       </div>
@@ -1866,18 +2427,20 @@ function renderReservations() {
   const freeGroupHtml = `
     <div class="res-group">
       <div class="res-group-header">
-        <h3 class="res-group-title">无需预约（免费直接逛）</h3>
-        <span class="res-timing-pill timing-free">随到随逛</span>
+        <h3 class="res-group-title">${isEn() ? "No Booking Needed (Free Entry)" : "无需预约（免费直接逛）"}</h3>
+        <span class="res-timing-pill timing-free">${isEn() ? "Walk-in" : "随到随逛"}</span>
       </div>
       <div class="free-spot-chips">
-        ${FREE_SPOTS.map((spot) => `<span class="free-chip">✓ ${spot}</span>`).join("")}
+        ${FREE_SPOTS.map((spot) => `<span class="free-chip">✓ ${bilingualPlace(spot)}</span>`).join("")}
       </div>
     </div>
   `;
 
   container.innerHTML = groupsHtml + freeGroupHtml;
 
-  document.getElementById("reservationProgress").textContent = `已预约 ${checkedCount} / ${totalItems} 项`;
+  document.getElementById("reservationProgress").textContent = isEn()
+    ? `Booked ${checkedCount} / ${totalItems}`
+    : `已预约 ${checkedCount} / ${totalItems} 项`;
 
   container.querySelectorAll(".res-checkbox").forEach((cb) => {
     cb.addEventListener("change", () => {
@@ -1939,9 +2502,9 @@ function renderFoodGuide() {
         <article class="food-card ${isMild ? "is-mild" : "is-spicy"}">
           <div class="food-card-top">
             <span class="food-badge ${isMild ? "badge-mild" : "badge-spicy"}">${item.badge}</span>
-            <span class="food-area">📍 ${item.area}</span>
+            <span class="food-area">📍 ${bilingualPlace(item.area)}</span>
           </div>
-          <h3 class="food-name">${item.name}</h3>
+          <h3 class="food-name">${bilingualPlace(item.name)}</h3>
           <p class="food-dishes">${item.dishes}</p>
           <div class="food-card-footer">
             <a
@@ -1950,7 +2513,7 @@ function renderFoodGuide() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              🗺️ 高德地图搜店
+              ${isEn() ? "🗺️ Search in Amap" : "🗺️ 高德地图搜店"}
             </a>
           </div>
         </article>
@@ -2032,7 +2595,11 @@ function syncToggleAllTipsBtn() {
   const toggleAllBtn = document.getElementById("toggleAllTipsBtn");
   const items = [...container.querySelectorAll(".accordion-item")];
   const allOpen = items.every((el) => el.classList.contains("is-open"));
-  toggleAllBtn.textContent = allOpen ? "全部收起" : "全部展开";
+  if (isEn()) {
+    toggleAllBtn.textContent = allOpen ? "Collapse All" : "Expand All";
+  } else {
+    toggleAllBtn.textContent = allOpen ? "全部收起" : "全部展开";
+  }
 }
 
 /* ==========================================================================
@@ -2041,11 +2608,14 @@ function syncToggleAllTipsBtn() {
 let currentMainTab = "info";
 const VALID_TABS = ["info", "itinerary", "packing", "ledger"];
 const TAB_LABELS = {
-  info: "资讯",
-  itinerary: "行程",
-  packing: "行李",
-  ledger: "账本"
+  zh: { info: "资讯", itinerary: "行程", packing: "行李", ledger: "账本" },
+  en: { info: "Info", itinerary: "Itinerary", packing: "Packing", ledger: "Ledger" }
 };
+
+function getTabLabel(tabName) {
+  const dict = TAB_LABELS[currentLang] || TAB_LABELS.zh;
+  return dict[tabName] || dict.info;
+}
 
 function switchMainTab(tabName, updateHash = true) {
   if (!VALID_TABS.includes(tabName)) tabName = "info";
@@ -2053,7 +2623,7 @@ function switchMainTab(tabName, updateHash = true) {
 
   const pill = document.getElementById("currentTabPill");
   if (pill) {
-    pill.textContent = TAB_LABELS[tabName] || "资讯";
+    pill.textContent = getTabLabel(tabName);
     pill.className = `current-tab-pill tab-${tabName}`;
   }
 
@@ -2254,12 +2824,29 @@ function buildTempCurveSvg(slots, dotFillColor) {
   `;
 }
 
-function renderWeatherCards(list, badgeText) {
+let latestWeatherList = TRIP_WEATHER_FALLBACK;
+let latestWeatherMode = "fallback";
+
+function getWeatherBadgeText(mode) {
+  if (isEn()) {
+    if (mode === "live_all") return "✨ Live Multi-City Forecast";
+    if (mode === "live_partial") return "✨ Live Forecast (Partial)";
+    return "Reference Forecast";
+  }
+  if (mode === "live_all") return "✨ 各行程地实时预报";
+  if (mode === "live_partial") return "✨ 部分已更新实时预报";
+  return "行程地点参考天气";
+}
+
+function renderWeatherCards(list = latestWeatherList, mode = latestWeatherMode) {
+  latestWeatherList = list;
+  latestWeatherMode = mode;
+
   const container = document.getElementById("weatherGrid");
   const badge = document.getElementById("weatherSourceBadge");
   if (!container) return;
 
-  if (badge) badge.textContent = badgeText;
+  if (badge) badge.textContent = getWeatherBadgeText(mode);
 
   container.innerHTML = list
     .map((day) => {
@@ -2278,30 +2865,41 @@ function renderWeatherCards(list, badgeText) {
 
       const cityRowHtml = isMultiCity
         ? `<div class="weather-grid-10">${day.slots
-            .map((s) => `<span class="weather-slot-city">${s.locName}</span>`)
+            .map((s) => {
+              const cityTxt = isEn() ? WEATHER_LOC_SHORT_EN[s.locKey] || s.locName : s.locName;
+              return `<span class="weather-slot-city">${cityTxt}</span>`;
+            })
             .join("")}</div>`
         : "";
 
       const iconsRow = day.slots
-        .map((s) => `<span class="weather-hour-icon" aria-label="${s.cond}">${s.icon}</span>`)
+        .map((s) => {
+          const condTxt = isEn() ? WEATHER_COND_EN[s.cond] || s.cond : s.cond;
+          return `<span class="weather-hour-icon" aria-label="${condTxt}">${s.icon}</span>`;
+        })
         .join("");
 
       const curveSvg = buildTempCurveSvg(day.slots, dotFill);
 
       const condRow = day.slots
-        .map(
-          (s) =>
-            `<span class="weather-cond-cell"><span class="weather-cond-pill is-${s.type}">${s.cond}</span></span>`
-        )
+        .map((s) => {
+          const condTxt = isEn() ? WEATHER_COND_EN[s.cond] || s.cond : s.cond;
+          return `<span class="weather-cond-cell"><span class="weather-cond-pill is-${s.type}">${condTxt}</span></span>`;
+        })
         .join("");
+
+      const dispDate = formatDateI18n(day.date);
+      const dispWeek = formatWeekI18n(day.week);
+      const dispLoc = isEn() ? WEATHER_DAY_LOC_EN[day.iso] || bilingualPlace(day.locationLabel) : day.locationLabel;
+      const scrollHint = isEn() ? "← Swipe left/right for 06:00 – 24:00 →" : "← 左右滑动查看 06:00 – 24:00 →";
 
       return `
         <article class="weather-day-row ${rowClass}">
           <div class="weather-row-head">
             <div class="weather-row-date-wrap">
-              <span class="weather-row-date">${day.date}</span>
-              <span class="weather-row-week">${day.week}</span>
-              <span class="weather-row-loc">${day.locationLabel}</span>
+              <span class="weather-row-date">${dispDate}</span>
+              <span class="weather-row-week">${dispWeek}</span>
+              <span class="weather-row-loc">${dispLoc}</span>
             </div>
             <div class="weather-row-meta">
               <span class="weather-row-range">${minT}° ~ ${maxT}°C</span>
@@ -2316,7 +2914,7 @@ function renderWeatherCards(list, badgeText) {
               <div class="weather-grid-10">${condRow}</div>
             </div>
           </div>
-          <span class="weather-scroll-hint">← 左右滑动查看 06:00 – 24:00 →</span>
+          <span class="weather-scroll-hint">${scrollHint}</span>
         </article>
       `;
     })
@@ -2324,7 +2922,7 @@ function renderWeatherCards(list, badgeText) {
 }
 
 async function loadChongqingWeather() {
-  renderWeatherCards(TRIP_WEATHER_FALLBACK, "行程地点参考天气");
+  renderWeatherCards(TRIP_WEATHER_FALLBACK, "fallback");
 
   try {
     const lats = WEATHER_LOCATIONS.map((l) => l.lat).join(",");
@@ -2381,8 +2979,8 @@ async function loadChongqingWeather() {
     });
 
     if (matchedDays > 0) {
-      const label = matchedDays === TRIP_WEATHER_FALLBACK.length ? "✨ 各行程地实时预报" : "✨ 部分已更新实时预报";
-      renderWeatherCards(merged, label);
+      const mode = matchedDays === TRIP_WEATHER_FALLBACK.length ? "live_all" : "live_partial";
+      renderWeatherCards(merged, mode);
     }
   } catch {
     // 离线或接口不可达时静默保留参考天气
@@ -2527,9 +3125,15 @@ function renderPackingList() {
   const progressFill = document.getElementById("packingProgressFill");
   const hubSub = document.getElementById("hubPackingSub");
 
-  if (progressText) progressText.textContent = `已打包 ${packedCount} / ${totalCount} 件（${pct}%）`;
+  if (progressText) {
+    progressText.textContent = isEn()
+      ? `Packed ${packedCount} / ${totalCount} items (${pct}%)`
+      : `已打包 ${packedCount} / ${totalCount} 件（${pct}%）`;
+  }
   if (progressFill) progressFill.style.width = `${pct}%`;
-  if (hubSub) hubSub.textContent = `已打包 ${packedCount} / ${totalCount} 件`;
+  if (hubSub) {
+    hubSub.textContent = isEn() ? `Packed ${packedCount} / ${totalCount}` : `已打包 ${packedCount} / ${totalCount} 件`;
+  }
 
   const html = allGroups
     .map((group) => {
@@ -2542,12 +3146,13 @@ function renderPackingList() {
       if (filtered.length === 0) return "";
 
       const groupDone = group.items.filter((it) => Boolean(checks[it.id])).length;
+      const gTitle = isEn() && PACKING_CAT_TITLE_EN[group.id] ? PACKING_CAT_TITLE_EN[group.id] : group.title;
       const itemsHtml = filtered
         .map((it) => {
           const isDone = Boolean(checks[it.id]);
           const svg = PACKING_SVGS[it.icon] || PACKING_SVGS.custom;
           const delBtn = it.isCustom
-            ? `<button type="button" class="packing-del-btn" data-del-pack="${it.id}" aria-label="删除自定义行李">✕</button>`
+            ? `<button type="button" class="packing-del-btn" data-del-pack="${it.id}" aria-label="${isEn() ? "Delete custom item" : "删除自定义行李"}">✕</button>`
             : "";
           return `
             <label class="packing-item ${isDone ? "is-packed" : ""}">
@@ -2566,7 +3171,7 @@ function renderPackingList() {
       return `
         <section class="packing-group">
           <div class="packing-group-head">
-            <h3 class="packing-group-title">${group.title}</h3>
+            <h3 class="packing-group-title">${gTitle}</h3>
             <span class="packing-group-count">${groupDone} / ${group.items.length}</span>
           </div>
           <div class="packing-grid">${itemsHtml}</div>
@@ -2577,7 +3182,7 @@ function renderPackingList() {
 
   container.innerHTML =
     html ||
-    `<div class="packing-group"><p class="ledger-empty">当前筛选下没有行李项目啦 🎉</p></div>`;
+    `<div class="packing-group"><p class="ledger-empty">${isEn() ? "No packing items under this filter 🎉" : "当前筛选下没有行李项目啦 🎉"}</p></div>`;
 
   container.querySelectorAll(".packing-checkbox").forEach((cb) => {
     cb.addEventListener("change", () => {
@@ -2599,7 +3204,7 @@ function renderPackingList() {
       delete map[id];
       savePackingChecks(map);
       renderPackingList();
-      showToast("已删除该行李项目");
+      showToast(isEn() ? "Removed packing item" : "已删除该行李项目");
     });
   });
 }
@@ -3032,14 +3637,18 @@ function renderLedger() {
   if (poolRemainingCny >= 0) {
     setElText(
       "poolRemainingSub",
-      `人均剩余 ${formatMoney("CNY", poolRemainingPerPersonCny)} / 位（约 ${formatMoney("MYR", poolRemainingPerPersonMyr)}）`
+      isEn()
+        ? `Per person: ${formatMoney("CNY", poolRemainingPerPersonCny)} (~${formatMoney("MYR", poolRemainingPerPersonMyr)})`
+        : `人均剩余 ${formatMoney("CNY", poolRemainingPerPersonCny)} / 位（约 ${formatMoney("MYR", poolRemainingPerPersonMyr)}）`
     );
   } else {
     const deficitPerPersonCny = Math.abs(poolRemainingPerPersonCny);
     const deficitPerPersonMyr = deficitPerPersonCny / rate;
     setElText(
       "poolRemainingSub",
-      `⚠️ 已超出公费！每人需补 ${formatMoney("CNY", deficitPerPersonCny)}（约 ${formatMoney("MYR", deficitPerPersonMyr)}）`
+      isEn()
+        ? `⚠️ Over budget! Top up ${formatMoney("CNY", deficitPerPersonCny)} / person (~${formatMoney("MYR", deficitPerPersonMyr)})`
+        : `⚠️ 已超出公费！每人需补 ${formatMoney("CNY", deficitPerPersonCny)}（约 ${formatMoney("MYR", deficitPerPersonMyr)}）`
     );
   }
 
@@ -3049,30 +3658,52 @@ function renderLedger() {
   setElText("poolTotalCnyVal", formatMoney("CNY", poolTotalCny));
   setElText(
     "poolTotalMetaVal",
-    `${formatMoney("MYR", poolTotalMyr)}（${formatMoney("MYR", poolPerPersonMyr)}/位）· 人均 ${formatMoney("CNY", poolTotalCny / people)}`
+    isEn()
+      ? `${formatMoney("MYR", poolTotalMyr)} (${formatMoney("MYR", poolPerPersonMyr)}/pax) · ${formatMoney("CNY", poolTotalCny / people)}/pax`
+      : `${formatMoney("MYR", poolTotalMyr)}（${formatMoney("MYR", poolPerPersonMyr)}/位）· 人均 ${formatMoney("CNY", poolTotalCny / people)}`
   );
   setElText("poolSpentCnyVal", formatMoney("CNY", poolSpentCny));
-  setElText("poolSpentPerPersonVal", `人均已扣 ${formatMoney("CNY", poolSpentCny / people)} / 位`);
+  setElText(
+    "poolSpentPerPersonVal",
+    isEn()
+      ? `Deducted ${formatMoney("CNY", poolSpentCny / people)} / pax`
+      : `人均已扣 ${formatMoney("CNY", poolSpentCny / people)} / 位`
+  );
   setElText("poolRateEcho", String(rate));
 
   // 更新总账卡片（每项都显示人均）
   setElText("totalCnyVal", formatMoney("CNY", totalCny));
-  setElText("totalCnyPerPersonVal", `人均 ${formatMoney("CNY", totalCny / people)} / 位`);
+  setElText(
+    "totalCnyPerPersonVal",
+    isEn() ? `${formatMoney("CNY", totalCny / people)} / pax` : `人均 ${formatMoney("CNY", totalCny / people)} / 位`
+  );
   setElText("totalMyrVal", formatMoney("MYR", totalMyr));
-  setElText("totalMyrPerPersonVal", `人均 ${formatMoney("MYR", totalMyr / people)} / 位`);
+  setElText(
+    "totalMyrPerPersonVal",
+    isEn() ? `${formatMoney("MYR", totalMyr / people)} / pax` : `人均 ${formatMoney("MYR", totalMyr / people)} / 位`
+  );
   setElText("totalCombinedVal", formatMoney("MYR", combinedMyr));
   setElText(
     "totalPerPersonVal",
-    `${people} 人人均约 ${formatMoney("MYR", perPersonMyr)}（约 ${formatMoney("CNY", perPersonMyr * rate)}）`
+    isEn()
+      ? `${people} pax · ~${formatMoney("MYR", perPersonMyr)}/pax (~${formatMoney("CNY", perPersonMyr * rate)})`
+      : `${people} 人人均约 ${formatMoney("MYR", perPersonMyr)}（约 ${formatMoney("CNY", perPersonMyr * rate)}）`
   );
   setElText(
     "preTripSubStat",
-    `¥${preCny.toFixed(0)}(人均¥${(preCny / people).toFixed(0)}) / RM${preMyr.toFixed(0)}(人均RM${(preMyr / people).toFixed(0)})`
+    isEn()
+      ? `¥${preCny.toFixed(0)} (¥${(preCny / people).toFixed(0)}/pax) / RM${preMyr.toFixed(0)} (RM${(preMyr / people).toFixed(0)}/pax)`
+      : `¥${preCny.toFixed(0)}(人均¥${(preCny / people).toFixed(0)}) / RM${preMyr.toFixed(0)}(人均RM${(preMyr / people).toFixed(0)})`
   );
   setElText(
     "dailySubStat",
-    `¥${dailyCny.toFixed(0)}(人均¥${(dailyCny / people).toFixed(0)}) / RM${dailyMyr.toFixed(0)}(人均RM${(dailyMyr / people).toFixed(0)})`
+    isEn()
+      ? `¥${dailyCny.toFixed(0)} (¥${(dailyCny / people).toFixed(0)}/pax) / RM${dailyMyr.toFixed(0)} (RM${(dailyMyr / people).toFixed(0)}/pax)`
+      : `¥${dailyCny.toFixed(0)}(人均¥${(dailyCny / people).toFixed(0)}) / RM${dailyMyr.toFixed(0)}(人均RM${(dailyMyr / people).toFixed(0)})`
   );
+
+  const getGroupShort = (g) => (isEn() && LEDGER_GROUP_EN[g.id] ? LEDGER_GROUP_EN[g.id].shortLabel : g.shortLabel);
+  const getGroupTitle = (g) => (isEn() && LEDGER_GROUP_EN[g.id] ? LEDGER_GROUP_EN[g.id].title : g.title);
 
   const hiddenGroups = loadHiddenLedgerGroups();
   const restoreBar = document.getElementById("ledgerRestoreBar");
@@ -3085,30 +3716,35 @@ function renderLedger() {
       const hiddenChipsHtml = hiddenGroups
         .map((gid) => {
           const g = LEDGER_GROUPS.find((x) => x.id === gid);
-          const lbl = g ? g.shortLabel : gid;
-          return `<button type="button" class="stop-restore-btn" data-restore-ledger="${gid}">恢复 ${lbl}</button>`;
+          const lbl = g ? getGroupShort(g) : gid;
+          return `<button type="button" class="stop-restore-btn" data-restore-ledger="${gid}">${isEn() ? `Show ${lbl}` : `恢复 ${lbl}`}</button>`;
         })
         .join("");
       restoreBar.innerHTML = `
-        <span>✅ 已隐藏 ${hiddenGroups.length} 栏账单（仍计入总账与公费余额，刷新后保持记住）</span>
+        <span>${
+          isEn()
+            ? `✅ ${hiddenGroups.length} day${hiddenGroups.length > 1 ? "s" : ""} hidden (still counted in totals & Public Fund)`
+            : `✅ 已隐藏 ${hiddenGroups.length} 栏账单（仍计入总账与公费余额，刷新后保持记住）`
+        }</span>
         <div class="stop-restore-btns">
           ${hiddenChipsHtml}
-          <button type="button" class="stop-restore-btn is-all" id="restoreAllLedgerBtn">恢复全部</button>
+          <button type="button" class="stop-restore-btn is-all" id="restoreAllLedgerBtn">${isEn() ? "Restore All" : "恢复全部"}</button>
         </div>
       `;
       restoreBar.querySelectorAll("[data-restore-ledger]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const gid = btn.dataset.restoreLedger;
           const g = LEDGER_GROUPS.find((x) => x.id === gid);
+          const lbl = g ? getGroupShort(g) : gid;
           restoreLedgerGroup(gid);
-          showToast(`已恢复「${g ? g.shortLabel : gid}」账单栏`);
+          showToast(isEn() ? `Restored "${lbl}"` : `已恢复「${lbl}」账单栏`);
         });
       });
       const restoreAllBtn = restoreBar.querySelector("#restoreAllLedgerBtn");
       if (restoreAllBtn) {
         restoreAllBtn.addEventListener("click", () => {
           restoreAllLedgerGroups();
-          showToast("已恢复全部账单栏");
+          showToast(isEn() ? "Restored all ledger days" : "已恢复全部账单栏");
         });
       }
     }
@@ -3122,16 +3758,20 @@ function renderLedger() {
   if (visibleGroups.length === 0) {
     container.innerHTML = `
       <div class="ledger-group all-days-done-card">
-        <h3>🎉 所有日期账单栏已隐藏！</h3>
-        <p class="section-desc">所有支出均已完整计入上方总账与公费余额，点击下方按钮可随时重新展开查看。</p>
-        <button type="button" class="ledger-add-btn" id="restoreAllLedgerEmptyBtn">🔄 恢复全部账单栏</button>
+        <h3>${isEn() ? "🎉 All ledger days are hidden!" : "🎉 所有日期账单栏已隐藏！"}</h3>
+        <p class="section-desc">${
+          isEn()
+            ? "All expenses remain counted in the totals and Public Fund above. Tap below to restore anytime."
+            : "所有支出均已完整计入上方总账与公费余额，点击下方按钮可随时重新展开查看。"
+        }</p>
+        <button type="button" class="ledger-add-btn" id="restoreAllLedgerEmptyBtn">${isEn() ? "🔄 Restore All Days" : "🔄 恢复全部账单栏"}</button>
       </div>
     `;
     const emptyRestoreBtn = container.querySelector("#restoreAllLedgerEmptyBtn");
     if (emptyRestoreBtn) {
       emptyRestoreBtn.addEventListener("click", () => {
         restoreAllLedgerGroups();
-        showToast("已恢复全部账单栏");
+        showToast(isEn() ? "Restored all ledger days" : "已恢复全部账单栏");
       });
     }
     return;
@@ -3152,10 +3792,30 @@ function renderLedger() {
     });
 
     const subParts = [];
-    if (gCny > 0) subParts.push(`${formatMoney("CNY", gCny)}（人均 ${formatMoney("CNY", gCny / people)}）`);
-    if (gMyr > 0) subParts.push(`${formatMoney("MYR", gMyr)}（人均 ${formatMoney("MYR", gMyr / people)}）`);
-    const poolPart = gPoolCny > 0 ? ` · 扣公费 ${formatMoney("CNY", gPoolCny)}` : "";
-    const subText = subParts.length ? `小计：${subParts.join(" + ")}${poolPart}` : "暂无已填金额";
+    if (gCny > 0) {
+      subParts.push(
+        isEn()
+          ? `${formatMoney("CNY", gCny)} (${formatMoney("CNY", gCny / people)}/pax)`
+          : `${formatMoney("CNY", gCny)}（人均 ${formatMoney("CNY", gCny / people)}）`
+      );
+    }
+    if (gMyr > 0) {
+      subParts.push(
+        isEn()
+          ? `${formatMoney("MYR", gMyr)} (${formatMoney("MYR", gMyr / people)}/pax)`
+          : `${formatMoney("MYR", gMyr)}（人均 ${formatMoney("MYR", gMyr / people)}）`
+      );
+    }
+    const poolPart = gPoolCny > 0
+      ? isEn()
+        ? ` · Pool ${formatMoney("CNY", gPoolCny)}`
+        : ` · 扣公费 ${formatMoney("CNY", gPoolCny)}`
+      : "";
+    const subText = subParts.length
+      ? `${isEn() ? "Subtotal: " : "小计："}${subParts.join(" + ")}${poolPart}`
+      : isEn()
+      ? "No expenses yet"
+      : "暂无已填金额";
 
     const itemsHtml = list.length
       ? list
@@ -3169,15 +3829,19 @@ function renderLedger() {
             const fromPool = isEntryFromPool(item);
             const icon = EXPENSE_CAT_ICONS[item.category] || "📦";
             const photoBtn = item.photo
-              ? `<button type="button" class="expense-thumb-btn" data-view-photo="${item.id}" title="点击查看账单照片"><img src="${item.photo}" alt="账单照片" /></button>`
+              ? `<button type="button" class="expense-thumb-btn" data-view-photo="${item.id}" title="${isEn() ? "View receipt photo" : "点击查看账单照片"}"><img src="${item.photo}" alt="${isEn() ? "Receipt" : "账单照片"}" /></button>`
               : "";
 
             let badgesHtml = "";
             if (amt > 0) {
-              const perPersonTag = `<span class="expense-split-badge">人均 ${formatMoney(item.currency, perHead)}/位（${hc}人）</span>`;
+              const perPersonTag = `<span class="expense-split-badge">${
+                isEn()
+                  ? `${formatMoney(item.currency, perHead)}/pax (${hc}p)`
+                  : `人均 ${formatMoney(item.currency, perHead)}/位（${hc}人）`
+              }</span>`;
               const poolTag = fromPool
-                ? `<span class="expense-pool-badge is-pool">🏦 扣公费${item.currency === "MYR" ? ` ${formatMoney("CNY", amt * rate)}` : ""}</span>`
-                : `<span class="expense-pool-badge is-self">👤 各自另付</span>`;
+                ? `<span class="expense-pool-badge is-pool">${isEn() ? "🏦 Public Fund" : "🏦 扣公费"}${item.currency === "MYR" ? ` ${formatMoney("CNY", amt * rate)}` : ""}</span>`
+                : `<span class="expense-pool-badge is-self">${isEn() ? "👤 Separate" : "👤 各自另付"}</span>`;
               badgesHtml = `<div class="expense-badges-row">${perPersonTag}${poolTag}</div>`;
             }
 
@@ -3194,32 +3858,39 @@ function renderLedger() {
                   ${photoBtn}
                   <div class="expense-amount-wrap">
                     <span class="expense-amount ${amt === 0 ? "is-zero" : ""}">
-                      ${amt === 0 ? "待填金额" : formatMoney(item.currency, amt)}
+                      ${amt === 0 ? (isEn() ? "Pending" : "待填金额") : formatMoney(item.currency, amt)}
                     </span>
                     ${badgesHtml}
                   </div>
-                  <button type="button" class="expense-op-btn" data-edit-exp="${item.id}">编辑</button>
-                  <button type="button" class="expense-op-btn is-del" data-del-exp="${item.id}">删</button>
+                  <button type="button" class="expense-op-btn" data-edit-exp="${item.id}">${isEn() ? "Edit" : "编辑"}</button>
+                  <button type="button" class="expense-op-btn is-del" data-del-exp="${item.id}">${isEn() ? "Del" : "删"}</button>
                 </div>
               </div>
             `;
           })
           .join("")
-      : `<p class="ledger-empty">当天还没有记账，点上方「＋ 加入开销」或「📷 拍照记账」（默认自动扣公费）</p>`;
+      : `<p class="ledger-empty">${
+          isEn()
+            ? `No expenses yet — tap "＋ Add Expense" or "📷 Receipt" above (deducts from Public Fund by default)`
+            : `当天还没有记账，点上方「＋ 加入开销」或「📷 拍照记账」（默认自动扣公费）`
+        }</p>`;
+
+    const gTitle = getGroupTitle(group);
+    const gShort = getGroupShort(group);
 
     return `
       <section class="ledger-group ${group.isPre ? "is-pre" : ""}">
         <div class="ledger-group-head">
           <div class="ledger-group-top">
             <div class="ledger-group-title-wrap">
-              <h3 class="ledger-group-title">${group.title}</h3>
+              <h3 class="ledger-group-title">${gTitle}</h3>
               <span class="ledger-group-subtotal">${subText}</span>
             </div>
-            <button type="button" class="ledger-hide-btn" data-hide-ledger="${group.id}" title="该日账单已结束，点击隐藏" aria-label="隐藏 ${group.shortLabel} 账单栏">✅</button>
+            <button type="button" class="ledger-hide-btn" data-hide-ledger="${group.id}" title="${isEn() ? "Day finished — tap to hide" : "该日账单已结束，点击隐藏"}" aria-label="${isEn() ? `Hide ${gShort}` : `隐藏 ${gShort} 账单栏`}">✅</button>
           </div>
           <div class="ledger-group-actions">
-            <button type="button" class="ledger-add-btn" data-add-sec="${group.id}">＋ 加入开销</button>
-            <button type="button" class="ledger-cam-btn" data-cam-sec="${group.id}">📷 拍照记账</button>
+            <button type="button" class="ledger-add-btn" data-add-sec="${group.id}">${isEn() ? "＋ Add Expense" : "＋ 加入开销"}</button>
+            <button type="button" class="ledger-cam-btn" data-cam-sec="${group.id}">${isEn() ? "📷 Receipt" : "📷 拍照记账"}</button>
           </div>
         </div>
         <div class="ledger-list">${itemsHtml}</div>
@@ -3231,8 +3902,13 @@ function renderLedger() {
     btn.addEventListener("click", () => {
       const gid = btn.dataset.hideLedger;
       const g = LEDGER_GROUPS.find((x) => x.id === gid);
+      const lbl = g ? getGroupShort(g) : gid;
       hideLedgerGroup(gid);
-      showToast(`已隐藏「${g ? g.shortLabel : gid}」，金额仍计入总账与公费`);
+      showToast(
+        isEn()
+          ? `Hidden "${lbl}" — still counted in totals & Public Fund`
+          : `已隐藏「${lbl}」，金额仍计入总账与公费`
+      );
     });
   });
 
@@ -3258,7 +3934,7 @@ function renderLedger() {
       const id = btn.dataset.delExp;
       await mutateCloudLedger(
         (list) => list.filter((x) => x.id !== id),
-        "已从云端删除该笔记录 ✓"
+        isEn() ? "Deleted from cloud ✓" : "已从云端删除该笔记录 ✓"
       );
     });
   });
@@ -3303,16 +3979,20 @@ function updateSplitModeUI() {
   const curr = (currSelect && currSelect.value) || "CNY";
 
   if (selectedSplitMode === "per_person") {
-    if (labelEl) labelEl.textContent = "每位金额";
+    if (labelEl) labelEl.textContent = isEn() ? "Amount / Person" : "每位金额";
     const total = val * hc;
     if (preview) {
-      preview.textContent = `总金额：${formatMoney(curr, total)}（人均 ${formatMoney(curr, val)} × ${hc} 位）`;
+      preview.textContent = isEn()
+        ? `Total: ${formatMoney(curr, total)} (${formatMoney(curr, val)} × ${hc} ppl)`
+        : `总金额：${formatMoney(curr, total)}（人均 ${formatMoney(curr, val)} × ${hc} 位）`;
     }
   } else {
-    if (labelEl) labelEl.textContent = "总金额";
+    if (labelEl) labelEl.textContent = isEn() ? "Total Amount" : "总金额";
     const perHead = val / hc;
     if (preview) {
-      preview.textContent = `分摊 ${hc} 位 · 人均：${formatMoney(curr, perHead)} / 位`;
+      preview.textContent = isEn()
+        ? `Split ${hc} ppl · Per person: ${formatMoney(curr, perHead)}`
+        : `分摊 ${hc} 位 · 人均：${formatMoney(curr, perHead)} / 位`;
     }
   }
 }
@@ -3345,7 +4025,7 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
   const noteInput = document.getElementById("expenseNoteInput");
 
   if (entry) {
-    titleEl.textContent = "✏️ 编辑开销记录";
+    titleEl.textContent = isEn() ? "✏️ Edit Expense" : "✏️ 编辑开销记录";
     idInput.value = entry.id;
     secSelect.value = entry.section;
     nameInput.value = entry.title;
@@ -3362,7 +4042,13 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
     setSelectedExpenseCat(entry.category || "other");
     updateReceiptPreview(entry.photo || "");
   } else {
-    titleEl.textContent = triggerCamera ? "📷 拍照加入账单" : "➕ 加入一笔开销";
+    titleEl.textContent = triggerCamera
+      ? isEn()
+        ? "📷 Add Receipt Expense"
+        : "📷 拍照加入账单"
+      : isEn()
+      ? "➕ Add Expense"
+      : "➕ 加入一笔开销";
     idInput.value = "";
     secSelect.value = section;
     nameInput.value = "";
@@ -3707,9 +4393,86 @@ function initLedger() {
 }
 
 /* ==========================================================================
+   语言切换控制（中文 / English）
+   ========================================================================== */
+function setLanguage(lang, { rerender = true, announce = false } = {}) {
+  currentLang = lang === "en" ? "en" : "zh";
+  try {
+    localStorage.setItem(STORAGE_KEY_LANG, currentLang);
+  } catch {
+    // ignore
+  }
+
+  applyStaticI18n();
+
+  const langBtn = document.getElementById("langToggleBtn");
+  if (langBtn) {
+    langBtn.setAttribute("aria-pressed", currentLang === "en" ? "true" : "false");
+  }
+
+  const pill = document.getElementById("currentTabPill");
+  if (pill) {
+    pill.textContent = getTabLabel(currentMainTab);
+  }
+
+  if (rerender) {
+    renderWeatherCards();
+    renderDayTabs();
+    renderDayPanel();
+    renderReservations();
+    renderFoodGuide();
+    syncToggleAllTipsBtn();
+    renderPackingList();
+    renderLedger();
+    updateSplitModeUI();
+
+    const syncBar = document.getElementById("cloudSyncBar");
+    const syncTxt = document.getElementById("cloudSyncText");
+    if (syncBar && syncTxt) {
+      if (syncBar.classList.contains("is-ok")) {
+        syncTxt.textContent = isEn() ? "☁️ Cloud ledger synced" : "☁️ 云端共享账本已同步";
+      } else if (syncBar.classList.contains("is-error")) {
+        syncTxt.textContent = isEn()
+          ? "⚠️ Offline mode — showing cached local ledger"
+          : "⚠️ 暂无法连接云端，当前显示本地缓存";
+      } else {
+        syncTxt.textContent = isEn()
+          ? "☁️ Connecting to shared cloud ledger..."
+          : "☁️ 正在连接云端共享账本...";
+      }
+    }
+  }
+
+  if (announce) {
+    showToast(currentLang === "en" ? "Switched to English" : "已切换为中文");
+  }
+}
+
+function initLanguageToggle() {
+  let saved = "zh";
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_LANG);
+    if (raw === "en" || raw === "zh") saved = raw;
+  } catch {
+    // ignore
+  }
+
+  setLanguage(saved, { rerender: false, announce: false });
+
+  const langBtn = document.getElementById("langToggleBtn");
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      const next = currentLang === "en" ? "zh" : "en";
+      setLanguage(next, { rerender: true, announce: true });
+    });
+  }
+}
+
+/* ==========================================================================
    启动初始化
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
+  initLanguageToggle();
   initFontScale();
   renderDayTabs();
   renderDayPanel();

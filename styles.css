@@ -168,6 +168,13 @@ input {
   text-overflow: ellipsis;
 }
 
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .font-control {
   display: inline-flex;
   align-items: center;
@@ -207,32 +214,100 @@ input {
   color: #fff;
 }
 
-@media (max-width: 440px) {
-  .brand {
-    font-size: 0.94rem;
-    gap: 6px;
-  }
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 38px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.14s ease;
+}
 
-  .brand-badge {
-    height: 32px;
-    padding: 0 8px;
-    font-size: 0.82rem;
-  }
+.lang-toggle-btn:hover {
+  border-color: var(--accent-persimmon);
+  background: var(--bg-soft-peach);
+}
 
-  .font-control {
-    padding: 2px 3px 2px 6px;
-    gap: 2px;
-  }
+.lang-toggle-btn:active {
+  transform: scale(0.96);
+}
 
+.lang-toggle-btn .lang-sep {
+  opacity: 0.45;
+  font-weight: 700;
+  margin: 0 1px;
+}
+
+.lang-toggle-btn .lang-opt {
+  padding: 2px 5px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-lang="zh"] .lang-toggle-btn .lang-opt.is-zh,
+html:not([data-lang]) .lang-toggle-btn .lang-opt.is-zh,
+html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
+  background: var(--accent-persimmon);
+  color: #ffffff;
+}
+
+@media (max-width: 520px) {
   .font-control-label {
     display: none;
   }
 
+  .font-control {
+    padding: 2px 3px;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 440px) {
+  .header-inner {
+    gap: 6px;
+  }
+
+  .brand {
+    font-size: 0.9rem;
+    gap: 5px;
+  }
+
+  .brand-badge {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 0.78rem;
+  }
+
+  .header-controls {
+    gap: 4px;
+  }
+
   .font-btn {
-    padding: 4px 9px;
-    min-width: 30px;
-    font-size: 13px;
-    min-height: 30px;
+    padding: 3px 7px;
+    min-width: 26px;
+    font-size: 12px;
+    min-height: 28px;
+  }
+
+  .lang-toggle-btn {
+    min-height: 32px;
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+
+  .lang-toggle-btn .lang-opt {
+    padding: 2px 4px;
   }
 }
 

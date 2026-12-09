@@ -16,20 +16,25 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-font-scale="large">
-  <!-- 顶部栏：左侧「重庆」Logo + 「重庆临时之旅」+ 当前所在栏目，右侧紧邻字号切换 -->
+  <!-- 顶部栏：左侧「重庆」Logo + 「重庆临时之旅」+ 当前所在栏目，右侧紧邻字号切换与中/英切换 -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="返回顶部">
-        <span class="brand-badge" aria-hidden="true">重庆</span>
-        <span class="brand-text">重庆临时之旅</span>
+        <span class="brand-badge" id="brandBadge" aria-hidden="true" data-i18n="brandBadge">重庆</span>
+        <span class="brand-text" id="brandText" data-i18n="brandText">重庆临时之旅</span>
         <span class="current-tab-pill tab-info" id="currentTabPill">资讯</span>
       </a>
 
-      <div class="font-control" role="group" aria-label="字号大小切换">
-        <span class="font-control-label">字号</span>
-        <button type="button" class="font-btn is-active" data-scale="large" id="fontLargeBtn" aria-pressed="true">大</button>
-        <button type="button" class="font-btn" data-scale="medium" id="fontMediumBtn" aria-pressed="false">中</button>
-        <button type="button" class="font-btn" data-scale="small" id="fontSmallBtn" aria-pressed="false">小</button>
+      <div class="header-controls">
+        <div class="font-control" role="group" aria-label="字号大小切换">
+          <span class="font-control-label" data-i18n="fontLabel">字号</span>
+          <button type="button" class="font-btn is-active" data-scale="large" id="fontLargeBtn" aria-pressed="true" data-i18n="fontLarge">大</button>
+          <button type="button" class="font-btn" data-scale="medium" id="fontMediumBtn" aria-pressed="false" data-i18n="fontMedium">中</button>
+          <button type="button" class="font-btn" data-scale="small" id="fontSmallBtn" aria-pressed="false" data-i18n="fontSmall">小</button>
+        </div>
+        <button type="button" class="lang-toggle-btn" id="langToggleBtn" title="切换中文 / English" aria-label="Switch language between Chinese and English">
+          <span class="lang-opt is-zh">中</span><span class="lang-sep">/</span><span class="lang-opt is-en">EN</span>
+        </button>
       </div>
     </div>
   </header>
@@ -46,10 +51,10 @@
         <div class="section-header section-header-row">
           <div>
             <div class="section-kicker">ITINERARY WEATHER</div>
-            <h2 id="weather-heading" class="section-title">🌤️ 行程沿途天气预报</h2>
-            <p class="section-desc">按每日所在地点自动显示（槟城 · 海口 · 重庆 · 龚滩古镇 · 武隆仙女山），每 2 小时（06:00 – 24:00）查看温度曲线与晴雨。</p>
+            <h2 id="weather-heading" class="section-title" data-i18n="weatherHeading">🌤️ 行程沿途天气预报</h2>
+            <p class="section-desc" data-i18n="weatherDesc">按每日所在地点自动显示（槟城 · 海口 · 重庆 · 龚滩古镇 · 武隆仙女山），每 2 小时（06:00 – 24:00）查看温度曲线与晴雨。</p>
           </div>
-          <span class="weather-source-badge" id="weatherSourceBadge">加载预报中...</span>
+          <span class="weather-source-badge" id="weatherSourceBadge" data-i18n="weatherLoading">加载预报中...</span>
         </div>
 
         <div class="weather-list" id="weatherGrid" aria-live="polite"></div>
@@ -59,8 +64,8 @@
       <section id="flights" class="section-block" aria-labelledby="flights-heading">
         <div class="section-header">
           <div class="section-kicker">FLIGHT INFORMATION</div>
-          <h2 id="flights-heading" class="section-title">✈️ 往返航班资讯</h2>
-          <p class="section-desc">海南航空联程往返（槟城 PEN ⇄ 海口 HAK ⇄ 重庆 CKG），两程海口中转均<strong>行李直挂，无需提取及重新托运</strong>。</p>
+          <h2 id="flights-heading" class="section-title" data-i18n="flightsHeading">✈️ 往返航班资讯</h2>
+          <p class="section-desc" data-i18n-html="flightsDesc">海南航空联程往返（槟城 PEN ⇄ 海口 HAK ⇄ 重庆 CKG），两程海口中转均<strong>行李直挂，无需提取及重新托运</strong>。</p>
         </div>
 
         <div class="flight-grid">
@@ -68,51 +73,51 @@
           <article class="flight-card flight-depart">
             <div class="flight-card-head">
               <div class="flight-head-left">
-                <span class="flight-dir-badge badge-depart">去程 · 出发</span>
-                <h3 class="flight-date">11月29日（周日）</h3>
+                <span class="flight-dir-badge badge-depart" data-i18n="flightDepartBadge">去程 · 出发</span>
+                <h3 class="flight-date" data-i18n="flightDepartDate">11月29日（周日）</h3>
               </div>
-              <span class="flight-total-time">总耗时 17小时30分</span>
+              <span class="flight-total-time" data-i18n="flightDepartTotal">总耗时 17小时30分</span>
             </div>
 
             <div class="flight-legs">
               <div class="flight-leg">
                 <div class="leg-meta">
-                  <span class="airline-tag">海南航空 HU478</span>
-                  <span class="aircraft-tag">波音 737 MAX 8 · 飞行 3h 25m</span>
+                  <span class="airline-tag" data-i18n="hu478">海南航空 HU478</span>
+                  <span class="aircraft-tag" data-i18n="hu478Meta">波音 737 MAX 8 · 飞行 3h 25m</span>
                 </div>
                 <div class="leg-route">
                   <div class="leg-point">
                     <div class="leg-time">20:45</div>
                     <div class="leg-code">PEN</div>
-                    <div class="leg-airport">槟城国际机场</div>
+                    <div class="leg-airport" data-i18n="airportPen">槟城国际机场</div>
                   </div>
                   <div class="leg-arrow" aria-hidden="true">
                     <span>3h 25m</span>
                     <div class="arrow-line">✈</div>
                   </div>
                   <div class="leg-point leg-point-end">
-                    <div class="leg-time"><small class="next-day">11月30日</small> 00:10</div>
+                    <div class="leg-time"><small class="next-day" data-i18n="nov30Short">11月30日</small> 00:10</div>
                     <div class="leg-code">HAK · T2</div>
-                    <div class="leg-airport">海口美兰国际机场 T2</div>
+                    <div class="leg-airport" data-i18n="airportHak">海口美兰国际机场 T2</div>
                   </div>
                 </div>
               </div>
 
               <div class="transfer-banner">
-                <div class="transfer-title">🕒 海口美兰 T2 中转 11小时50分</div>
-                <div class="transfer-bag">✓ 行李直挂，无需提取及重新托运</div>
+                <div class="transfer-title" data-i18n="transferOutTitle">🕒 海口美兰 T2 中转 11小时50分</div>
+                <div class="transfer-bag" data-i18n="transferBag">✓ 行李直挂，无需提取及重新托运</div>
               </div>
 
               <div class="flight-leg">
                 <div class="leg-meta">
-                  <span class="airline-tag">海南航空 HU7271</span>
-                  <span class="aircraft-tag">波音 737-800 · 飞行 2h 15m</span>
+                  <span class="airline-tag" data-i18n="hu7271">海南航空 HU7271</span>
+                  <span class="aircraft-tag" data-i18n="hu7271Meta">波音 737-800 · 飞行 2h 15m</span>
                 </div>
                 <div class="leg-route">
                   <div class="leg-point">
-                    <div class="leg-time"><small class="next-day">11月30日</small> 12:00</div>
+                    <div class="leg-time"><small class="next-day" data-i18n="nov30Short">11月30日</small> 12:00</div>
                     <div class="leg-code">HAK · T2</div>
-                    <div class="leg-airport">海口美兰国际机场 T2</div>
+                    <div class="leg-airport" data-i18n="airportHak">海口美兰国际机场 T2</div>
                   </div>
                   <div class="leg-arrow" aria-hidden="true">
                     <span>2h 15m</span>
@@ -121,7 +126,7 @@
                   <div class="leg-point leg-point-end">
                     <div class="leg-time">14:15</div>
                     <div class="leg-code is-highlight">CKG · T3</div>
-                    <div class="leg-airport">重庆江北国际机场 T3</div>
+                    <div class="leg-airport" data-i18n="airportCkg">重庆江北国际机场 T3</div>
                   </div>
                 </div>
               </div>
@@ -133,10 +138,11 @@
                 href="https://www.amap.com/ssr/search?query_type=TQUERY&query=%E9%87%8D%E5%BA%86%E6%B1%9F%E5%8C%97%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BAT3%E8%88%AA%E7%AB%99%E6%A5%BC&city=500000"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n="amapCkgBtn"
               >
                 🗺️ 高德地图看江北机场 T3
               </a>
-              <button type="button" class="copy-soft-btn" data-copy="重庆江北国际机场T3航站楼">
+              <button type="button" class="copy-soft-btn" data-copy="重庆江北国际机场T3航站楼" data-i18n="copyCkgBtn">
                 📋 复制接机航站楼
               </button>
             </div>
@@ -146,23 +152,23 @@
           <article class="flight-card flight-return">
             <div class="flight-card-head">
               <div class="flight-head-left">
-                <span class="flight-dir-badge badge-return">返程 · 回程</span>
-                <h3 class="flight-date">12月6日（周日）</h3>
+                <span class="flight-dir-badge badge-return" data-i18n="flightReturnBadge">返程 · 回程</span>
+                <h3 class="flight-date" data-i18n="flightReturnDate">12月6日（周日）</h3>
               </div>
-              <span class="flight-total-time">总耗时 8小时35分</span>
+              <span class="flight-total-time" data-i18n="flightReturnTotal">总耗时 8小时35分</span>
             </div>
 
             <div class="flight-legs">
               <div class="flight-leg">
                 <div class="leg-meta">
-                  <span class="airline-tag">海南航空 HU7172</span>
-                  <span class="aircraft-tag">波音 737-800 · 飞行 2h 10m</span>
+                  <span class="airline-tag" data-i18n="hu7172">海南航空 HU7172</span>
+                  <span class="aircraft-tag" data-i18n="hu7172Meta">波音 737-800 · 飞行 2h 10m</span>
                 </div>
                 <div class="leg-route">
                   <div class="leg-point">
                     <div class="leg-time">11:05</div>
                     <div class="leg-code is-highlight">CKG · T3</div>
-                    <div class="leg-airport">重庆江北国际机场 T3</div>
+                    <div class="leg-airport" data-i18n="airportCkg">重庆江北国际机场 T3</div>
                   </div>
                   <div class="leg-arrow" aria-hidden="true">
                     <span>2h 10m</span>
@@ -171,41 +177,41 @@
                   <div class="leg-point leg-point-end">
                     <div class="leg-time">13:15</div>
                     <div class="leg-code">HAK · T2</div>
-                    <div class="leg-airport">海口美兰国际机场 T2</div>
+                    <div class="leg-airport" data-i18n="airportHak">海口美兰国际机场 T2</div>
                   </div>
                 </div>
               </div>
 
               <div class="transfer-banner">
-                <div class="transfer-title">🕒 海口美兰 T2 中转 3小时15分</div>
-                <div class="transfer-bag">✓ 行李直挂，无需提取及重新托运</div>
+                <div class="transfer-title" data-i18n="transferBackTitle">🕒 海口美兰 T2 中转 3小时15分</div>
+                <div class="transfer-bag" data-i18n="transferBag">✓ 行李直挂，无需提取及重新托运</div>
               </div>
 
               <div class="flight-leg">
                 <div class="leg-meta">
-                  <span class="airline-tag">海南航空 HU477</span>
-                  <span class="aircraft-tag">波音 737 MAX 8 · 预计飞行 3h 10m</span>
+                  <span class="airline-tag" data-i18n="hu477">海南航空 HU477</span>
+                  <span class="aircraft-tag" data-i18n="hu477Meta">波音 737 MAX 8 · 预计飞行 3h 10m</span>
                 </div>
                 <div class="leg-route">
                   <div class="leg-point">
                     <div class="leg-time">16:30</div>
                     <div class="leg-code">HAK · T2</div>
-                    <div class="leg-airport">海口美兰国际机场 T2</div>
+                    <div class="leg-airport" data-i18n="airportHak">海口美兰国际机场 T2</div>
                   </div>
                   <div class="leg-arrow" aria-hidden="true">
-                    <span>回程</span>
+                    <span data-i18n="returnLegLabel">回程</span>
                     <div class="arrow-line">✈</div>
                   </div>
                   <div class="leg-point leg-point-end">
                     <div class="leg-time">19:40</div>
                     <div class="leg-code">PEN</div>
-                    <div class="leg-airport">槟城国际机场</div>
+                    <div class="leg-airport" data-i18n="airportPen">槟城国际机场</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="flight-reminder">
+            <div class="flight-reminder" data-i18n-html="flightReminder">
               ⚠️ 送机提醒：12月6日早上请提前出发，务必前往 <strong>重庆江北国际机场 T3 航站楼</strong> 值机。
             </div>
           </article>
@@ -216,44 +222,44 @@
       <section id="stay" class="section-block" aria-labelledby="stay-heading">
         <div class="section-header">
           <div class="section-kicker">ACCOMMODATION</div>
-          <h2 id="stay-heading" class="section-title">🏠 我们的重庆住宿</h2>
-          <p class="section-desc">位于解放碑 / 湖广会馆片区，整套三居室含冰箱，适合 6 人一家舒舒服服连住 6 晚。</p>
+          <h2 id="stay-heading" class="section-title" data-i18n="stayHeading">🏠 我们的重庆住宿</h2>
+          <p class="section-desc" data-i18n="stayDesc">位于解放碑 / 湖广会馆片区，整套三居室含冰箱，适合 6 人一家舒舒服服连住 6 晚。</p>
         </div>
 
         <article class="stay-card">
           <div class="stay-top">
             <div>
-              <span class="stay-badge">已预订 · 连住 6 晚</span>
+              <span class="stay-badge" data-i18n="stayBadge">已预订 · 连住 6 晚</span>
               <h3 class="stay-name">湖广·富山江景美宿（重庆解放碑店）</h3>
               <p class="stay-en">Huguang · Fushan River View Homestay (Chongqing Jiefangbei Branch)</p>
-              <p class="stay-address">📍 地址：重庆市渝中区解放东路湖广印巷1号</p>
-              <p class="stay-metro">🚇 最近地铁站：<strong>小什字站</strong>（<span class="line-chip line-1">1号线</span> / <span class="line-chip line-6">6号线</span>，步行约 290 米 / 5 分钟）</p>
+              <p class="stay-address" data-i18n="stayAddress">📍 地址：重庆市渝中区解放东路湖广印巷1号</p>
+              <p class="stay-metro" data-i18n-html="stayMetro">🚇 最近地铁站：<strong>小什字站</strong>（<span class="line-chip line-1">1号线</span> / <span class="line-chip line-6">6号线</span>，步行约 290 米 / 5 分钟）</p>
             </div>
           </div>
 
           <div class="stay-dates-bar" aria-label="入住与退房日期">
             <div class="stay-date-box">
               <span class="stay-date-label">入住 Check-in</span>
-              <strong class="stay-date-val">11月30日（周一）</strong>
-              <span class="stay-date-sub">入住时间 14:00–05:00</span>
+              <strong class="stay-date-val" data-i18n="stayCheckinDate">11月30日（周一）</strong>
+              <span class="stay-date-sub" data-i18n="stayCheckinSub">入住时间 14:00–05:00</span>
             </div>
-            <div class="stay-nights-pill">🌙 6 晚</div>
+            <div class="stay-nights-pill" data-i18n="stayNights">🌙 6 晚</div>
             <div class="stay-date-box">
               <span class="stay-date-label">退房 Check-out</span>
-              <strong class="stay-date-val">12月6日（周日）</strong>
-              <span class="stay-date-sub">12:00 前退房</span>
+              <strong class="stay-date-val" data-i18n="stayCheckoutDate">12月6日（周日）</strong>
+              <span class="stay-date-sub" data-i18n="stayCheckoutSub">12:00 前退房</span>
             </div>
           </div>
 
           <div class="stay-room-info">
-            <div class="stay-room-title">🛋️ 房型：三居室山景整套民宿（含冰箱）· 3 Bedrooms (1 unit)</div>
+            <div class="stay-room-title" data-i18n="stayRoomTitle">🛋️ 房型：三居室山景整套民宿（含冰箱）· 3 Bedrooms (1 unit)</div>
             <div class="stay-tags">
-              <span class="stay-tag">👨‍👩‍👧‍👦 6 位成人</span>
-              <span class="stay-tag">🛏️ 3 张大床（3 Queen Beds）</span>
-              <span class="stay-tag">🍽️ 不含餐</span>
-              <span class="stay-tag">📶 免费 Wi-Fi</span>
-              <span class="stay-tag">❄️ 免费空调</span>
-              <span class="stay-tag">🧊 冰箱 · 吹风机</span>
+              <span class="stay-tag" data-i18n="stayTagGuests">👨‍👩‍👧‍👦 6 位成人</span>
+              <span class="stay-tag" data-i18n="stayTagBeds">🛏️ 3 张大床（3 Queen Beds）</span>
+              <span class="stay-tag" data-i18n="stayTagMeals">🍽️ 不含餐</span>
+              <span class="stay-tag" data-i18n="stayTagWifi">📶 免费 Wi-Fi</span>
+              <span class="stay-tag" data-i18n="stayTagAc">❄️ 免费空调</span>
+              <span class="stay-tag" data-i18n="stayTagAppliances">🧊 冰箱 · 吹风机</span>
             </div>
           </div>
 
@@ -263,6 +269,7 @@
               href="https://www.amap.com/ssr/search?query_type=TQUERY&query=%E6%B9%96%E5%B9%BF%C2%B7%E5%AF%8C%E5%B1%B1%E6%B1%9F%E6%99%AF%E7%BE%8E%E5%AE%BF(%E9%87%8D%E5%BA%86%E8%A7%A3%E6%94%BE%E7%A2%91%E5%BA%97)&city=500000"
               target="_blank"
               rel="noopener noreferrer"
+              data-i18n="amapStayBtn"
             >
               🗺️ 在高德地图中打开民宿位置
             </a>
@@ -271,6 +278,7 @@
               class="copy-btn"
               data-copy="湖广·富山江景美宿(重庆解放碑店) 重庆市渝中区解放东路湖广印巷1号"
               data-label="📋 复制民宿名称与地址"
+              data-i18n="copyStayBtn"
             >
               📋 复制民宿名称与地址
             </button>
@@ -282,22 +290,22 @@
       <section class="section-block extra-ref-section" aria-label="更多出行参考">
         <details class="extra-ref-details">
           <summary class="extra-ref-summary">
-            <span>📌 更多出行参考（景点预约清单 · 美食指南 · 避坑贴士）</span>
-            <span class="extra-ref-hint">点此展开</span>
+            <span data-i18n="extraRefTitle">📌 更多出行参考（景点预约清单 · 美食指南 · 避坑贴士）</span>
+            <span class="extra-ref-hint" data-i18n="extraRefHint">点此展开</span>
           </summary>
 
           <div class="extra-ref-body">
             <!-- 预约清单 -->
             <div id="reservations" class="sub-section-block">
               <div class="section-header">
-                <h3 class="sub-section-title">✅ 景点预约倒计时与清单</h3>
-                <p class="section-desc">按 11月30日抵达重庆自动换算建议预约日期，勾选会自动保存。</p>
+                <h3 class="sub-section-title" data-i18n="resHeading">✅ 景点预约倒计时与清单</h3>
+                <p class="section-desc" data-i18n="resDesc">按 11月30日抵达重庆自动换算建议预约日期，勾选会自动保存。</p>
               </div>
               <div class="reservation-toolbar">
                 <div class="date-calc-box">
-                  <label for="departureDateInput" class="date-label">📅 抵达重庆日期：</label>
+                  <label for="departureDateInput" class="date-label" data-i18n="resDateLabel">📅 抵达重庆日期：</label>
                   <input type="date" id="departureDateInput" class="date-input" />
-                  <button type="button" id="clearDateBtn" class="btn-ghost-sm" hidden>重置为11/30</button>
+                  <button type="button" id="clearDateBtn" class="btn-ghost-sm" hidden data-i18n="resResetBtn">重置为11/30</button>
                 </div>
                 <div class="progress-badge" id="reservationProgress" aria-live="polite">
                   已预约 0 / 5 项
@@ -309,13 +317,13 @@
             <!-- 美食指南 -->
             <div id="food" class="sub-section-block">
               <div class="section-header">
-                <h3 class="sub-section-title">🍲 长辈友好美食与小吃指南</h3>
-                <p class="section-desc">区分「不辣/温和家常菜」与「地道老火锅/解辣小吃」，点按钮可直接高德地图搜店。</p>
+                <h3 class="sub-section-title" data-i18n="foodHeading">🍲 长辈友好美食与小吃指南</h3>
+                <p class="section-desc" data-i18n="foodDesc">区分「不辣/温和家常菜」与「地道老火锅/解辣小吃」，点按钮可直接高德地图搜店。</p>
               </div>
               <div class="food-filters" role="tablist" aria-label="美食分类筛选">
-                <button type="button" class="filter-btn is-active" data-filter="all" id="foodFilterAll">全部推荐</button>
-                <button type="button" class="filter-btn filter-mild" data-filter="mild" id="foodFilterMild">🌿 不辣 / 温和家常菜</button>
-                <button type="button" class="filter-btn filter-spicy" data-filter="spicy" id="foodFilterSpicy">🌶️ 地道老火锅与解辣小吃</button>
+                <button type="button" class="filter-btn is-active" data-filter="all" id="foodFilterAll" data-i18n="foodFilterAll">全部推荐</button>
+                <button type="button" class="filter-btn filter-mild" data-filter="mild" id="foodFilterMild" data-i18n="foodFilterMild">🌿 不辣 / 温和家常菜</button>
+                <button type="button" class="filter-btn filter-spicy" data-filter="spicy" id="foodFilterSpicy" data-i18n="foodFilterSpicy">🌶️ 地道老火锅与解辣小吃</button>
               </div>
               <div class="food-grid" id="foodGrid"></div>
             </div>
@@ -324,7 +332,7 @@
             <div id="tips" class="sub-section-block">
               <div class="section-header section-header-row">
                 <div>
-                  <h3 class="sub-section-title">🛡️ 避坑与出行安全贴士</h3>
+                  <h3 class="sub-section-title" data-i18n="tipsHeading">🛡️ 避坑与出行安全贴士</h3>
                 </div>
                 <button type="button" class="btn-outline" id="toggleAllTipsBtn">全部展开</button>
               </div>
@@ -342,8 +350,8 @@
       <section id="itinerary" class="section-block" aria-labelledby="itinerary-heading">
         <div class="section-header">
           <div class="section-kicker">DAILY ITINERARY</div>
-          <h2 id="itinerary-heading" class="section-title">📅 每日行程安排</h2>
-          <p class="section-desc">点击下方<strong>日期卡片</strong>查看当天行程；某天结束后点右上角<strong>「✅」</strong>隐藏，下次打开或刷新就会直接显示下一天。</p>
+          <h2 id="itinerary-heading" class="section-title" data-i18n="itinHeading">📅 每日行程安排</h2>
+          <p class="section-desc" data-i18n-html="itinDesc">点击下方<strong>日期卡片</strong>查看当天行程；某天结束后点右上角<strong>「✅」</strong>隐藏，下次打开或刷新就会直接显示下一天。</p>
         </div>
 
         <!-- 已隐藏天数恢复栏（有隐藏天数时自动显示） -->
@@ -357,9 +365,9 @@
 
         <!-- 底部上下天快速切换 -->
         <div class="day-pager" id="dayPager" aria-label="切换上一天或下一天">
-          <button type="button" class="pager-btn" id="prevDayBtn">← 上一天</button>
+          <button type="button" class="pager-btn" id="prevDayBtn" data-i18n="prevDayBtn">← 上一天</button>
           <span class="pager-indicator" id="pagerIndicator">11月29日</span>
-          <button type="button" class="pager-btn pager-btn-next" id="nextDayBtn">下一天 →</button>
+          <button type="button" class="pager-btn pager-btn-next" id="nextDayBtn" data-i18n="nextDayBtn">下一天 →</button>
         </div>
       </section>
     </div>
@@ -371,8 +379,8 @@
       <section id="packing" class="section-block" aria-labelledby="packing-heading">
         <div class="section-header">
           <div class="section-kicker">PACKING CHECKLIST</div>
-          <h2 id="packing-heading" class="section-title">🧳 必带行李清单</h2>
-          <p class="section-desc">出发前对照逐项打勾，勾选状态会自动保存。重庆 11 月底至 12 月初湿冷微凉，武隆山区温度更低，记得带足保暖衣物。</p>
+          <h2 id="packing-heading" class="section-title" data-i18n="packHeading">🧳 必带行李清单</h2>
+          <p class="section-desc" data-i18n="packDesc">出发前对照逐项打勾，勾选状态会自动保存。重庆 11 月底至 12 月初湿冷微凉，武隆山区温度更低，记得带足保暖衣物。</p>
         </div>
 
         <!-- 打包进度与筛选栏 -->
@@ -380,9 +388,9 @@
           <div class="packing-progress-top">
             <div class="packing-progress-text" id="packingProgressText">已打包 0 / 0 件</div>
             <div class="packing-filter-group" role="group" aria-label="筛选行李">
-              <button type="button" class="packing-filter-btn is-active" data-pack-filter="all">全部</button>
-              <button type="button" class="packing-filter-btn" data-pack-filter="todo">未打包</button>
-              <button type="button" class="packing-filter-btn" data-pack-filter="done">已打包</button>
+              <button type="button" class="packing-filter-btn is-active" data-pack-filter="all" data-i18n="packFilterAll">全部</button>
+              <button type="button" class="packing-filter-btn" data-pack-filter="todo" data-i18n="packFilterTodo">未打包</button>
+              <button type="button" class="packing-filter-btn" data-pack-filter="done" data-i18n="packFilterDone">已打包</button>
             </div>
           </div>
           <div class="packing-progress-track" aria-hidden="true">
@@ -395,10 +403,11 @@
               id="packingNewInput"
               class="packing-add-input"
               placeholder="还要带什么？输入物品名称添加..."
+              data-i18n-placeholder="packInputPlaceholder"
               maxlength="40"
               aria-label="添加自定义行李物品"
             />
-            <button type="submit" class="packing-add-btn">＋ 添加行李</button>
+            <button type="submit" class="packing-add-btn" data-i18n="packAddBtn">＋ 添加行李</button>
           </form>
         </div>
 
@@ -415,12 +424,12 @@
         <div class="section-header section-header-row">
           <div>
             <div class="section-kicker">SHARED CLOUD LEDGER</div>
-            <h2 id="ledger-heading" class="section-title">💰 重庆共享记账本</h2>
-            <p class="section-desc">所有增删改与账单照片都会<strong>实时上传云端</strong>，大家打开网站即可共同查看与记账，支持按<strong>总数</strong>或<strong>每位</strong>输入。</p>
+            <h2 id="ledger-heading" class="section-title" data-i18n="ledgerHeading">💰 重庆共享记账本</h2>
+            <p class="section-desc" data-i18n-html="ledgerDesc">所有增删改与账单照片都会<strong>实时上传云端</strong>，大家打开网站即可共同查看与记账，支持按<strong>总数</strong>或<strong>每位</strong>输入。</p>
           </div>
           <div class="ledger-header-btns">
-            <button type="button" class="copy-soft-btn" id="refreshCloudLedgerBtn">🔄 刷新同步</button>
-            <button type="button" class="copy-soft-btn" id="exportLedgerBtn">📋 复制汇总</button>
+            <button type="button" class="copy-soft-btn" id="refreshCloudLedgerBtn" data-i18n="ledgerRefreshBtn">🔄 刷新同步</button>
+            <button type="button" class="copy-soft-btn" id="exportLedgerBtn" data-i18n="ledgerExportBtn">📋 复制汇总</button>
           </div>
         </div>
 
@@ -434,25 +443,25 @@
           <div class="pool-card-head">
             <div>
               <span class="pool-kicker">SHARED PUBLIC FUND · CNY</span>
-              <h3 class="pool-title">🏦 旅游公费账户（人民币）</h3>
+              <h3 class="pool-title" data-i18n="poolTitle">🏦 旅游公费账户（人民币）</h3>
             </div>
-            <button type="button" class="pool-edit-btn" id="togglePoolEditBtn">✏️ 调整公费</button>
+            <button type="button" class="pool-edit-btn" id="togglePoolEditBtn" data-i18n="poolEditBtn">✏️ 调整公费</button>
           </div>
 
           <!-- 可折叠公费入金调整区 -->
           <div class="pool-edit-box" id="poolEditBox" hidden>
             <div class="pool-edit-row">
-              <label for="poolPerPersonInput">每人交公费 (RM)：</label>
+              <label for="poolPerPersonInput" data-i18n="poolPerPersonLabel">每人交公费 (RM)：</label>
               <input type="number" id="poolPerPersonInput" class="headcount-input" step="50" min="0" value="1000" />
-              <span>× 6 位 = <strong id="poolEditTotalPreview">RM 6,000.00</strong></span>
+              <span>× 6 = <strong id="poolEditTotalPreview">RM 6,000.00</strong></span>
             </div>
             <div class="pool-edit-actions">
-              <button type="button" class="copy-btn amap-btn-sm" id="savePoolConfigBtn">☁️ 保存公费并同步云端</button>
+              <button type="button" class="copy-btn amap-btn-sm" id="savePoolConfigBtn" data-i18n="poolSaveBtn">☁️ 保存公费并同步云端</button>
             </div>
           </div>
 
           <div class="pool-balance-hero">
-            <div class="pool-balance-label">当前公费剩余（人民币）</div>
+            <div class="pool-balance-label" data-i18n="poolBalanceLabel">当前公费剩余（人民币）</div>
             <div class="pool-balance-val" id="poolRemainingCny">¥ 0.00</div>
             <div class="pool-balance-sub" id="poolRemainingSub">人均剩余 ¥ 0.00 / 位（约 RM 0.00）</div>
           </div>
@@ -463,34 +472,34 @@
 
           <div class="pool-stats-grid">
             <div class="pool-stat-item">
-              <span class="pool-stat-label">公费总存入</span>
+              <span class="pool-stat-label" data-i18n="poolTotalLabel">公费总存入</span>
               <strong class="pool-stat-val" id="poolTotalCnyVal">¥ 9,540.00</strong>
               <span class="pool-stat-sub" id="poolTotalMetaVal">RM 6,000（RM 1,000/位）· 人均 ¥ 1,590.00</span>
             </div>
             <div class="pool-stat-item is-spent">
-              <span class="pool-stat-label">公费已扣除</span>
+              <span class="pool-stat-label" data-i18n="poolSpentLabel">公费已扣除</span>
               <strong class="pool-stat-val" id="poolSpentCnyVal">¥ 0.00</strong>
               <span class="pool-stat-sub" id="poolSpentPerPersonVal">人均已扣 ¥ 0.00 / 位</span>
             </div>
           </div>
-          <p class="pool-note">💡 包车、龚滩古镇住宿、之后加入的门票以及每天每餐开销均自动从公费扣除（以 1 RM = <strong id="poolRateEcho">1.59</strong> ¥ 换算）。</p>
+          <p class="pool-note" data-i18n-html="poolNote">💡 包车、龚滩古镇住宿、之后加入的门票以及每天每餐开销均自动从公费扣除（以 1 RM = <strong id="poolRateEcho">1.59</strong> ¥ 换算）。</p>
         </div>
 
         <!-- 总账概览（全部显示人均） -->
         <div class="ledger-summary-card" id="ledgerSummaryCard">
           <div class="ledger-totals-grid">
             <div class="ledger-total-box is-cny">
-              <span class="ledger-total-label">人民币总支出 (CNY)</span>
+              <span class="ledger-total-label" data-i18n="totalCnyLabel">人民币总支出 (CNY)</span>
               <strong class="ledger-total-amount" id="totalCnyVal">¥ 0.00</strong>
               <span class="ledger-total-sub" id="totalCnyPerPersonVal">人均 ¥ 0.00 / 位</span>
             </div>
             <div class="ledger-total-box is-myr">
-              <span class="ledger-total-label">马币总支出 (MYR)</span>
+              <span class="ledger-total-label" data-i18n="totalMyrLabel">马币总支出 (MYR)</span>
               <strong class="ledger-total-amount" id="totalMyrVal">RM 0.00</strong>
               <span class="ledger-total-sub" id="totalMyrPerPersonVal">人均 RM 0.00 / 位</span>
             </div>
             <div class="ledger-total-box is-combined">
-              <span class="ledger-total-label">全程总花费约合</span>
+              <span class="ledger-total-label" data-i18n="totalCombinedLabel">全程总花费约合</span>
               <strong class="ledger-total-amount" id="totalCombinedVal">RM 0.00</strong>
               <span class="ledger-total-sub" id="totalPerPersonVal">6 人人均约 RM 0.00 / 位</span>
             </div>
@@ -498,13 +507,13 @@
 
           <div class="ledger-meta-bar">
             <div class="ledger-sub-stat">
-              出发前小计：<strong id="preTripSubStat">¥0 / RM0</strong>
+              <span data-i18n="preTripSubLabel">出发前小计：</span><strong id="preTripSubStat">¥0 / RM0</strong>
             </div>
             <div class="ledger-sub-stat">
-              每日开销小计：<strong id="dailySubStat">¥0 / RM0</strong>
+              <span data-i18n="dailySubLabel">每日开销小计：</span><strong id="dailySubStat">¥0 / RM0</strong>
             </div>
             <label class="rate-inline-box">
-              <span>汇率 1 RM =</span>
+              <span data-i18n="rateLabel">汇率 1 RM =</span>
               <input type="number" id="exchangeRateInput" class="rate-input" step="0.01" min="0.1" value="1.59" />
               <span>¥</span>
             </label>
@@ -522,9 +531,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-title">祝大家重庆临时之旅平安顺心、吃得开心、玩得轻松！</p>
-      <p class="footer-note">温馨提示：账本记录与账单照片已同步云端，大家增删实时共看；行李勾选保存在当前设备浏览器中；航班、天气与景点信息以出行当日为准。</p>
-      <a href="#top" class="back-top-btn">↑ 回到页面顶部</a>
+      <p class="footer-title" data-i18n="footerTitle">祝大家重庆临时之旅平安顺心、吃得开心、玩得轻松！</p>
+      <p class="footer-note" data-i18n="footerNote">温馨提示：账本记录与账单照片已同步云端，大家增删实时共看；行李勾选保存在当前设备浏览器中；航班、天气与景点信息以出行当日为准。</p>
+      <a href="#top" class="back-top-btn" data-i18n="backTopBtn">↑ 回到页面顶部</a>
     </div>
   </footer>
 
@@ -533,19 +542,19 @@
     <div class="bottom-nav-inner">
       <button type="button" class="mobile-nav-item is-active" data-tab="info">
         <span class="m-icon" aria-hidden="true">🌤️</span>
-        <span>资讯</span>
+        <span data-i18n="tabInfo">资讯</span>
       </button>
       <button type="button" class="mobile-nav-item" data-tab="itinerary">
         <span class="m-icon" aria-hidden="true">📅</span>
-        <span>行程</span>
+        <span data-i18n="tabItinerary">行程</span>
       </button>
       <button type="button" class="mobile-nav-item" data-tab="packing">
         <span class="m-icon" aria-hidden="true">🧳</span>
-        <span>行李</span>
+        <span data-i18n="tabPacking">行李</span>
       </button>
       <button type="button" class="mobile-nav-item" data-tab="ledger">
         <span class="m-icon" aria-hidden="true">💰</span>
-        <span>账本</span>
+        <span data-i18n="tabLedger">账本</span>
       </button>
     </div>
   </nav>
@@ -562,49 +571,49 @@
         <input type="hidden" id="expenseIdInput" />
 
         <div class="form-row">
-          <label for="expenseSectionSelect" class="form-label">记在哪一栏</label>
+          <label for="expenseSectionSelect" class="form-label" data-i18n="modalSectionLabel">记在哪一栏</label>
           <select id="expenseSectionSelect" class="form-control">
-            <option value="pre">出发前费用（航班/住宿/保险/包车/门票等）</option>
-            <option value="day0">出发日 · 11月29日（周日）海口转机</option>
-            <option value="day1">Day 1 · 11月30日（周一）解放碑 · 洪崖洞</option>
-            <option value="day2">Day 2 · 12月1日（周二）三峡博物馆 · 李子坝</option>
-            <option value="day3">Day 3 · 12月2日（周三）龚滩古镇 · 乌江画廊</option>
-            <option value="day4">Day 4 · 12月3日（周四）仙女山 · 天生三桥</option>
-            <option value="day5">Day 5 · 12月4日（周五）观音桥商圈</option>
-            <option value="day6">Day 6 · 12月5日（周六）下浩里 · 南岸夜景</option>
-            <option value="day7">Day 7 · 12月6日（周日）返程送机</option>
+            <option value="pre" data-i18n="optPre">出发前费用（航班/住宿/保险/包车/门票等）</option>
+            <option value="day0" data-i18n="optDay0">出发日 · 11月29日（周日）海口转机</option>
+            <option value="day1" data-i18n="optDay1">Day 1 · 11月30日（周一）解放碑 · 洪崖洞</option>
+            <option value="day2" data-i18n="optDay2">Day 2 · 12月1日（周二）三峡博物馆 · 李子坝</option>
+            <option value="day3" data-i18n="optDay3">Day 3 · 12月2日（周三）龚滩古镇 · 乌江画廊</option>
+            <option value="day4" data-i18n="optDay4">Day 4 · 12月3日（周四）仙女山 · 天生三桥</option>
+            <option value="day5" data-i18n="optDay5">Day 5 · 12月4日（周五）观音桥商圈</option>
+            <option value="day6" data-i18n="optDay6">Day 6 · 12月5日（周六）下浩里 · 南岸夜景</option>
+            <option value="day7" data-i18n="optDay7">Day 7 · 12月6日（周日）返程送机</option>
           </select>
         </div>
 
         <div class="form-row">
-          <label for="expenseTitleInput" class="form-label">消费项目</label>
-          <input type="text" id="expenseTitleInput" class="form-control" placeholder="例如：德福火锅、景点门票、包车费" required maxlength="50" />
+          <label for="expenseTitleInput" class="form-label" data-i18n="modalTitleLabel">消费项目</label>
+          <input type="text" id="expenseTitleInput" class="form-control" placeholder="例如：德福火锅、景点门票、包车费" data-i18n-placeholder="modalTitlePlaceholder" required maxlength="50" />
         </div>
 
         <!-- 扣款来源：公费扣除 vs 各自另付 -->
         <div class="form-row">
-          <label class="form-label">扣款方式</label>
+          <label class="form-label" data-i18n="modalPoolLabel">扣款方式</label>
           <div class="split-mode-toggle" id="poolModeToggle" role="group" aria-label="选择是否从公费扣除">
-            <button type="button" class="pool-mode-btn is-active" data-pool="true">🏦 从公费扣除</button>
-            <button type="button" class="pool-mode-btn" data-pool="false">👤 各自另付（不扣公费）</button>
+            <button type="button" class="pool-mode-btn is-active" data-pool="true" data-i18n="modalPoolYes">🏦 从公费扣除</button>
+            <button type="button" class="pool-mode-btn" data-pool="false" data-i18n="modalPoolNo">👤 各自另付（不扣公费）</button>
           </div>
         </div>
 
         <!-- 计费方式：总数 vs 每位 -->
         <div class="form-row">
-          <label class="form-label">输入方式</label>
+          <label class="form-label" data-i18n="modalSplitLabel">输入方式</label>
           <div class="split-mode-toggle" id="splitModeToggle" role="group" aria-label="选择按总数或每位输入">
-            <button type="button" class="split-mode-btn is-active" data-split="total">🧾 整笔总数</button>
-            <button type="button" class="split-mode-btn" data-split="per_person">👤 每位金额</button>
+            <button type="button" class="split-mode-btn is-active" data-split="total" data-i18n="modalSplitTotal">🧾 整笔总数</button>
+            <button type="button" class="split-mode-btn" data-split="per_person" data-i18n="modalSplitPer">👤 每位金额</button>
           </div>
         </div>
 
         <div class="form-row form-row-2col">
           <div>
-            <label for="expenseCurrencySelect" class="form-label">币种</label>
+            <label for="expenseCurrencySelect" class="form-label" data-i18n="modalCurrencyLabel">币种</label>
             <select id="expenseCurrencySelect" class="form-control">
-              <option value="CNY">¥ 人民币 (CNY)</option>
-              <option value="MYR">RM 马币 (MYR)</option>
+              <option value="CNY" data-i18n="optCny">¥ 人民币 (CNY)</option>
+              <option value="MYR" data-i18n="optMyr">RM 马币 (MYR)</option>
             </select>
           </div>
           <div>
@@ -616,54 +625,54 @@
         <!-- 人数与实时人均/总金额预览（始终可见，方便看人均） -->
         <div class="per-person-box" id="perPersonBox">
           <div class="per-person-row">
-            <label for="expenseHeadcountInput" class="per-person-label">分摊人数：</label>
+            <label for="expenseHeadcountInput" class="per-person-label" data-i18n="modalPeopleLabel">分摊人数：</label>
             <input type="number" id="expenseHeadcountInput" class="headcount-input" min="1" max="30" step="1" value="6" />
-            <span>位</span>
+            <span data-i18n="modalPeopleUnit">位</span>
           </div>
           <div class="per-person-preview" id="perPersonPreview">人均：¥ 0.00 / 位</div>
         </div>
 
         <div class="form-row">
-          <label class="form-label">分类标签</label>
+          <label class="form-label" data-i18n="modalCatLabel">分类标签</label>
           <div class="category-chip-grid" id="expenseCategoryGrid">
-            <button type="button" class="cat-chip is-active" data-cat="food">🍜 餐饮</button>
-            <button type="button" class="cat-chip" data-cat="transport">🚐 交通</button>
-            <button type="button" class="cat-chip" data-cat="ticket">🎟️ 门票</button>
-            <button type="button" class="cat-chip" data-cat="shopping">🛍️ 购物</button>
-            <button type="button" class="cat-chip" data-cat="stay">🏠 住宿</button>
-            <button type="button" class="cat-chip" data-cat="flight">✈️ 航班</button>
-            <button type="button" class="cat-chip" data-cat="insurance">🛡️ 保险</button>
-            <button type="button" class="cat-chip" data-cat="other">📦 其他</button>
+            <button type="button" class="cat-chip is-active" data-cat="food" data-i18n="catFood">🍜 餐饮</button>
+            <button type="button" class="cat-chip" data-cat="transport" data-i18n="catTransport">🚐 交通</button>
+            <button type="button" class="cat-chip" data-cat="ticket" data-i18n="catTicket">🎟️ 门票</button>
+            <button type="button" class="cat-chip" data-cat="shopping" data-i18n="catShopping">🛍️ 购物</button>
+            <button type="button" class="cat-chip" data-cat="stay" data-i18n="catStay">🏠 住宿</button>
+            <button type="button" class="cat-chip" data-cat="flight" data-i18n="catFlight">✈️ 航班</button>
+            <button type="button" class="cat-chip" data-cat="insurance" data-i18n="catInsurance">🛡️ 保险</button>
+            <button type="button" class="cat-chip" data-cat="other" data-i18n="catOther">📦 其他</button>
           </div>
         </div>
 
         <div class="form-row">
-          <label for="expenseNoteInput" class="form-label">备注（可选）</label>
-          <input type="text" id="expenseNoteInput" class="form-control" placeholder="例如：6人餐、微信支付、谁垫付" maxlength="80" />
+          <label for="expenseNoteInput" class="form-label" data-i18n="modalNoteLabel">备注（可选）</label>
+          <input type="text" id="expenseNoteInput" class="form-control" placeholder="例如：6人餐、微信支付、谁垫付" data-i18n-placeholder="modalNotePlaceholder" maxlength="80" />
         </div>
 
         <!-- 拍照 / 上传账单照片 -->
         <div class="form-row">
-          <label class="form-label">📷 账单 / 收据照片（可选，自动上传云端共看）</label>
+          <label class="form-label" data-i18n="modalReceiptLabel">📷 账单 / 收据照片（可选，自动上传云端共看）</label>
           <div class="receipt-upload-bar">
             <label class="receipt-btn receipt-camera-btn">
-              📷 拍照加入账单
+              <span data-i18n="modalCameraBtn">📷 拍照加入账单</span>
               <input type="file" id="expenseCameraInput" accept="image/*" capture="environment" hidden />
             </label>
             <label class="receipt-btn receipt-album-btn">
-              🖼️ 从相册选择
+              <span data-i18n="modalAlbumBtn">🖼️ 从相册选择</span>
               <input type="file" id="expenseAlbumInput" accept="image/*" hidden />
             </label>
           </div>
           <div class="receipt-preview-box" id="receiptPreviewBox" hidden>
             <img id="receiptPreviewImg" alt="账单照片预览" />
-            <button type="button" class="receipt-remove-btn" id="removeReceiptBtn">✕ 移除照片</button>
+            <button type="button" class="receipt-remove-btn" id="removeReceiptBtn" data-i18n="modalRemoveReceipt">✕ 移除照片</button>
           </div>
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="btn-outline" id="cancelExpenseBtn">取消</button>
-          <button type="submit" class="copy-btn modal-save-btn" id="saveExpenseBtn">☁️ 保存并上传云端</button>
+          <button type="button" class="btn-outline" id="cancelExpenseBtn" data-i18n="modalCancelBtn">取消</button>
+          <button type="submit" class="copy-btn modal-save-btn" id="saveExpenseBtn" data-i18n="modalSaveBtn">☁️ 保存并上传云端</button>
         </div>
       </form>
     </div>
@@ -671,7 +680,7 @@
 
   <!-- 账单照片全屏预览灯箱 -->
   <div class="lightbox-backdrop" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="账单照片预览">
-    <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="关闭大图">✕ 关闭</button>
+    <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="关闭大图" data-i18n="lightboxClose">✕ 关闭</button>
     <img id="lightboxImg" alt="账单大图" />
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
