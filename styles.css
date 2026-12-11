@@ -1,64 +1,66 @@
 /* ==========================================================================
-   重庆临时之旅 — DESIGN.md 暖纸编辑风 · 精致高对比易读设计系统
-   Inspired by Airbnb · Claude · Oura (VoltAgent/awesome-design-md)
+   重庆临时之旅 — Apple 极简设计系统 (VoltAgent/awesome-design-md · apple/DESIGN.md)
    ========================================================================== */
 
 :root {
-  /* 暖纸与深炭色板：安静、柔和、高对比度 */
-  --bg-paper: #faf8f4;
+  /* Apple 极简中性画布 + 单一 Action Blue 交互主色 */
+  --bg-paper: #f5f5f7;
   --bg-card: #ffffff;
-  --bg-soft-warm: #f4efe6;
-  --bg-soft-sage: #eef6f0;
-  --bg-soft-peach: #fdf1ec;
-  --bg-soft-sky: #eef4fc;
+  --bg-soft-warm: #fafafc;
+  --bg-soft-sage: #edf8f0;
+  --bg-soft-peach: #eef5ff;
+  --bg-soft-sky: #eef5ff;
 
-  --ink-primary: #1a1816;
-  --ink-secondary: #4d4740;
-  --ink-muted: #7a7268;
+  --ink-primary: #1d1d1f;
+  --ink-secondary: #333333;
+  --ink-muted: #6e6e73;
 
-  --accent-persimmon: #c94f35;
-  --accent-persimmon-dark: #ab3d26;
-  --accent-sage: #26694a;
-  --accent-sage-dark: #1b4d36;
-  --accent-honey: #a8640b;
-  --accent-honey-bg: #fdf5e3;
-  --accent-honey-border: #e7c985;
-  --accent-amap: #1d5bbf;
-  --accent-amap-dark: #154799;
+  --accent-persimmon: #0071e3;
+  --accent-persimmon-dark: #0066cc;
+  --accent-sky-dark: #2997ff;
+  --accent-sage: #248a3d;
+  --accent-sage-dark: #1c6e30;
+  --accent-honey: #9a6700;
+  --accent-honey-bg: #f5f5f7;
+  --accent-honey-border: #d2d2d7;
+  --accent-amap: #0066cc;
+  --accent-amap-dark: #004fa3;
 
-  --border-soft: #e8e1d6;
-  --border-strong: #d6cbbd;
+  --border-soft: rgba(0, 0, 0, 0.07);
+  --border-strong: #d2d2d7;
 
-  --shadow-card: 0 1px 3px rgba(26, 24, 22, 0.04), 0 8px 24px rgba(26, 24, 22, 0.06);
-  --shadow-soft: 0 1px 2px rgba(26, 24, 22, 0.04), 0 4px 12px rgba(26, 24, 22, 0.04);
-  --shadow-float: 0 12px 36px rgba(26, 24, 22, 0.14);
+  /* Apple 原则：卡片与按钮不加厚重阴影，仅浮层/弹窗使用柔光投影 */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-soft: none;
+  --shadow-float: 0 16px 48px rgba(0, 0, 0, 0.16);
 
-  --radius-xl: 20px;
-  --radius-lg: 16px;
-  --radius-md: 12px;
+  --radius-xl: 18px;
+  --radius-lg: 14px;
+  --radius-md: 11px;
+  --radius-sm: 8px;
   --radius-pill: 9999px;
 
-  --font-display: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Inter", "Noto Sans SC", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Inter", "Noto Sans SC", system-ui, sans-serif;
 
   /* 默认「大」字号（19px），可向下切换为「中」(16px) 与「小」(14px) */
   --base-font-size: 19px;
-  --line-height: 1.72;
+  --line-height: 1.56;
 }
 
 html[data-font-scale="large"] {
   --base-font-size: 19px;
-  --line-height: 1.72;
+  --line-height: 1.56;
 }
 
 html[data-font-scale="medium"] {
   --base-font-size: 16px;
-  --line-height: 1.65;
+  --line-height: 1.52;
 }
 
 html[data-font-scale="small"] {
   --base-font-size: 14px;
-  --line-height: 1.58;
+  --line-height: 1.48;
 }
 
 *,
@@ -76,7 +78,9 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 1rem;
+  font-weight: 400;
   line-height: var(--line-height);
+  letter-spacing: -0.012em;
   color: var(--ink-primary);
   background-color: var(--bg-paper);
   -webkit-font-smoothing: antialiased;
@@ -4263,23 +4267,24 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 }
 
 /* ==========================================================================
-   DESIGN.md 精品视觉精修层（Airbnb 温度 × Claude 暖纸编辑 × Oura 克制层次）
+   APPLE MINIMALIST DESIGN SYSTEM (VoltAgent/awesome-design-md · apple/DESIGN.md)
+   纯白卡片 × #f5f5f7 浅灰画布 × #1d1d1f 墨黑字体 × #0071e3 Apple Action Blue
    ========================================================================== */
 
-/* 1. 版心与柔和切换动效 */
+/* 1. 留白与版心 + 丝滑视图切换 */
 .container {
   width: min(980px, 100% - 28px);
 }
 
 .main-content {
-  padding-top: 26px;
-  gap: 40px;
+  padding-top: 28px;
+  gap: 44px;
 }
 
 @keyframes panelFadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -4288,69 +4293,135 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 }
 
 .tab-panel.is-active {
-  animation: panelFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: panelFadeIn 0.24s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-/* 2. 顶部毛玻璃导航栏 & 精致按钮 */
+/* 2. 顶部 Apple 毛玻璃导航栏 + iOS 分段胶囊控件 */
 .site-header {
-  background: rgba(250, 248, 244, 0.88);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-  border-bottom: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.brand {
+  font-weight: 600;
+  color: var(--ink-primary);
 }
 
 .brand-badge {
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(201, 79, 53, 0.24);
-  font-weight: 800;
+  background: #1d1d1f;
+  color: #ffffff;
+  border-radius: 9px;
+  box-shadow: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .brand-text {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-}
-
-.font-control,
-.lang-toggle-btn {
-  border: 1px solid var(--border-soft);
-  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04);
-}
-
-.lang-toggle-btn:hover {
-  border-color: var(--ink-primary);
-  background: var(--bg-card);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
 }
 
 .current-tab-pill {
-  border-width: 1px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  background: #f5f5f7 !important;
+  color: #6e6e73 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-/* 3. 编辑风衬线标题 & 等宽对齐数字（Tabular Numerals） */
+/* iOS Segmented Control 风格的字号与语言切换 */
+.font-control {
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: none;
+  padding: 2px 3px 2px 8px;
+}
+
+.font-control-label {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.font-btn {
+  color: var(--ink-muted);
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.font-btn.is-active {
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.lang-toggle-btn {
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--ink-muted);
+  font-weight: 600;
+  box-shadow: none;
+  padding: 2px 3px;
+  min-height: 36px;
+}
+
+.lang-toggle-btn:hover {
+  border-color: rgba(0, 0, 0, 0.14);
+  background: #ededf0;
+}
+
+.lang-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.lang-toggle-btn .lang-sep {
+  display: none;
+}
+
+.lang-toggle-btn .lang-opt {
+  padding: 4px 8px;
+}
+
+html[data-lang="zh"] .lang-toggle-btn .lang-opt.is-zh,
+html:not([data-lang]) .lang-toggle-btn .lang-opt.is-zh,
+html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. SF Pro 极简排版（400 正文 / 600 标题 / 紧致字距 / 等宽数字） */
 .section-kicker {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--accent-persimmon);
-  margin-bottom: 5px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: 1.52rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.28;
+  font-size: 1.62rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
   color: var(--ink-primary);
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .section-desc {
   font-size: 0.92rem;
-  line-height: 1.65;
-  color: var(--ink-secondary);
+  font-weight: 400;
+  line-height: 1.54;
+  color: var(--ink-muted);
+}
+
+.section-desc strong {
+  color: var(--ink-primary);
+  font-weight: 600;
 }
 
 .day-title,
@@ -4360,10 +4431,16 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 .sub-section-title,
 .ledger-group-title,
 .packing-group-title,
-.modal-title {
+.modal-title,
+.sub-heading {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.sub-heading {
+  font-size: 1.04rem;
 }
 
 .leg-time,
@@ -4382,7 +4459,7 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
   font-variant-numeric: tabular-nums;
 }
 
-/* 4. 统一 1px 精致发丝边框 + 柔和环境投影（去除厚重2px边框与卡通彩条） */
+/* 4. 极简无厚重阴影卡片系统（靠纯白与浅灰表面交替区分层次） */
 .flight-card,
 .stay-card,
 .day-panel,
@@ -4394,17 +4471,17 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 .res-group,
 .food-card,
 .accordion-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  box-shadow: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .flight-depart,
 .flight-return,
 .ledger-group.is-pre {
-  border-top: 1px solid var(--border-soft);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .flight-card-head,
@@ -4412,134 +4489,122 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 .packing-group-head,
 .day-header,
 .modal-head {
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid #f0f0f0;
 }
 
+/* 内嵌浅珍珠灰块（Apple Surface Pearl #fafafc / #f5f5f7） */
 .flight-leg,
 .stay-dates-bar,
 .stay-room-info,
-.timeline-card,
-.driver-box-details,
-.meal-row-details,
-.day-map-section,
-.ledger-total-box,
-.expense-item,
-.packing-item,
-.res-item,
-.map-legend-card,
-.per-person-box {
-  border: 1px solid var(--border-soft);
+.per-person-box,
+.transfer-banner,
+.flight-reminder,
+.metro-box,
+.timeline-tip,
+.ledger-total-box {
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
   box-shadow: none;
 }
 
-.flight-leg,
-.stay-dates-bar,
-.stay-room-info,
-.per-person-box {
-  background: var(--bg-paper);
+.transfer-banner,
+.flight-reminder,
+.timeline-tip {
+  color: var(--ink-secondary);
 }
 
-.timeline-card {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
+.flight-dir-badge,
+.stay-badge,
+.day-badge,
+.weather-source-badge,
+.progress-badge,
+.stay-nights-pill,
+.stay-tag,
+.route-step,
+.driver-spot,
+.timeline-time,
+.tag {
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: none;
 }
 
-.timeline-card.is-nature {
-  border-left: 3px solid var(--accent-sage);
+.flight-dir-badge.badge-depart,
+.day-badge,
+.stay-badge {
+  background: #eef5ff;
+  color: #0066cc;
+  border: none;
 }
 
-.expense-item {
-  background: var(--bg-card);
-  border-radius: var(--radius-md);
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+.flight-dir-badge.badge-return {
+  background: #edf8f0;
+  color: #248a3d;
+  border: none;
 }
 
-.expense-item:hover {
-  border-color: var(--border-strong);
-  background: #fdfcfa;
+.route-step {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  border: none;
+  font-weight: 600;
 }
 
-.expense-item.is-from-pool {
-  border-left: 3px solid var(--accent-sage);
+.route-arrow {
+  color: #86868b;
 }
 
-.packing-item {
-  background: var(--bg-card);
-  border-radius: var(--radius-md);
-  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+.stay-tag {
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.packing-item:hover {
-  border-color: var(--border-strong);
+.leg-code.is-highlight {
+  color: #0066cc;
 }
 
-.packing-item.is-packed {
-  background: var(--bg-soft-sage);
-  border-color: #c5e3ce;
-}
-
-/* 5. Airbnb 风格克制按钮与交互反馈（去除硬阴影，加入细腻按压反馈） */
+/* 5. Apple 单一 Action Blue (#0071e3) 全胶囊主按钮 + scale(0.95) 按压反馈 */
 .copy-btn,
 .ledger-add-btn,
 .packing-add-btn,
-.modal-save-btn {
-  border: 1px solid transparent;
-  background: var(--accent-persimmon);
+.modal-save-btn,
+.amap-btn-primary {
+  border: none;
+  border-radius: 9999px;
+  background: #0071e3;
   color: #ffffff;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(201, 79, 53, 0.22);
-  transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.16s ease, transform 0.12s ease;
 }
 
 .copy-btn:hover,
 .ledger-add-btn:hover,
 .packing-add-btn:hover,
-.modal-save-btn:hover {
-  background: var(--accent-persimmon-dark);
-  box-shadow: 0 4px 14px rgba(171, 61, 38, 0.28);
-  transform: translateY(-1px);
-}
-
-.copy-btn:active,
-.ledger-add-btn:active,
-.packing-add-btn:active,
-.amap-btn:active,
-.copy-soft-btn:active,
-.ledger-cam-btn:active,
-.pager-btn:active,
-.day-tab:active,
-.hide-day-btn:active,
-.stop-hide-btn:active,
-.ledger-hide-btn:active {
-  transform: scale(0.97);
-}
-
-.amap-btn {
-  border: 1px solid #c6daf7;
-  background: var(--bg-soft-sky);
-  color: var(--accent-amap);
-  font-weight: 700;
+.modal-save-btn:hover,
+.amap-btn-primary:hover {
+  background: #0066cc;
   box-shadow: none;
+  transform: none;
+}
+
+/* 次要按钮：纯白底 + Apple Action Blue 描边或淡灰描边全胶囊 */
+.amap-btn {
+  border: 1px solid rgba(0, 113, 227, 0.35);
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #0066cc;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
 }
 
 .amap-btn:hover {
-  background: var(--accent-amap);
-  border-color: var(--accent-amap);
+  background: #0071e3;
+  border-color: #0071e3;
   color: #ffffff;
-}
-
-.amap-btn-primary {
-  background: var(--accent-amap);
-  border-color: var(--accent-amap);
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(29, 91, 191, 0.22);
-}
-
-.amap-btn-primary:hover {
-  background: var(--accent-amap-dark);
-  border-color: var(--accent-amap-dark);
-  transform: translateY(-1px);
 }
 
 .copy-soft-btn,
@@ -4547,13 +4612,17 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 .pager-btn,
 .ledger-cam-btn,
 .map-reset-btn,
-.expense-op-btn {
-  border: 1px solid var(--border-strong);
-  background: var(--bg-card);
-  color: var(--ink-primary);
+.copy-all-btn,
+.copy-account-btn,
+.expense-op-btn,
+.back-top-btn {
+  border: 1px solid #d2d2d7;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #1d1d1f;
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04);
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+  box-shadow: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
 }
 
 .copy-soft-btn:hover,
@@ -4561,54 +4630,85 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 .pager-btn:hover:not(:disabled),
 .ledger-cam-btn:hover,
 .map-reset-btn:hover,
-.expense-op-btn:hover {
-  border-color: var(--ink-primary);
-  background: var(--bg-paper);
-  color: var(--ink-primary);
+.copy-all-btn:hover,
+.copy-account-btn:hover,
+.expense-op-btn:hover,
+.back-top-btn:hover {
+  background: #f5f5f7;
+  border-color: #86868b;
+  color: #1d1d1f;
 }
 
 .expense-op-btn.is-del:hover {
-  border-color: #c9372c;
-  background: #fff2f0;
-  color: #c9372c;
+  border-color: #ff3b30;
+  background: #fff2f1;
+  color: #d70015;
 }
 
-/* 6. 统一优雅的「✅」完成隐藏图标按钮 */
+/* Apple 规范：所有按钮点击态统一 scale(0.95) */
+.copy-btn:active,
+.ledger-add-btn:active,
+.packing-add-btn:active,
+.modal-save-btn:active,
+.amap-btn:active,
+.amap-btn-primary:active,
+.copy-soft-btn:active,
+.btn-outline:active,
+.pager-btn:active,
+.ledger-cam-btn:active,
+.map-reset-btn:active,
+.copy-all-btn:active,
+.expense-op-btn:active,
+.day-tab:active,
+.hide-day-btn:active,
+.stop-hide-btn:active,
+.ledger-hide-btn:active,
+.mobile-nav-item:active {
+  transform: scale(0.95);
+}
+
+/* 6. 「✅」完成隐藏图标按钮（Apple iOS 极简方圆块） */
 .hide-day-btn,
 .stop-hide-btn,
 .ledger-hide-btn {
-  border: 1px solid #c7e2cf;
-  background: var(--bg-soft-sage);
-  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04);
+  border: 1px solid rgba(36, 138, 61, 0.22);
+  background: #edf8f0;
+  border-radius: 11px;
+  box-shadow: none;
 }
 
 .hide-day-btn:hover,
 .stop-hide-btn:hover,
 .ledger-hide-btn:hover {
-  background: #dcf1e2;
-  border-color: var(--accent-sage);
+  background: #dcf4e3;
+  border-color: rgba(36, 138, 61, 0.45);
+  transform: none;
 }
 
-/* 7. 每日日期卡片（Airbnb 柔和胶囊悬浮感） */
+/* 7. 行程日期选择卡（#itinerary 极简黑白胶囊对比） */
+.day-tabs {
+  gap: 8px;
+}
+
 .day-tab {
-  border: 1px solid var(--border-soft);
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease, background-color 0.18s ease;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 14px;
+  box-shadow: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
 }
 
 .day-tab:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-card);
+  border-color: #86868b;
+  transform: none;
+  box-shadow: none;
 }
 
 .day-tab.is-active {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
+  background: #1d1d1f;
+  border-color: #1d1d1f;
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(26, 24, 22, 0.18);
+  box-shadow: none;
 }
 
 .day-tab.is-active .day-tab-date,
@@ -4617,110 +4717,319 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 }
 
 .day-tab.is-active .day-tab-week {
-  color: rgba(255, 255, 255, 0.72);
+  color: #a1a1a6;
 }
 
-/* 8. 折叠模块（司机定位、早/午/晚餐饮、更多参考）精致化 */
+/* 8. 行程详情：时间线、司机折叠栏、三餐折叠行、实景路线图 */
+.timeline-card {
+  background: #fafafc;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.timeline-card.is-nature {
+  border-left: 3px solid #248a3d;
+}
+
+.timeline-time {
+  background: #ffffff;
+  color: #1d1d1f;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.timeline-title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #1d1d1f;
+}
+
+.timeline-desc {
+  color: #333333;
+}
+
 .driver-box-details,
 .meal-row-details {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.driver-box-summary:hover,
+.meal-row-summary:hover,
+.extra-ref-summary:hover {
+  background: #fafafc;
 }
 
 .driver-box-details[open],
 .meal-row-details[open] {
-  border-color: var(--border-strong);
+  border-color: rgba(0, 0, 0, 0.14);
 }
 
 .driver-summary-pill,
 .meal-row-pill,
 .extra-ref-hint {
-  background: var(--bg-soft-warm);
-  color: var(--ink-secondary);
-  border: 1px solid var(--border-soft);
+  background: #f5f5f7;
+  color: #6e6e73;
+  border: none;
   font-weight: 600;
+}
+
+.driver-item,
+.dining-item {
+  background: #fafafc;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+}
+
+.day-map-section {
+  background: #fafafc;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+}
+
+.day-map-canvas {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+.map-legend-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.map-legend-card.is-next-stop {
+  background: #eef5ff;
+  border-color: rgba(0, 113, 227, 0.35);
+}
+
+.map-legend-card.is-next-stop .legend-num {
+  background: #0071e3 !important;
 }
 
 .day-restore-bar,
 .map-restore-bar {
-  background: var(--bg-soft-warm);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-md);
-  color: var(--ink-secondary);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  color: #333333;
 }
 
-/* 9. 旅游公费账户主卡（深森系高端金融卡片感，仿 Apple Wallet / Wise） */
+.map-restore-btn,
+.stop-restore-btn {
+  border: 1px solid #d2d2d7;
+  border-radius: 9999px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+.map-restore-btn.is-all,
+.stop-restore-btn.is-all {
+  background: #0071e3;
+  border-color: #0071e3;
+  color: #ffffff;
+}
+
+/* 9. 账本：Apple 深空黑钛金属公费主卡（Apple Card / Dark Tile 对比美学） */
 .pool-card {
-  background: linear-gradient(150deg, #163528 0%, #1f4b38 56%, #285f47 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 22px;
-  padding: 22px 20px;
-  box-shadow: 0 12px 32px rgba(22, 53, 40, 0.22);
+  background: #1d1d1f;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px 22px;
+  box-shadow: none;
   gap: 16px;
 }
 
 .pool-card.is-over {
-  background: linear-gradient(150deg, #8c2214 0%, #b33320 100%);
-  box-shadow: 0 12px 32px rgba(140, 34, 20, 0.24);
+  background: #3a1214;
+  border-color: rgba(255, 69, 58, 0.35);
+  box-shadow: none;
 }
 
-.pool-balance-hero {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(8px);
-  border-radius: 16px;
-  padding: 16px 18px;
-}
-
-.pool-balance-val {
-  font-size: 2.15rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-}
-
-.pool-balance-sub {
-  color: #f7e4a8;
+.pool-kicker {
+  color: #a1a1a6;
   font-weight: 600;
+  letter-spacing: 0.1em;
 }
 
-.pool-progress-track {
-  height: 7px;
-  background: rgba(0, 0, 0, 0.24);
-}
-
-.pool-progress-fill {
-  background: linear-gradient(90deg, #f3d078, #7ce098);
-}
-
-.pool-stat-item {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
-  padding: 12px 14px;
+.pool-title {
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .pool-edit-btn {
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-radius: 9999px;
   font-weight: 600;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .pool-edit-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.38);
 }
 
-/* 10. 表单输入与弹窗（Airbnb 极简聚焦边框） */
+.pool-balance-hero {
+  background: #272729;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.pool-balance-label {
+  color: #a1a1a6;
+  font-weight: 600;
+}
+
+.pool-balance-val {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.pool-balance-sub {
+  color: #2997ff;
+  font-weight: 600;
+}
+
+.pool-card.is-over .pool-balance-sub {
+  color: #ff6961;
+}
+
+.pool-progress-track {
+  height: 6px;
+  background: #333336;
+}
+
+.pool-progress-fill {
+  background: #2997ff;
+}
+
+.pool-card.is-over .pool-progress-fill {
+  background: #ff453a;
+}
+
+.pool-stat-item {
+  background: #272729;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.pool-stat-label,
+.pool-stat-sub,
+.pool-note {
+  color: #a1a1a6;
+}
+
+.pool-note strong {
+  color: #ffffff;
+}
+
+/* 总账与明细（极简清单风） */
+.ledger-total-box.is-cny .ledger-total-amount,
+.ledger-total-box.is-myr .ledger-total-amount,
+.ledger-total-box.is-combined .ledger-total-amount {
+  color: #1d1d1f;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ledger-total-box.is-combined {
+  background: #eef5ff;
+  border-color: rgba(0, 113, 227, 0.18);
+}
+
+.ledger-total-box.is-combined .ledger-total-amount {
+  color: #0066cc;
+}
+
+.ledger-group-subtotal {
+  color: #6e6e73;
+  font-weight: 600;
+}
+
+.expense-item {
+  background: #fafafc;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+}
+
+.expense-item:hover {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.expense-item.is-from-pool {
+  border-left: 3px solid #0071e3;
+}
+
+.expense-split-badge {
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+.expense-pool-badge.is-pool {
+  background: #eef5ff;
+  color: #0066cc;
+  border: none;
+  font-weight: 600;
+}
+
+.expense-pool-badge.is-self {
+  background: #ededf0;
+  color: #6e6e73;
+  border: none;
+  font-weight: 600;
+}
+
+.cloud-sync-bar {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 9999px;
+  box-shadow: none;
+}
+
+/* 10. 行李清单（iOS 提醒事项极简感） */
+.packing-progress-track {
+  background: #e8e8ed;
+  height: 7px;
+}
+
+.packing-progress-fill {
+  background: #0071e3;
+}
+
+.packing-item {
+  background: #fafafc;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+}
+
+.packing-item.is-packed {
+  background: #edf8f0;
+  border-color: rgba(36, 138, 61, 0.25);
+}
+
+/* 11. 表单输入与弹窗（Apple Action Blue 柔光聚焦环） */
 .form-control,
 .packing-add-input,
 .date-input,
 .rate-input,
 .headcount-input {
-  border: 1px solid var(--border-strong);
-  background: var(--bg-card);
-  border-radius: 10px;
+  border: 1px solid #d2d2d7;
+  background: #ffffff;
+  border-radius: 11px;
+  color: #1d1d1f;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -4730,18 +5039,20 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 .rate-input:focus,
 .headcount-input:focus {
   outline: none;
-  border-color: var(--ink-primary);
-  box-shadow: 0 0 0 1px var(--ink-primary);
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
 }
 
 .modal-backdrop {
-  background: rgba(20, 18, 16, 0.52);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .modal-dialog {
-  border: 1px solid var(--border-soft);
-  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
   box-shadow: var(--shadow-float);
 }
 
@@ -4750,68 +5061,73 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 .cat-chip,
 .filter-btn,
 .packing-filter-btn {
-  border: 1px solid var(--border-strong);
-  background: var(--bg-card);
+  border: 1px solid #d2d2d7;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #1d1d1f;
   font-weight: 600;
-  transition: all 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .split-mode-btn.is-active,
+.pool-mode-btn.is-active,
 .cat-chip.is-active,
 .filter-btn.is-active,
 .packing-filter-btn.is-active {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
+  background: #0071e3;
+  border-color: #0071e3;
   color: #ffffff;
 }
 
-.pool-mode-btn.is-active {
-  background: var(--accent-sage);
-  border-color: var(--accent-sage);
-  color: #ffffff;
-}
-
-/* 11. 底部毛玻璃主导航 & 柔和 Toast */
+/* 12. 底部 iOS 毛玻璃导航栏 & 极简 Toast & 页脚 */
 .mobile-bottom-nav {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-  border-top: 1px solid var(--border-soft);
-  box-shadow: 0 -6px 24px rgba(26, 24, 22, 0.06);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none;
 }
 
 .mobile-nav-item {
-  font-weight: 700;
-  border-radius: 14px;
+  color: #6e6e73;
+  font-weight: 600;
+  border-radius: 12px;
   transition: color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
 }
 
-.mobile-nav-item:active {
-  transform: scale(0.95);
+.mobile-nav-item:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
 }
 
 .mobile-nav-item.is-active {
-  color: var(--accent-persimmon);
-  background: var(--bg-soft-peach);
+  color: #0071e3;
+  background: #eef5ff;
 }
 
 .toast {
-  background: rgba(26, 24, 22, 0.92);
-  backdrop-filter: blur(10px);
-  border-radius: var(--radius-pill);
+  background: rgba(29, 29, 31, 0.92);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-radius: 9999px;
   box-shadow: var(--shadow-float);
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-/* 12. 柔和页脚 */
 .site-footer {
-  border-top: 1px solid var(--border-soft);
-  background: transparent;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: #f5f5f7;
 }
 
 .footer-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--ink-primary);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #1d1d1f;
 }
+
+.footer-note {
+  color: #6e6e73;
+}
+
 

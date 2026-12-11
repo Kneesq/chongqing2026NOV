@@ -1766,7 +1766,7 @@ function renderDayRouteMap(dayData) {
     const pos = gcjPoints[idx];
     visiblePoints.push(pos);
     const isFirstVisible = visiblePoints.length === 1;
-    const pinColor = isFirstVisible ? "#d24d33" : stop.isMetro ? "#1f6feb" : color;
+    const pinColor = isFirstVisible ? "#0071e3" : stop.isMetro ? "#1d1d1f" : color;
 
     const stopIcon = L.divIcon({
       className: "map-teardrop-wrap",
@@ -2150,7 +2150,7 @@ function renderDayPanel() {
       ? visibleStops
           .map(({ stop, idx }, visPos) => {
             const isCurrentTop = visPos === 0;
-            const badgeBg = isCurrentTop ? "#d24d33" : stop.isMetro ? "#1f6feb" : mapRoute.color;
+            const badgeBg = isCurrentTop ? "#0071e3" : stop.isMetro ? "#1d1d1f" : mapRoute.color;
             return `
               <div class="map-legend-row" data-swipe-idx="${idx}">
                 <div class="map-legend-card ${isCurrentTop ? "is-next-stop" : ""}">
