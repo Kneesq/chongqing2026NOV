@@ -155,7 +155,7 @@ const I18N_UI = {
     modalSectionLabel: "记在哪一栏",
     optPre: "出发前费用（航班/住宿/保险/包车/门票等）",
     optDay0: "出发日 · 11月29日（周日）海口转机",
-    optDay1: "Day 1 · 11月30日（周一）解放碑 · 洪崖洞",
+    optDay1: "Day 1 · 11月30日（周一）解放碑 · 洪崖洞 · 千厮门大桥",
     optDay2: "Day 2 · 12月1日（周二）三峡博物馆 · 李子坝",
     optDay3: "Day 3 · 12月2日（周三）龚滩古镇 · 乌江画廊",
     optDay4: "Day 4 · 12月3日（周四）仙女山 · 天生三桥",
@@ -302,7 +302,7 @@ const I18N_UI = {
     modalSectionLabel: "Section / Day",
     optPre: "Pre-Trip (Flights / Stay / Insurance / Charter / Tickets)",
     optDay0: "Departure · Nov 29 (Sun) Haikou Transit",
-    optDay1: "Day 1 · Nov 30 (Mon) 解放碑 Jiefangbei · 洪崖洞 Hongyadong",
+    optDay1: "Day 1 · Nov 30 (Mon) 解放碑 Jiefangbei · 洪崖洞 Hongyadong · 千厮门大桥 Qiansimen Bridge",
     optDay2: "Day 2 · Dec 1 (Tue) 三峡博物馆 Three Gorges Museum · 李子坝 Liziba",
     optDay3: "Day 3 · Dec 2 (Wed) 龚滩古镇 Gongtan · 乌江画廊 Wujiang",
     optDay4: "Day 4 · Dec 3 (Thu) 仙女山 Fairy Mtn · 天生三桥 Three Bridges",
@@ -373,6 +373,7 @@ const BILINGUAL_PLACE_PAIRS = [
   ["山城步道", "Mountain City Trail"],
   ["解放碑", "Jiefangbei"],
   ["洪崖洞", "Hongyadong"],
+  ["千厮门大桥", "Qiansimen Bridge"],
   ["白象居", "Baixiangju"],
   ["湖广会馆", "Huguang Guild Hall"],
   ["长江索道北站", "Yangtze River Cableway North Stn"],
@@ -455,7 +456,7 @@ function formatDateLabelI18n(dateLabel) {
 
 const DAY_SHORT_TITLE_EN = {
   0: "Haikou Transit",
-  1: "解放碑 · 洪崖洞",
+  1: "解放碑 · 洪崖洞 · 千厮门",
   2: "三峡博物馆 · 李子坝",
   3: "龚滩古镇 Gongtan",
   4: "仙女山 · 天生三桥",
@@ -502,7 +503,7 @@ const PACKING_CAT_TITLE_EN = {
 const LEDGER_GROUP_EN = {
   pre: { shortLabel: "Pre-Trip", title: "📌 Pre-Trip Expenses (Flights · Stay · Insurance · Charter)" },
   day0: { shortLabel: "Nov 29", title: "Departure · Nov 29 (Sun) Haikou Transit" },
-  day1: { shortLabel: "Nov 30", title: "Day 1 · Nov 30 (Mon) 解放碑 Jiefangbei & 洪崖洞 Hongyadong" },
+  day1: { shortLabel: "Nov 30", title: "Day 1 · Nov 30 (Mon) 解放碑 · 洪崖洞 · 千厮门大桥 Qiansimen Bridge" },
   day2: { shortLabel: "Dec 1", title: "Day 2 · Dec 1 (Tue) 三峡博物馆 Three Gorges Museum & 李子坝 Liziba" },
   day3: { shortLabel: "Dec 2", title: "Day 3 · Dec 2 (Wed) 龚滩古镇 Gongtan & 乌江画廊 Wujiang" },
   day4: { shortLabel: "Dec 3", title: "Day 4 · Dec 3 (Thu) 仙女山 Fairy Mtn & 天生三桥 Three Bridges" },
@@ -608,40 +609,40 @@ const ITINERARY_DAYS = [
   {
     day: 1,
     dateLabel: "11月30日（周一）",
-    shortTitle: "解放碑与洪崖洞",
-    title: "Day 1｜抵达山城 · 解放碑与洪崖洞夜景",
-    route: ["14:15 抵达江北机场 T3", "湖广·富山江景美宿入住", "解放碑", "白象居", "洪崖洞夜景", "江滩公园看全景"],
+    shortTitle: "解放碑·洪崖洞·千厮门",
+    title: "Day 1｜抵达山城 · 晚游解放碑、洪崖洞与千厮门大桥",
+    route: ["14:15 抵达江北机场 T3", "湖广·富山江景美宿入住休整", "晚上：解放碑", "洪崖洞夜景", "千厮门大桥看全景"],
     driverPins: [
       {
         spot: "民宿入住",
         pin: "湖广·富山江景美宿(重庆解放碑店)",
         mapQuery: "湖广·富山江景美宿(重庆解放碑店)",
-        reason: "14:15 抵达江北机场 T3 后包车直达解放东路湖广印巷1号办理入住休整。"
+        reason: "14:15 抵达江北机场 T3 后包车直达解放东路湖广印巷1号办理入住，下午先好好休息恢复体力。"
       },
       {
         spot: "解放碑",
         pin: "八一广场",
         mapQuery: "重庆八一广场",
-        reason: "避开外围主干道堵车禁停，下车即纪念碑与八一好吃街。"
-      },
-      {
-        spot: "白象居",
-        pin: "白象居3号楼",
-        mapQuery: "白象居3号楼",
-        reason: "直达索道穿楼网红机位，免爬无电梯长台阶。"
+        reason: "避开外围主干道堵车禁停，下车即解放碑纪念碑与八一好吃街。"
       },
       {
         spot: "洪崖洞",
         pin: "嘉滨路洪崖洞（公交站）",
         mapQuery: "嘉滨路洪崖洞公交站",
-        reason: "在马路下层，直接看夜景全貌，免去景区内部挤电梯。"
+        reason: "在马路下层（1楼），直接仰拍吊脚楼夜景全貌，免去景区内部挤电梯。"
+      },
+      {
+        spot: "千厮门大桥",
+        pin: "洪崖洞11楼沧白路 / 千厮门大桥桥头",
+        mapQuery: "千厮门嘉陵江大桥",
+        reason: "从沧白路紧邻洪崖洞 11 楼直接平缓走上千厮门大桥人行观景道，正侧面拍洪崖洞全景最震撼。"
       }
     ],
     timeline: [
       {
         time: "14:15 抵达",
         title: "重庆江北机场 T3 接机 ➔ 湖广·富山江景美宿入住休整",
-        desc: "HU7271 预计 14:15 抵达江北国际机场 T3 航站楼，包车接机直达民宿安顿行李、稍作休息。",
+        desc: "HU7271 预计 14:15 抵达江北国际机场 T3 航站楼，包车接机直达民宿安顿行李。刚经历海口转机，下午先在民宿轻松休息，傍晚精神满满出门！",
         tags: [{ text: "全程包车接送", type: "free" }],
         metro: {
           title: "备选地铁接驳（如需乘轨道交通）",
@@ -649,29 +650,28 @@ const ITINERARY_DAYS = [
         }
       },
       {
-        time: "傍晚",
-        title: "解放碑 & 白象居",
-        desc: "在「八一广场」下车打卡解放碑与八一好吃街；随后顺路到「白象居3号楼」拍索道穿楼经典机位。",
+        time: "傍晚至晚餐",
+        title: "解放碑 & 八一好吃街",
+        desc: "在「八一广场」下车或从民宿旁小什字乘 1 号线 1 站至较场口，打卡重庆地标解放碑纪念碑、逛八一好吃街，并在解放碑老店悠闲享用抵达重庆的第一顿晚餐。",
         tags: [{ text: "免费免预约", type: "free" }],
         metro: {
-          title: "周边地铁站参考",
-          detail: "解放碑近 <span class=\"line-chip line-2\">2号线</span> <strong>临江门站</strong> / <span class=\"line-chip line-1\">1号线</span> <strong>较场口站</strong>；白象居近 <span class=\"line-chip line-1\">1号线</span> <span class=\"line-chip line-6\">6号线</span> <strong>小什字站</strong>（8号口）。"
-        },
-        tip: "省力贴士：务必让司机直接导航「白象居3号楼」，免爬无电梯长台阶。"
+          title: "解放碑周边地铁站参考",
+          detail: "近 <span class=\"line-chip line-1\">1号线</span> <strong>较场口站</strong>（距民宿小什字站仅 1 站）或 <span class=\"line-chip line-2\">2号线</span> <strong>临江门站</strong>。"
+        }
       },
       {
         time: "19:30–23:00",
-        title: "洪崖洞夜景 & 江滩公园全景",
-        desc: "洪崖洞亮灯时间为 19:30–23:00，在嘉滨路下层欣赏金碧辉煌的吊脚楼全貌，随后到江滩公园悠闲看两江全景。",
+        title: "洪崖洞夜景 ➔ 千厮门大桥全景",
+        desc: "从解放碑步行约 10 分钟到洪崖洞（19:30–23:00 亮灯），欣赏金碧辉煌的巴渝吊脚楼；随后从 11 楼沧白路直接走上「千厮门大桥」宽敞人行观景道，站在桥上正侧面俯拍整座洪崖洞与嘉陵江璀璨夜景！",
         tags: [
           { text: "免费无需预约", type: "free" },
           { text: "亮灯 19:30–23:00", type: "ticket" }
         ],
         metro: {
-          title: "洪崖洞 ➔ 江滩公园（晚高峰强烈推荐搭地铁过江！）",
-          detail: "千厮门大桥晚高峰极易堵车！推荐在 <strong>小什字站</strong> 乘 <span class=\"line-chip line-6\">6号线</span> 坐 <strong>1 站</strong> 至 <strong>大剧院站</strong>（2号/3号口出，3 分钟过江直达江滩公园看洪崖洞全景）；看完再坐 <span class=\"line-chip line-6\">6号线</span> 1 站回 <strong>小什字站</strong> 步行 5 分钟回民宿！"
+          title: "看完千厮门大桥回民宿超方便",
+          detail: "从千厮门大桥渝中桥头步行约 8–10 分钟即可回到 <strong>小什字 / 湖广·富山美宿</strong>；若一路散步过桥到了江北嘴，可在 <strong>大剧院站</strong> 乘 <span class=\"line-chip line-6\">6号线</span> 坐 <strong>1 站</strong> 回到 <strong>小什字站</strong>！"
         },
-        tip: "避坑提醒：洪崖洞所有电梯和通道均免费，无需进景区挤电梯，也不要相信收费快速通道。今晚记得预约明日三峡博物馆！"
+        tip: "避坑提醒：洪崖洞所有通道均免费，无需花钱买快速通道；桥上江风偏凉记得穿外套。今晚记得预约明日三峡博物馆！"
       }
     ],
     dining: {
@@ -679,7 +679,7 @@ const ITINERARY_DAYS = [
         { name: "海口美兰机场 T2 候机简餐", detail: "11月30日中午 12:00 起飞前在 T2 航站楼轻松吃碗热汤粉或海南粉垫肚子。" }
       ],
       lunch: [
-        { name: "航班机餐 / 抵达后轻食", detail: "14:15 抵达重庆江北机场 T3，放好行李后可在八一好吃街尝少量小吃垫胃。" }
+        { name: "航班机餐 / 抵达后轻食", detail: "14:15 抵达重庆江北机场 T3，放好行李休整后可在解放碑八一好吃街尝少量小吃垫胃。" }
       ],
       dinner: [
         { name: "尘香传统川菜馆（解放碑14年老店）", mapQuery: "尘香传统川菜馆 解放碑", detail: "长辈友好温和川菜：推荐鸡豆花、宫保虾球、鱼香肉丝、手工汤圆。" },
@@ -687,24 +687,20 @@ const ITINERARY_DAYS = [
       ]
     },
     mapRoute: {
-      color: "#1d68c4",
-      subtitle: "住宿出发 ➔ 小什字站 ➔ 1号线至较场口(解放碑) ➔ 白象居 ➔ 洪崖洞 ➔ 6号线过江至大剧院江滩公园",
+      color: "#0071e3",
+      subtitle: "住宿出发 ➔ 小什字站(1号线) ➔ 较场口/解放碑 ➔ 洪崖洞夜景 ➔ 千厮门大桥俯拍全景",
       stops: [
-        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "从住宿出发，步行约 5 分钟到小什字地铁站", metro: "步行约 290 米至小什字站", query: "湖广·富山江景美宿(重庆解放碑店)" },
-        { name: "小什字站（1号线）", isMetro: true, lat: 29.5603, lng: 106.5825, note: "进站乘 1 号线（坐 1 站）前往较场口站", metro: "1号线 上车站", query: "小什字地铁站" },
-        { name: "较场口站 · 解放碑", isMetro: true, lat: 29.5574, lng: 106.5770, note: "1号线出站即达解放碑纪念碑 & 八一好吃街", metro: "1号线 下车站", query: "重庆八一广场" },
-        { name: "白象居3号楼", lat: 29.5565, lng: 106.5831, note: "长江索道穿楼经典机位，直达免爬长台阶", metro: "近 1/6号线 小什字站", query: "白象居3号楼" },
-        { name: "洪崖洞（嘉滨路）", lat: 29.5632, lng: 106.5790, note: "19:30–23:00 亮灯，嘉滨路马路下层看全貌", metro: "看完步行回小什字站乘6号线过江", query: "嘉滨路洪崖洞公交站" },
-        { name: "小什字站（6号线）", isMetro: true, lat: 29.5603, lng: 106.5825, note: "晚高峰乘 6 号线（坐 1 站）3 分钟过江避开堵车", metro: "6号线 上车站", query: "小什字地铁站" },
-        { name: "大剧院站 · 江滩公园", isMetro: true, lat: 29.5686, lng: 106.5804, note: "6号线大剧院站 2/3 号口出，隔江拍洪崖洞全景", metro: "6号线 下车站（看完坐1站回小什字）", query: "重庆大剧院江滩公园" }
+        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "下午入住休整，傍晚出发步行约 5 分钟到小什字地铁站", metro: "步行约 290 米至小什字站", query: "湖广·富山江景美宿(重庆解放碑店)" },
+        { name: "小什字站（1号线）", isMetro: true, lat: 29.5603, lng: 106.5825, note: "进站乘 1 号线（坐 1 站）前往较场口站（也可步行约 12 分钟）", metro: "1号线 上车站", query: "小什字地铁站" },
+        { name: "较场口站 · 解放碑", isMetro: true, lat: 29.5574, lng: 106.5770, note: "打卡解放碑、八一好吃街并吃晚餐，饭后步行约 10 分钟去洪崖洞", metro: "1号线 下车站", query: "重庆八一广场" },
+        { name: "洪崖洞（亮灯 19:30–23:00）", lat: 29.5632, lng: 106.5790, note: "11楼沧白路看江景 / 1楼嘉滨路拍吊脚楼全貌，免进内挤电梯", metro: "紧邻千厮门大桥渝中桥头", query: "嘉滨路洪崖洞公交站" },
+        { name: "千厮门大桥（观景人行道）", lat: 29.5656, lng: 106.5799, note: "正侧面俯拍整座洪崖洞与嘉陵江全景，看完步行回民宿或大剧院站坐6号线1站回小什字", metro: "近 6号线 小什字站 / 大剧院站", query: "千厮门嘉陵江大桥" }
       ],
       segments: [
         { mode: "walk" },
         { mode: "metro", lineColor: "#d92626" },
-        { mode: "car" },
-        { mode: "car" },
         { mode: "walk" },
-        { mode: "metro", lineColor: "#d63d86" }
+        { mode: "walk" }
       ]
     }
   },
@@ -3256,7 +3252,7 @@ const STORAGE_KEY_HIDDEN_LEDGER_GROUPS = "cq2026_hidden_ledger_groups_v1";
 const LEDGER_GROUPS = [
   { id: "pre", shortLabel: "出发前", title: "📌 出发前费用（航班 · 住宿 · 保险及其他）", isPre: true },
   { id: "day0", shortLabel: "11/29", title: "出发日 · 11月29日（周日）海口转机" },
-  { id: "day1", shortLabel: "11/30", title: "Day 1 · 11月30日（周一）抵达重庆 · 解放碑与洪崖洞" },
+  { id: "day1", shortLabel: "11/30", title: "Day 1 · 11月30日（周一）解放碑 · 洪崖洞 · 千厮门大桥" },
   { id: "day2", shortLabel: "12/1", title: "Day 2 · 12月1日（周二）三峡博物馆 · 李子坝与鹅岭" },
   { id: "day3", shortLabel: "12/2", title: "Day 3 · 12月2日（周三）龚滩古镇与乌江画廊" },
   { id: "day4", shortLabel: "12/3", title: "Day 4 · 12月3日（周四）仙女山·天生三桥返渝" },
