@@ -5130,4 +5130,185 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
   color: #6e6e73;
 }
 
+/* 13. 彻底净化行程页与子组件残留旧色/虚线框（Apple 极致统一） */
+.driver-box-title {
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+.driver-box-details[open] .driver-summary-pill {
+  background: #0071e3;
+  color: #ffffff;
+  border-color: #0071e3;
+}
+
+.driver-box-body {
+  border-top: 1px solid #f0f0f0;
+  background: #ffffff;
+}
+
+.driver-spot {
+  background: #eef5ff;
+  color: #0066cc;
+  border: none;
+}
+
+.driver-pin {
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+.driver-reason {
+  color: #6e6e73;
+}
+
+.tag-book {
+  background: #eef5ff;
+  color: #0066cc;
+}
+
+.tag-free {
+  background: #edf8f0;
+  color: #248a3d;
+}
+
+.tag-ticket {
+  background: #f5f5f7;
+  color: #333333;
+}
+
+.metro-box {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  color: #1d1d1f;
+}
+
+.metro-box-title {
+  color: #0066cc;
+  font-weight: 600;
+}
+
+.metro-box-detail {
+  color: #333333;
+}
+
+.timeline-tip {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-left: 3px solid #0071e3;
+  border-radius: 10px;
+  color: #333333;
+  font-weight: 400;
+}
+
+/* 本日餐饮推荐：Apple 极简浅灰容器 + 纯白整行展开卡 */
+.day-dining {
+  background: #f5f5f7;
+  border: none;
+  border-radius: 16px;
+  padding: 18px 16px;
+}
+
+.meal-row-details {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 12px;
+}
+
+.meal-row-details[open] {
+  border-color: rgba(0, 113, 227, 0.3);
+  box-shadow: none;
+}
+
+.meal-row-details[open] .meal-row-summary {
+  background: #ffffff;
+  color: #1d1d1f;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.meal-row-details[open] .meal-row-pill {
+  background: #0071e3;
+  border-color: #0071e3;
+  color: #ffffff;
+}
+
+.meal-tile-label {
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.meal-row-body {
+  background: #fafafc;
+  border-top: none;
+}
+
+.dining-item {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.dining-name {
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.dining-detail {
+  color: #6e6e73;
+}
+
+/* 更多出行参考 & 预约 & 美食 & 账单上传细节同步极简 */
+.extra-ref-body {
+  border-top: 1px solid #f0f0f0;
+}
+
+.res-timing-pill.timing-3d,
+.res-timing-pill.timing-1d,
+.res-timing-pill.timing-0d {
+  background: #eef5ff;
+  color: #0066cc;
+}
+
+.res-timing-pill.timing-free,
+.free-chip {
+  background: #edf8f0;
+  color: #248a3d;
+  border: none;
+}
+
+.res-item {
+  background: #fafafc;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+}
+
+.res-item.is-checked {
+  background: #edf8f0;
+  border-color: rgba(36, 138, 61, 0.25);
+}
+
+.food-badge.badge-mild {
+  background: #edf8f0;
+  color: #248a3d;
+}
+
+.food-badge.badge-spicy {
+  background: #eef5ff;
+  color: #0066cc;
+}
+
+.receipt-btn {
+  border: 1px solid #d2d2d7;
+  border-radius: 9999px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+.receipt-btn:hover {
+  background: #ededf0;
+  border-color: #86868b;
+}
+
+
 
