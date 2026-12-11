@@ -156,7 +156,7 @@ const I18N_UI = {
     optPre: "出发前费用（航班/住宿/保险/包车/门票等）",
     optDay0: "出发日 · 11月29日（周日）海口转机",
     optDay1: "Day 1 · 11月30日（周一）解放碑 · 洪崖洞 · 千厮门大桥",
-    optDay2: "Day 2 · 12月1日（周二）三峡博物馆 · 李子坝",
+    optDay2: "Day 2 · 12月1日（周二）朝天门市场 · 广场 · 游船",
     optDay3: "Day 3 · 12月2日（周三）龚滩古镇 · 乌江画廊",
     optDay4: "Day 4 · 12月3日（周四）仙女山 · 天生三桥",
     optDay5: "Day 5 · 12月4日（周五）观音桥商圈",
@@ -303,7 +303,7 @@ const I18N_UI = {
     optPre: "Pre-Trip (Flights / Stay / Insurance / Charter / Tickets)",
     optDay0: "Departure · Nov 29 (Sun) Haikou Transit",
     optDay1: "Day 1 · Nov 30 (Mon) 解放碑 Jiefangbei · 洪崖洞 Hongyadong · 千厮门大桥 Qiansimen Bridge",
-    optDay2: "Day 2 · Dec 1 (Tue) 三峡博物馆 Three Gorges Museum · 李子坝 Liziba",
+    optDay2: "Day 2 · Dec 1 (Tue) 朝天门 Chaotianmen Market · Square · Cruise",
     optDay3: "Day 3 · Dec 2 (Wed) 龚滩古镇 Gongtan · 乌江画廊 Wujiang",
     optDay4: "Day 4 · Dec 3 (Thu) 仙女山 Fairy Mtn · 天生三桥 Three Bridges",
     optDay5: "Day 5 · Dec 4 (Fri) 观音桥 Guanyinqiao",
@@ -374,6 +374,14 @@ const BILINGUAL_PLACE_PAIRS = [
   ["解放碑", "Jiefangbei"],
   ["洪崖洞", "Hongyadong"],
   ["千厮门大桥", "Qiansimen Bridge"],
+  ["重庆朝天门服装批发市场", "Chaotianmen Wholesale Market"],
+  ["朝天门服装批发市场", "Chaotianmen Wholesale Market"],
+  ["朝天门游船码头", "Chaotianmen Cruise Pier"],
+  ["朝天门广场", "Chaotianmen Square"],
+  ["朝天门", "Chaotianmen"],
+  ["来福士广场", "Raffles City"],
+  ["重庆两江游船", "Two Rivers Cruise"],
+  ["两江游船", "Two Rivers Cruise"],
   ["白象居", "Baixiangju"],
   ["湖广会馆", "Huguang Guild Hall"],
   ["长江索道北站", "Yangtze River Cableway North Stn"],
@@ -391,6 +399,7 @@ const BILINGUAL_PLACE_PAIRS = [
   ["星光68广场", "Starlight 68 Plaza"],
   ["小什字站", "Xiaoshizi Stn"],
   ["较场口站", "Jiaochangkou Stn"],
+  ["朝天门站", "Chaotianmen Stn"],
   ["曾家岩站", "Zengjiayan Stn"],
   ["李子坝站", "Liziba Stn"],
   ["上新街站", "Shangxinjie Stn"],
@@ -457,7 +466,7 @@ function formatDateLabelI18n(dateLabel) {
 const DAY_SHORT_TITLE_EN = {
   0: "Haikou Transit",
   1: "解放碑 · 洪崖洞 · 千厮门",
-  2: "三峡博物馆 · 李子坝",
+  2: "朝天门市场 · 广场 · 游船",
   3: "龚滩古镇 Gongtan",
   4: "仙女山 · 天生三桥",
   5: "观音桥 Guanyinqiao",
@@ -504,7 +513,7 @@ const LEDGER_GROUP_EN = {
   pre: { shortLabel: "Pre-Trip", title: "📌 Pre-Trip Expenses (Flights · Stay · Insurance · Charter)" },
   day0: { shortLabel: "Nov 29", title: "Departure · Nov 29 (Sun) Haikou Transit" },
   day1: { shortLabel: "Nov 30", title: "Day 1 · Nov 30 (Mon) 解放碑 · 洪崖洞 · 千厮门大桥 Qiansimen Bridge" },
-  day2: { shortLabel: "Dec 1", title: "Day 2 · Dec 1 (Tue) 三峡博物馆 Three Gorges Museum & 李子坝 Liziba" },
+  day2: { shortLabel: "Dec 1", title: "Day 2 · Dec 1 (Tue) 朝天门 Chaotianmen Market · Square · Cruise" },
   day3: { shortLabel: "Dec 2", title: "Day 3 · Dec 2 (Wed) 龚滩古镇 Gongtan & 乌江画廊 Wujiang" },
   day4: { shortLabel: "Dec 3", title: "Day 4 · Dec 3 (Thu) 仙女山 Fairy Mtn & 天生三桥 Three Bridges" },
   day5: { shortLabel: "Dec 4", title: "Day 5 · Dec 4 (Fri) 湖广会馆 Huguang & 观音桥 Guanyinqiao" },
@@ -671,7 +680,7 @@ const ITINERARY_DAYS = [
           title: "看完千厮门大桥回民宿超方便",
           detail: "从千厮门大桥渝中桥头步行约 8–10 分钟即可回到 <strong>小什字 / 湖广·富山美宿</strong>；若一路散步过桥到了江北嘴，可在 <strong>大剧院站</strong> 乘 <span class=\"line-chip line-6\">6号线</span> 坐 <strong>1 站</strong> 回到 <strong>小什字站</strong>！"
         },
-        tip: "避坑提醒：洪崖洞所有通道均免费，无需花钱买快速通道；桥上江风偏凉记得穿外套。今晚记得预约明日三峡博物馆！"
+        tip: "避坑提醒：洪崖洞所有通道均免费，无需花钱买快速通道；桥上江风偏凉记得穿外套。明日上午逛朝天门服装批发市场，今晚好好休息！"
       }
     ],
     dining: {
@@ -707,106 +716,104 @@ const ITINERARY_DAYS = [
   {
     day: 2,
     dateLabel: "12月1日（周二）",
-    shortTitle: "三峡博物馆与李子坝",
-    title: "Day 2｜三峡博物馆、人民大礼堂与轻轨穿楼",
-    route: ["三峡博物馆", "人民大礼堂", "2号线江景单轨 ➔ 李子坝轻轨穿楼", "鹅岭公园（瞰胜楼）", "山城步道（由上往下漫步）"],
+    shortTitle: "朝天门市场·广场·游船",
+    title: "Day 2｜重庆朝天门服装批发市场、朝天门广场与两江游船",
+    route: ["湖广·富山美宿出发", "重庆朝天门服装批发市场", "朝天门广场（来福士）", "重庆两江游船", "返回民宿休息"],
     driverPins: [
       {
-        spot: "三峡博物馆 & 人民大礼堂",
-        pin: "重庆中国三峡博物馆",
-        mapQuery: "重庆中国三峡博物馆",
-        reason: "上午人少安静，馆内平缓有直梯；走出正门即人民广场，对面就是红墙绿瓦的人民大礼堂。"
+        spot: "重庆朝天门服装批发市场",
+        pin: "重庆朝天门大融汇 / 大正商场",
+        mapQuery: "重庆朝天门服装批发市场",
+        reason: "就在民宿附近（打车约 5 分钟 / 步行约 10 分钟），大融汇、大正商场与圣名国际是朝天门核心服装批发区，室内逛街不怕风吹日晒。"
       },
       {
-        spot: "李子坝轻轨穿楼",
-        pin: "李子坝观景台",
-        mapQuery: "李子坝观景台",
-        reason: "在马路下层，才是拍轻轨列车穿楼的最佳机位，旁边就是李子坝梁山鸡。"
+        spot: "朝天门广场 & 来福士广场",
+        pin: "重庆来福士广场（朝天门广场）",
+        mapQuery: "朝天门广场",
+        reason: "逛完市场顺路步行前往，可近距离看长江与嘉陵江两江交汇，累了直接进室内来福士广场吃饭歇脚。"
       },
       {
-        spot: "鹅岭公园（瞰胜楼）",
-        pin: "鹅岭公园正门",
-        mapQuery: "鹅岭公园",
-        reason: "就在李子坝上方不远，登瞰胜楼可 360° 俯瞰长江与嘉陵江两江全景。"
+        spot: "重庆两江游船码头",
+        pin: "朝天门两江游船码头（洪崖洞/朝天门交运码头）",
+        mapQuery: "朝天门游船码头",
+        reason: "就在朝天门江边，按所购船票核对具体登船码头编号（如朝天门一码头/交运满江红/两江小渡码头），坐船看两岸夜景完全不费腿。"
       },
       {
-        spot: "山城步道（傍晚省力下坡）",
-        pin: "山城步道领事巷入口（通远门）",
-        mapQuery: "山城步道领事巷",
-        reason: "从上方领事巷入口一路下坡漫步至中兴路，看老城悬崖江景与灯火完全不费腿。"
+        spot: "返回民宿（回家休息）",
+        pin: "湖广·富山江景美宿(重庆解放碑店)",
+        mapQuery: "湖广·富山江景美宿(重庆解放碑店)",
+        reason: "下船后步行约 10–12 分钟或打车 5 分钟即可回到民宿，早点休息准备明早包车去龚滩古镇！"
       }
     ],
     timeline: [
       {
-        time: "上午 09:00–12:00",
-        title: "重庆中国三峡博物馆 & 人民大礼堂",
-        desc: "12月1日为周二正常开馆（周一闭馆）！三峡博物馆免费参观（09:00–17:00，16:30停止入馆），重点看壮丽三峡与重庆城市变迁展厅；出馆过广场步行 3 分钟即打卡气势恢宏的人民大礼堂（外观广场免费，内部门票 8 元）。",
+        time: "上午 09:30–12:30",
+        title: "重庆朝天门服装批发市场（早市最好逛）",
+        desc: "睡到自然醒吃碗热乎碗杂面，上午直奔距离民宿很近的「重庆朝天门服装批发市场」（重点逛大融汇、大正商场、金海洋一带）。这里冬装、外套、围巾、伴手礼与男女装款式超全且性价比高，方便全家轻松淘货！",
         tags: [
-          { text: "均需提前1天预约", type: "book" },
-          { text: "博物馆免费 / 大礼堂8元", type: "ticket" }
+          { text: "免费免预约", type: "free" },
+          { text: "商铺多于 15:00–16:00 打烊", type: "book" }
         ],
         metro: {
-          title: "民宿出发 & 两馆交通指引",
-          detail: "民宿打车/包车约 12 分钟直达三峡博物馆；若乘地铁可乘 <span class=\"line-chip line-1\">1号线</span> / <span class=\"line-chip line-2\">2号线</span> 至 <strong>大礼堂站</strong>（<span class=\"line-chip line-10\">10号线</span>）或 <strong>曾家岩站</strong>（A口步行约 8 分钟）。"
+          title: "民宿出发交通指引",
+          detail: "从 <strong>湖广·富山美宿</strong> 步行约 10 分钟或打车 5 分钟直达；也可在 <strong>小什字站</strong> 乘 <span class=\"line-chip line-1\">1号线</span> 仅 <strong>1 站</strong> 到 <strong>朝天门站</strong>（4号口出）。"
         },
-        tip: "馆内规定：三峡博物馆内严禁使用闪光灯、自拍杆和三脚架；记得顺手预约 Day 5 的「湖广会馆」（提前3天）。"
+        tip: "逛市场小贴士：批发市场早市最热闹、部分档口下午 3–4 点陆续收摊，放在上午逛最合适；看中衣服可礼貌问「零售价」，记得带个折叠环保袋方便拎战利品，买多了也可先拿回民宿放再出门！"
       },
       {
         time: "中午至下午",
-        title: "2号线江景单轨 ➔ 李子坝轻轨穿楼 ➔ 鹅岭公园（瞰胜楼）",
-        desc: "逛完三峡博物馆顺路去吃李子坝梁山鸡，并在下层观景台打卡轻轨穿楼奇观；下午登鹅岭公园瞰胜楼俯瞰两江交汇全景，也可顺道在鹅岭二厂喝杯茶歇脚。",
+        title: "朝天门广场 & 来福士广场（看两江交汇 · 轻松歇脚）",
+        desc: "中午顺路到旁边的「来福士广场」吹暖气吃午餐、喝茶歇脚；下午漫步「朝天门广场」，站在重庆地标江畔观景台欣赏长江与嘉陵江奔腾交汇的壮阔江景，拍照留念、慢慢等傍晚亮灯。",
         tags: [
           { text: "免费免预约", type: "free" },
-          { text: "体验2号线江景单轨", type: "ticket" }
+          { text: "室内商场方便歇脚", type: "free" }
         ],
         metro: {
-          title: "三峡博物馆 ➔ 李子坝（推荐亲身体验 2 号线临江单轨！）",
-          detail: "步行至 <span class=\"line-chip line-2\">2号线</span> <strong>曾家岩站</strong>，坐 <strong>2 站</strong> 至 <strong>李子坝站</strong>，一路贴着嘉陵江飞驰并亲身经历列车穿楼！下楼即达李子坝观景台；前往鹅岭公园打车约 8 分钟或近 <span class=\"line-chip line-1\">1号线</span> <strong>鹅岭站</strong>（1号/2A口）。"
+          title: "市场 ➔ 朝天门广场",
+          detail: "从服装批发市场核心区步行约 5–8 分钟即可直达 <strong>来福士广场</strong> 与 <strong>朝天门广场</strong>，全程就在朝天门片区无需折返奔波。"
         }
       },
       {
-        time: "傍晚（自由慢逛）",
-        title: "山城步道（领事巷 ➔ 悬空栈道 ➔ 中兴路）",
-        desc: "沿着老重庆悬崖栈道由上往下轻松漫步，一路有老茶馆、防空洞与长江落日夜景；走完靠近较场口与十八梯，吃顿热乎晚餐早点回民宿休息，养精蓄锐准备明早出发去龚滩古镇！",
+        time: "傍晚至夜间",
+        title: "重庆两江游船 ➔ 返回民宿（回家休息）",
+        desc: "在朝天门码头登上「重庆两江游船」（航程约 45–60 分钟），悠闲坐着吹江风，一次打卡洪崖洞、千厮门大桥、大剧院、来福士与南滨路璀璨灯火，长辈完全不费腿；下船后直接打车或慢走回民宿休息，养精蓄锐准备明早 12月2日 出发去龚滩古镇！",
         tags: [
-          { text: "一路下坡不废腿", type: "free" },
-          { text: "次日出发龚滩古镇", type: "book" }
+          { text: "建议提前线上购票选码头", type: "book" },
+          { text: "次日出发龚滩古镇", type: "ticket" }
         ],
         metro: {
-          title: "逛完回民宿超方便",
-          detail: "山城步道出口步行约 5 分钟即达 <span class=\"line-chip line-1\">1号线</span> <span class=\"line-chip line-2\">2号线</span> <strong>较场口站</strong>，乘 <span class=\"line-chip line-1\">1号线</span> 仅 <strong>1 站</strong> 回 <strong>小什字站</strong> 步行 5 分钟到民宿！"
-        }
+          title: "下船回民宿超近",
+          detail: "朝天门码头距 <strong>湖广·富山美宿</strong> 仅约 1 公里，打车 5 分钟或慢步 10–12 分钟即可回家；也可乘 <span class=\"line-chip line-1\">1号线</span> 从 <strong>朝天门站</strong> 坐 <strong>1 站</strong> 回 <strong>小什字站</strong>。"
+        },
+        tip: "乘船提醒：夜间江面风大，务必给长辈带好防风外套与围巾；请提前 30 分钟抵达对应检票码头。今晚记得整理好去龚滩古镇 2天1夜 的随身行李，并顺手预约 Day 5 的「湖广会馆」（提前3天）。"
       }
     ],
     dining: {
       breakfast: [
-        { name: "⭐ 必吃 · 重庆碗杂面（花市豌杂面 / 民宿周边）", mapQuery: "花市豌杂面 解放碑", detail: "绵密炖豌豆 + 香浓杂酱，推荐干溜碗杂面（约 12–15 元），可嘱咐免辣或微辣，开启文化之旅！" }
+        { name: "⭐ 必吃 · 重庆碗杂面（花市豌杂面 / 民宿周边）", mapQuery: "花市豌杂面 解放碑", detail: "绵密炖豌豆 + 香浓杂酱，推荐干溜碗杂面（约 12–15 元），可嘱咐免辣或微辣，吃饱去逛朝天门市场！" }
       ],
       lunch: [
-        { name: "李子坝梁山鸡（公园二鸡哥店）", mapQuery: "李子坝梁山鸡", detail: "看完轻轨穿楼步行可达！招牌药膳芋儿鸡软糯入味，芋头一抿就化，可点微辣或沙参汤锅。" }
+        { name: "来福士广场室内温和川菜 / 汤锅", mapQuery: "重庆来福士广场", detail: "就在朝天门广场旁，室内温暖座位多，逛完批发市场直接上楼吃顿热乎饭歇歇脚最舒服。" },
+        { name: "朝天门周边老字号豆花饭 / 抄手", mapQuery: "朝天门广场", detail: "若不想吃太撑，来碗嫩滑豆花饭或清汤抄手配清炒时蔬，清爽不油腻。" }
       ],
       dinner: [
-        { name: "三条凳饭店 / 较场口温和家常菜", mapQuery: "三条凳饭店 解放碑", detail: "走完山城步道顺路吃软烂蹄花汤、清炒时蔬与红烧肘子，吃得舒服早点休息准备明早包车出发。" },
-        { name: "王胖娃面（现炒番茄杂酱面 / 莲藕抄手）", mapQuery: "王胖娃面", detail: "若中午吃得饱，晚上来碗清爽酸甜不辣的番茄杂酱面或莲藕抄手也很惬意。" }
+        { name: "朝天门 / 来福士晚餐（登船前先吃饱）", mapQuery: "重庆来福士广场", detail: "建议登船前 17:30–18:30 先吃晚餐，坐船吹江风更暖和舒心；商场内选择多、也有不辣粤菜/家常菜。" },
+        { name: "三条凳饭店（回民宿方向顺路家常菜）", mapQuery: "三条凳饭店 解放碑", detail: "若下船后想吃暖胃宵夜或晚饭，招牌软烂蹄花汤、红烧肘子与清炒时蔬非常合长辈口味。" }
       ]
     },
     mapRoute: {
-      color: "#c75a16",
-      subtitle: "住宿出发 ➔ 三峡博物馆 & 人民大礼堂 ➔ 曾家岩站(2号线) ➔ 李子坝穿楼 ➔ 鹅岭公园 ➔ 山城步道",
+      color: "#0071e3",
+      subtitle: "住宿出发 ➔ 重庆朝天门服装批发市场 ➔ 朝天门广场（来福士） ➔ 朝天门游船码头（乘船后回民宿）",
       stops: [
-        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "早上在周边吃碗杂面后出发前往三峡博物馆（打车约12分钟）", metro: "近 1/6号线 小什字站", query: "湖广·富山江景美宿(重庆解放碑店)" },
-        { name: "三峡博物馆 & 人民大礼堂", lat: 29.5625, lng: 106.5512, note: "周二正常开放！上午参观三峡博物馆，出馆过广场拍人民大礼堂", metro: "近 10号线 大礼堂站", query: "重庆中国三峡博物馆" },
-        { name: "曾家岩站（2号线）", isMetro: true, lat: 29.5619, lng: 106.5503, note: "步行约 7 分钟进站，乘 2 号线江景单轨（坐 2 站）去李子坝", metro: "2号线 上车站", query: "曾家岩地铁站" },
-        { name: "李子坝站 · 轻轨穿楼", isMetro: true, lat: 29.5550, lng: 106.5387, note: "亲身坐轻轨穿楼后下楼至观景台拍照，顺路吃李子坝梁山鸡", metro: "2号线 下车站", query: "李子坝观景台" },
-        { name: "鹅岭公园（瞰胜楼）", lat: 29.5512, lng: 106.5356, note: "登瞰胜楼俯瞰两江全景，可在园内或鹅岭二厂喝茶歇脚", metro: "近 1号线 鹅岭站", query: "鹅岭公园" },
-        { name: "山城步道（领事巷）", lat: 29.5535, lng: 106.5698, note: "傍晚由上往下轻松漫步老街栈道，出口乘 1 号线 1 站回小什字", metro: "近 1/2号线 较场口站", query: "山城步道领事巷" }
+        { name: "湖广·富山美宿", lat: 29.5612, lng: 106.5838, note: "早上周边吃碗杂面后出发，步行约 10 分钟或打车 5 分钟到朝天门市场", metro: "近 1/6号线 小什字站", query: "湖广·富山江景美宿(重庆解放碑店)" },
+        { name: "重庆朝天门服装批发市场", lat: 29.5640, lng: 106.5862, note: "上午淘冬装与衣物（大融汇/大正商场一带，商铺多于下午 3–4 点陆续打烊）", metro: "近 1号线 朝天门站", query: "重庆朝天门服装批发市场" },
+        { name: "朝天门广场（来福士）", lat: 29.5665, lng: 106.5882, note: "中午在来福士吃饭歇脚，下午在朝天门广场看长江与嘉陵江两江交汇", metro: "紧邻来福士广场", query: "朝天门广场" },
+        { name: "朝天门游船码头（两江游船）", lat: 29.5662, lng: 106.5892, note: "傍晚乘两江游船悠闲赏渝中与两岸璀璨夜景，下船后步行/打车约 5–12 分钟返回民宿休息", metro: "近 1号线 朝天门站（回小什字 1 站）", query: "朝天门游船码头" }
       ],
       segments: [
-        { mode: "car" },
         { mode: "walk" },
-        { mode: "metro", lineColor: "#0f7b3e" },
-        { mode: "car" },
-        { mode: "car" }
+        { mode: "walk" },
+        { mode: "walk" }
       ]
     }
   },
@@ -1238,24 +1245,32 @@ const ITINERARY_DAYS = [
 const RESERVATION_GROUPS = [
   {
     id: "advance-1",
-    title: "提前 1 天预约",
-    badgeText: "Day 1 抵达当天记得约",
+    title: "提前 1 天预约 / 购票",
+    badgeText: "Day 1 抵达当天记得办",
     badgeClass: "timing-1d",
     items: [
       {
-        id: "sanxia",
-        name: "三峡博物馆（Day 2 · 12月1日周二游玩）",
-        account: "重庆中国三峡博物馆",
-        detail: "免费 · 09:00–17:00（16:30停止入馆，周一闭馆）",
+        id: "liangjiangyou",
+        name: "重庆两江游船（Day 2 · 12月1日周二晚游玩）",
+        account: "重庆两江游 / 交运两江游",
+        detail: "航程约 45–60 分钟 · 提前选好朝天门登船码头与发船班次（约 19:30/20:00 班次看夜景最佳）",
         visitDayIndex: 2,
         advanceDays: 1
       },
       {
+        id: "sanxia",
+        name: "三峡博物馆（备选景点 · 游玩前 1 天预约）",
+        account: "重庆中国三峡博物馆",
+        detail: "免费 · 09:00–17:00（16:30停止入馆，周一闭馆）",
+        visitDayIndex: 5,
+        advanceDays: 1
+      },
+      {
         id: "dalitang",
-        name: "人民大礼堂（Day 2 · 12月1日周二游玩）",
+        name: "人民大礼堂（备选景点 · 游玩前 1 天预约）",
         account: "重庆市人民大礼堂",
         detail: "外观免费 / 内部 8元 · 08:00–18:00（17:30停止售票）",
-        visitDayIndex: 2,
+        visitDayIndex: 5,
         advanceDays: 1
       }
     ]
@@ -1279,7 +1294,7 @@ const RESERVATION_GROUPS = [
   {
     id: "same-day",
     title: "当天线上预约",
-    badgeText: "Day 6 出行当日操作",
+    badgeText: "出行当日操作",
     badgeClass: "timing-0d",
     items: [
       {
@@ -1292,17 +1307,17 @@ const RESERVATION_GROUPS = [
       },
       {
         id: "xiaodu",
-        name: "两江小渡（Day 6 / 灵活体验）",
+        name: "两江小渡（Day 2 白天或 Day 6 灵活体验）",
         account: "两江小渡预约预订",
-        detail: "票价 15元 · 09:00–17:30（乘轮渡吹江风看两江）",
-        visitDayIndex: 6,
+        detail: "票价 15元 · 09:00–17:30（朝天门/洪崖洞/弹子石往返轮渡）",
+        visitDayIndex: 2,
         advanceDays: 0
       }
     ]
   }
 ];
 
-const FREE_SPOTS = ["洪崖洞", "龙门浩老街", "下浩里", "山城步道", "鹅岭二厂"];
+const FREE_SPOTS = ["洪崖洞", "朝天门广场", "龙门浩老街", "下浩里", "山城步道", "鹅岭二厂"];
 
 const FOOD_ITEMS = [
   {
@@ -3253,7 +3268,7 @@ const LEDGER_GROUPS = [
   { id: "pre", shortLabel: "出发前", title: "📌 出发前费用（航班 · 住宿 · 保险及其他）", isPre: true },
   { id: "day0", shortLabel: "11/29", title: "出发日 · 11月29日（周日）海口转机" },
   { id: "day1", shortLabel: "11/30", title: "Day 1 · 11月30日（周一）解放碑 · 洪崖洞 · 千厮门大桥" },
-  { id: "day2", shortLabel: "12/1", title: "Day 2 · 12月1日（周二）三峡博物馆 · 李子坝与鹅岭" },
+  { id: "day2", shortLabel: "12/1", title: "Day 2 · 12月1日（周二）朝天门市场 · 广场 · 游船" },
   { id: "day3", shortLabel: "12/2", title: "Day 3 · 12月2日（周三）龚滩古镇与乌江画廊" },
   { id: "day4", shortLabel: "12/3", title: "Day 4 · 12月3日（周四）仙女山·天生三桥返渝" },
   { id: "day5", shortLabel: "12/4", title: "Day 5 · 12月4日（周五）湖广会馆与观音桥商圈" },
