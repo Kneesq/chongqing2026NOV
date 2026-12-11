@@ -1,59 +1,64 @@
 /* ==========================================================================
-   重庆 6天5夜 家庭包车慢游指南 — 可爱旅行风 · 大字端正易读设计系统
+   重庆临时之旅 — DESIGN.md 暖纸编辑风 · 精致高对比易读设计系统
+   Inspired by Airbnb · Claude · Oura (VoltAgent/awesome-design-md)
    ========================================================================== */
 
 :root {
-  /* 暖阳手账色板：高对比、柔和护眼 */
-  --bg-paper: #fdf8f0;
+  /* 暖纸与深炭色板：安静、柔和、高对比度 */
+  --bg-paper: #faf8f4;
   --bg-card: #ffffff;
-  --bg-soft-warm: #fff4e4;
+  --bg-soft-warm: #f4efe6;
   --bg-soft-sage: #eef6f0;
-  --bg-soft-peach: #fff0ea;
-  --bg-soft-sky: #eef5fc;
+  --bg-soft-peach: #fdf1ec;
+  --bg-soft-sky: #eef4fc;
 
-  --ink-primary: #271e16;
-  --ink-secondary: #534438;
-  --ink-muted: #736255;
+  --ink-primary: #1a1816;
+  --ink-secondary: #4d4740;
+  --ink-muted: #7a7268;
 
-  --accent-persimmon: #d24d33;
-  --accent-persimmon-dark: #b33b24;
-  --accent-sage: #2e7350;
-  --accent-sage-dark: #21573c;
-  --accent-honey: #b86f09;
-  --accent-honey-bg: #fff3d6;
-  --accent-honey-border: #e9b95a;
-  --accent-amap: #1f6feb;
-  --accent-amap-dark: #1555ba;
+  --accent-persimmon: #c94f35;
+  --accent-persimmon-dark: #ab3d26;
+  --accent-sage: #26694a;
+  --accent-sage-dark: #1b4d36;
+  --accent-honey: #a8640b;
+  --accent-honey-bg: #fdf5e3;
+  --accent-honey-border: #e7c985;
+  --accent-amap: #1d5bbf;
+  --accent-amap-dark: #154799;
 
-  --border-soft: #eadcc9;
-  --border-strong: #d8c3a8;
+  --border-soft: #e8e1d6;
+  --border-strong: #d6cbbd;
 
-  --shadow-card: 0 8px 24px rgba(85, 58, 30, 0.08);
-  --shadow-soft: 0 4px 12px rgba(85, 58, 30, 0.06);
+  --shadow-card: 0 1px 3px rgba(26, 24, 22, 0.04), 0 8px 24px rgba(26, 24, 22, 0.06);
+  --shadow-soft: 0 1px 2px rgba(26, 24, 22, 0.04), 0 4px 12px rgba(26, 24, 22, 0.04);
+  --shadow-float: 0 12px 36px rgba(26, 24, 22, 0.14);
 
-  --radius-xl: 24px;
-  --radius-lg: 18px;
-  --radius-md: 14px;
-  --radius-pill: 999px;
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-pill: 9999px;
+
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 
   /* 默认「大」字号（19px），可向下切换为「中」(16px) 与「小」(14px) */
   --base-font-size: 19px;
-  --line-height: 1.75;
+  --line-height: 1.72;
 }
 
 html[data-font-scale="large"] {
   --base-font-size: 19px;
-  --line-height: 1.75;
+  --line-height: 1.72;
 }
 
 html[data-font-scale="medium"] {
   --base-font-size: 16px;
-  --line-height: 1.68;
+  --line-height: 1.65;
 }
 
 html[data-font-scale="small"] {
   --base-font-size: 14px;
-  --line-height: 1.62;
+  --line-height: 1.58;
 }
 
 *,
@@ -69,15 +74,15 @@ html {
 
 body {
   margin: 0;
-  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Heiti SC", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1rem;
   line-height: var(--line-height);
   color: var(--ink-primary);
   background-color: var(--bg-paper);
-  background-image: radial-gradient(rgba(210, 77, 51, 0.05) 1.2px, transparent 1.2px);
-  background-size: 28px 28px;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: 84px;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  padding-bottom: 92px;
 }
 
 img {
@@ -4252,7 +4257,561 @@ html[data-lang="en"] .lang-toggle-btn .lang-opt.is-en {
 }
 
 .expense-pool-badge.is-self {
-  background: #f5efe6;
+  background: var(--bg-soft-warm);
   color: var(--ink-muted);
   border: 1px solid var(--border-soft);
 }
+
+/* ==========================================================================
+   DESIGN.md 精品视觉精修层（Airbnb 温度 × Claude 暖纸编辑 × Oura 克制层次）
+   ========================================================================== */
+
+/* 1. 版心与柔和切换动效 */
+.container {
+  width: min(980px, 100% - 28px);
+}
+
+.main-content {
+  padding-top: 26px;
+  gap: 40px;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-panel.is-active {
+  animation: panelFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2. 顶部毛玻璃导航栏 & 精致按钮 */
+.site-header {
+  background: rgba(250, 248, 244, 0.88);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brand-badge {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(201, 79, 53, 0.24);
+  font-weight: 800;
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.font-control,
+.lang-toggle-btn {
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04);
+}
+
+.lang-toggle-btn:hover {
+  border-color: var(--ink-primary);
+  background: var(--bg-card);
+}
+
+.current-tab-pill {
+  border-width: 1px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* 3. 编辑风衬线标题 & 等宽对齐数字（Tabular Numerals） */
+.section-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-persimmon);
+  margin-bottom: 5px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.52rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--ink-primary);
+  margin: 0 0 6px;
+}
+
+.section-desc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.day-title,
+.stay-name,
+.flight-date,
+.pool-title,
+.sub-section-title,
+.ledger-group-title,
+.packing-group-title,
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.leg-time,
+.flight-total-time,
+.weather-row-range,
+.weather-hour-label,
+.pool-balance-val,
+.pool-stat-val,
+.ledger-total-amount,
+.ledger-group-subtotal,
+.expense-amount,
+.expense-split-badge,
+.packing-group-count,
+.packing-progress-text,
+.pager-indicator {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. 统一 1px 精致发丝边框 + 柔和环境投影（去除厚重2px边框与卡通彩条） */
+.flight-card,
+.stay-card,
+.day-panel,
+.ledger-group,
+.ledger-summary-card,
+.packing-summary-card,
+.packing-group,
+.extra-ref-details,
+.res-group,
+.food-card,
+.accordion-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.flight-depart,
+.flight-return,
+.ledger-group.is-pre {
+  border-top: 1px solid var(--border-soft);
+}
+
+.flight-card-head,
+.ledger-group-head,
+.packing-group-head,
+.day-header,
+.modal-head {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.flight-leg,
+.stay-dates-bar,
+.stay-room-info,
+.timeline-card,
+.driver-box-details,
+.meal-row-details,
+.day-map-section,
+.ledger-total-box,
+.expense-item,
+.packing-item,
+.res-item,
+.map-legend-card,
+.per-person-box {
+  border: 1px solid var(--border-soft);
+  box-shadow: none;
+}
+
+.flight-leg,
+.stay-dates-bar,
+.stay-room-info,
+.per-person-box {
+  background: var(--bg-paper);
+}
+
+.timeline-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.timeline-card.is-nature {
+  border-left: 3px solid var(--accent-sage);
+}
+
+.expense-item {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.expense-item:hover {
+  border-color: var(--border-strong);
+  background: #fdfcfa;
+}
+
+.expense-item.is-from-pool {
+  border-left: 3px solid var(--accent-sage);
+}
+
+.packing-item {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.packing-item:hover {
+  border-color: var(--border-strong);
+}
+
+.packing-item.is-packed {
+  background: var(--bg-soft-sage);
+  border-color: #c5e3ce;
+}
+
+/* 5. Airbnb 风格克制按钮与交互反馈（去除硬阴影，加入细腻按压反馈） */
+.copy-btn,
+.ledger-add-btn,
+.packing-add-btn,
+.modal-save-btn {
+  border: 1px solid transparent;
+  background: var(--accent-persimmon);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(201, 79, 53, 0.22);
+  transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.copy-btn:hover,
+.ledger-add-btn:hover,
+.packing-add-btn:hover,
+.modal-save-btn:hover {
+  background: var(--accent-persimmon-dark);
+  box-shadow: 0 4px 14px rgba(171, 61, 38, 0.28);
+  transform: translateY(-1px);
+}
+
+.copy-btn:active,
+.ledger-add-btn:active,
+.packing-add-btn:active,
+.amap-btn:active,
+.copy-soft-btn:active,
+.ledger-cam-btn:active,
+.pager-btn:active,
+.day-tab:active,
+.hide-day-btn:active,
+.stop-hide-btn:active,
+.ledger-hide-btn:active {
+  transform: scale(0.97);
+}
+
+.amap-btn {
+  border: 1px solid #c6daf7;
+  background: var(--bg-soft-sky);
+  color: var(--accent-amap);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.amap-btn:hover {
+  background: var(--accent-amap);
+  border-color: var(--accent-amap);
+  color: #ffffff;
+}
+
+.amap-btn-primary {
+  background: var(--accent-amap);
+  border-color: var(--accent-amap);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(29, 91, 191, 0.22);
+}
+
+.amap-btn-primary:hover {
+  background: var(--accent-amap-dark);
+  border-color: var(--accent-amap-dark);
+  transform: translateY(-1px);
+}
+
+.copy-soft-btn,
+.btn-outline,
+.pager-btn,
+.ledger-cam-btn,
+.map-reset-btn,
+.expense-op-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04);
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.copy-soft-btn:hover,
+.btn-outline:hover,
+.pager-btn:hover:not(:disabled),
+.ledger-cam-btn:hover,
+.map-reset-btn:hover,
+.expense-op-btn:hover {
+  border-color: var(--ink-primary);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+}
+
+.expense-op-btn.is-del:hover {
+  border-color: #c9372c;
+  background: #fff2f0;
+  color: #c9372c;
+}
+
+/* 6. 统一优雅的「✅」完成隐藏图标按钮 */
+.hide-day-btn,
+.stop-hide-btn,
+.ledger-hide-btn {
+  border: 1px solid #c7e2cf;
+  background: var(--bg-soft-sage);
+  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04);
+}
+
+.hide-day-btn:hover,
+.stop-hide-btn:hover,
+.ledger-hide-btn:hover {
+  background: #dcf1e2;
+  border-color: var(--accent-sage);
+}
+
+/* 7. 每日日期卡片（Airbnb 柔和胶囊悬浮感） */
+.day-tab {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease, background-color 0.18s ease;
+}
+
+.day-tab:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.day-tab.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(26, 24, 22, 0.18);
+}
+
+.day-tab.is-active .day-tab-date,
+.day-tab.is-active .day-tab-short {
+  color: #ffffff;
+}
+
+.day-tab.is-active .day-tab-week {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* 8. 折叠模块（司机定位、早/午/晚餐饮、更多参考）精致化 */
+.driver-box-details,
+.meal-row-details {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.driver-box-details[open],
+.meal-row-details[open] {
+  border-color: var(--border-strong);
+}
+
+.driver-summary-pill,
+.meal-row-pill,
+.extra-ref-hint {
+  background: var(--bg-soft-warm);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-soft);
+  font-weight: 600;
+}
+
+.day-restore-bar,
+.map-restore-bar {
+  background: var(--bg-soft-warm);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  color: var(--ink-secondary);
+}
+
+/* 9. 旅游公费账户主卡（深森系高端金融卡片感，仿 Apple Wallet / Wise） */
+.pool-card {
+  background: linear-gradient(150deg, #163528 0%, #1f4b38 56%, #285f47 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 22px 20px;
+  box-shadow: 0 12px 32px rgba(22, 53, 40, 0.22);
+  gap: 16px;
+}
+
+.pool-card.is-over {
+  background: linear-gradient(150deg, #8c2214 0%, #b33320 100%);
+  box-shadow: 0 12px 32px rgba(140, 34, 20, 0.24);
+}
+
+.pool-balance-hero {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.pool-balance-val {
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.pool-balance-sub {
+  color: #f7e4a8;
+  font-weight: 600;
+}
+
+.pool-progress-track {
+  height: 7px;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.pool-progress-fill {
+  background: linear-gradient(90deg, #f3d078, #7ce098);
+}
+
+.pool-stat-item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.pool-edit-btn {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.12);
+  font-weight: 600;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.pool-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* 10. 表单输入与弹窗（Airbnb 极简聚焦边框） */
+.form-control,
+.packing-add-input,
+.date-input,
+.rate-input,
+.headcount-input {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  border-radius: 10px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-control:focus,
+.packing-add-input:focus,
+.date-input:focus,
+.rate-input:focus,
+.headcount-input:focus {
+  outline: none;
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 1px var(--ink-primary);
+}
+
+.modal-backdrop {
+  background: rgba(20, 18, 16, 0.52);
+  backdrop-filter: blur(6px);
+}
+
+.modal-dialog {
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  box-shadow: var(--shadow-float);
+}
+
+.split-mode-btn,
+.pool-mode-btn,
+.cat-chip,
+.filter-btn,
+.packing-filter-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+
+.split-mode-btn.is-active,
+.cat-chip.is-active,
+.filter-btn.is-active,
+.packing-filter-btn.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+.pool-mode-btn.is-active {
+  background: var(--accent-sage);
+  border-color: var(--accent-sage);
+  color: #ffffff;
+}
+
+/* 11. 底部毛玻璃主导航 & 柔和 Toast */
+.mobile-bottom-nav {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-top: 1px solid var(--border-soft);
+  box-shadow: 0 -6px 24px rgba(26, 24, 22, 0.06);
+}
+
+.mobile-nav-item {
+  font-weight: 700;
+  border-radius: 14px;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+}
+
+.mobile-nav-item:active {
+  transform: scale(0.95);
+}
+
+.mobile-nav-item.is-active {
+  color: var(--accent-persimmon);
+  background: var(--bg-soft-peach);
+}
+
+.toast {
+  background: rgba(26, 24, 22, 0.92);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-float);
+  font-weight: 600;
+}
+
+/* 12. 柔和页脚 */
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: transparent;
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
