@@ -368,6 +368,7 @@ const BILINGUAL_PLACE_PAIRS = [
   ["乌江画廊", "Wujiang Gallery"],
   ["李子坝轻轨穿楼", "Liziba Monorail Through Building"],
   ["李子坝观景台", "Liziba Viewing Platform"],
+  ["李子坝", "Liziba"],
   ["鹅岭公园", "Eling Park"],
   ["鹅岭二厂", "TESTBED 2 Eling"],
   ["山城步道", "Mountain City Trail"],
