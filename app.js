@@ -37,6 +37,95 @@ function wgs84ToGcj02(lat, lng) {
 }
 
 /* ==========================================================================
+   Lucide Icons (stroke-width="1.5", zero Emoji UI icons, offline-ready)
+   ========================================================================== */
+const LUCIDE_ICONS = {
+  "cloud-sun": `<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>`,
+  "calendar-days": `<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>`,
+  "luggage": `<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>`,
+  "wallet": `<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>`,
+  "languages": `<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>`,
+  "plane": `<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>`,
+  "clock": `<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`,
+  "check": `<path d="M20 6 9 17l-5-5"/>`,
+  "check-circle-2": `<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>`,
+  "map-pin": `<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>`,
+  "map": `<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>`,
+  "copy": `<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`,
+  "home": `<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>`,
+  "train-front": `<path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/>`,
+  "moon": `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`,
+  "bed-double": `<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>`,
+  "users": `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
+  "utensils": `<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>`,
+  "utensils-crossed": `<path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"/><path d="m2.1 21.8 6.4-6.3"/><path d="m19 5-7 7"/>`,
+  "wifi": `<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>`,
+  "snowflake": `<line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>`,
+  "package": `<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>`,
+  "bookmark": `<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>`,
+  "chevron-down": `<path d="m6 9 6 6 6-6"/>`,
+  "chevron-left": `<path d="m15 18-6-6 6-6"/>`,
+  "chevron-right": `<path d="m9 18 6-6-6-6"/>`,
+  "list-checks": `<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>`,
+  "leaf": `<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>`,
+  "flame": `<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>`,
+  "shield-check": `<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>`,
+  "plus": `<path d="M5 12h14"/><path d="M12 5v14"/>`,
+  "refresh-cw": `<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,
+  "rotate-ccw": `<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>`,
+  "cloud": `<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>`,
+  "landmark": `<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>`,
+  "pencil": `<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>`,
+  "info": `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`,
+  "arrow-up": `<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>`,
+  "arrow-right": `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`,
+  "x": `<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,
+  "user": `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
+  "receipt": `<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>`,
+  "car": `<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>`,
+  "ticket": `<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>`,
+  "shopping-bag": `<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>`,
+  "camera": `<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>`,
+  "image": `<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>`,
+  "alert-triangle": `<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>`,
+  "sun": `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`,
+  "sunrise": `<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>`,
+  "cloud-rain": `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>`,
+  "cloud-lightning": `<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/>`,
+  "lightbulb": `<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>`,
+  "file-text": `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>`,
+  "credit-card": `<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>`,
+  "smartphone": `<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>`,
+  "shirt": `<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>`,
+  "footprints": `<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/>`,
+  "battery-charging": `<path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" x2="22" y1="11" y2="13"/>`,
+  "plug": `<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>`,
+  "umbrella": `<path d="M22 12a10.06 10.06 1 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/>`,
+  "pill": `<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>`,
+  "cup-soda": `<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/>`,
+  "backpack": `<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>`,
+  "sparkles": `<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>`,
+  "navigation": `<polygon points="3 11 22 2 13 21 11 13 3 11"/>`
+};
+
+function lucideIcon(name, extraClass = "") {
+  const inner = LUCIDE_ICONS[name] || LUCIDE_ICONS.info;
+  const cls = extraClass ? `lucide-icon ${extraClass}` : "lucide-icon";
+  return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
+}
+
+function hydrateLucideIcons(root = document) {
+  root.querySelectorAll("i[data-lucide]").forEach((el) => {
+    const name = el.getAttribute("data-lucide");
+    const extraClass = el.className || "";
+    const wrapper = document.createElement("span");
+    wrapper.innerHTML = lucideIcon(name, extraClass);
+    const svg = wrapper.firstElementChild;
+    if (svg) el.replaceWith(svg);
+  });
+}
+
+/* ==========================================================================
    中 / 英文界面切换（系统界面全切换 + 知名地标/地址自动中英文对照）
    ========================================================================== */
 const STORAGE_KEY_LANG = "cq2026_lang_v1";
@@ -59,10 +148,10 @@ const I18N_UI = {
     tabItinerary: "行程",
     tabPacking: "行李",
     tabLedger: "账本",
-    weatherHeading: "🌤️ 行程沿途天气预报",
+    weatherHeading: "行程沿途天气预报",
     weatherDesc: "按每日所在地点自动显示（槟城 · 海口 · 重庆 · 龚滩古镇 · 武隆仙女山），每 2 小时（06:00 – 24:00）查看温度曲线与晴雨。",
     weatherLoading: "加载预报中...",
-    flightsHeading: "✈️ 往返航班资讯",
+    flightsHeading: "往返航班资讯",
     flightsDesc: "海南航空联程往返（槟城 PEN ⇄ 海口 HAK ⇄ 重庆 CKG），两程海口中转均<strong>行李直挂，无需提取及重新托运</strong>。",
     flightDepartBadge: "去程 · 出发",
     flightDepartDate: "11月29日（周日）",
@@ -82,67 +171,67 @@ const I18N_UI = {
     airportPen: "槟城国际机场",
     airportHak: "海口美兰国际机场 T2",
     airportCkg: "重庆江北国际机场 T3",
-    transferOutTitle: "🕒 海口美兰 T2 中转 11小时50分",
-    transferBackTitle: "🕒 海口美兰 T2 中转 3小时15分",
-    transferBag: "✓ 行李直挂，无需提取及重新托运",
+    transferOutTitle: "海口美兰 T2 中转 11小时50分",
+    transferBackTitle: "海口美兰 T2 中转 3小时15分",
+    transferBag: "行李直挂，无需提取及重新托运",
     returnLegLabel: "回程",
-    amapCkgBtn: "🗺️ 高德地图看江北机场 T3",
-    copyCkgBtn: "📋 复制接机航站楼",
-    flightReminder: "⚠️ 送机提醒：12月6日早上请提前出发，务必前往 <strong>重庆江北国际机场 T3 航站楼</strong> 值机。",
-    stayHeading: "🏠 我们的重庆住宿",
+    amapCkgBtn: "高德地图看江北机场 T3",
+    copyCkgBtn: "复制接机航站楼",
+    flightReminder: "送机提醒：12月6日早上请提前出发，务必前往 <strong>重庆江北国际机场 T3 航站楼</strong> 值机。",
+    stayHeading: "我们的重庆住宿",
     stayDesc: "位于解放碑 / 湖广会馆片区，整套三居室含冰箱，适合 6 人一家舒舒服服连住 6 晚。",
     stayBadge: "已预订 · 连住 6 晚",
-    stayAddress: "📍 地址：重庆市渝中区解放东路湖广印巷1号",
-    stayMetro: "🚇 最近地铁站：<strong>小什字站</strong>（<span class=\"line-chip line-1\">1号线</span> / <span class=\"line-chip line-6\">6号线</span>，步行约 290 米 / 5 分钟）",
+    stayAddress: "地址：重庆市渝中区解放东路湖广印巷1号",
+    stayMetro: "最近地铁站：<strong>小什字站</strong>（<span class=\"line-chip line-1\">1号线</span> / <span class=\"line-chip line-6\">6号线</span>，步行约 290 米 / 5 分钟）",
     stayCheckinDate: "11月30日（周一）",
     stayCheckinSub: "入住时间 14:00–05:00",
-    stayNights: "🌙 6 晚",
+    stayNights: "6 晚",
     stayCheckoutDate: "12月6日（周日）",
     stayCheckoutSub: "12:00 前退房",
-    stayRoomTitle: "🛋️ 房型：三居室山景整套民宿（含冰箱）· 3 Bedrooms (1 unit)",
-    stayTagGuests: "👨‍👩‍👧‍👦 6 位成人",
-    stayTagBeds: "🛏️ 3 张大床（3 Queen Beds）",
-    stayTagMeals: "🍽️ 不含餐",
-    stayTagWifi: "📶 免费 Wi-Fi",
-    stayTagAc: "❄️ 免费空调",
-    stayTagAppliances: "🧊 冰箱 · 吹风机",
-    amapStayBtn: "🗺️ 在高德地图中打开民宿位置",
-    copyStayBtn: "📋 复制民宿名称与地址",
-    extraRefTitle: "📌 更多出行参考（景点预约清单 · 美食指南 · 避坑贴士）",
+    stayRoomTitle: "房型：三居室山景整套民宿（含冰箱）· 3 Bedrooms (1 unit)",
+    stayTagGuests: "6 位成人",
+    stayTagBeds: "3 张大床（3 Queen Beds）",
+    stayTagMeals: "不含餐",
+    stayTagWifi: "免费 Wi-Fi",
+    stayTagAc: "免费空调",
+    stayTagAppliances: "冰箱 · 吹风机",
+    amapStayBtn: "在高德地图中打开民宿位置",
+    copyStayBtn: "复制民宿名称与地址",
+    extraRefTitle: "更多出行参考（景点预约清单 · 美食指南 · 避坑贴士）",
     extraRefHint: "点此展开",
-    resHeading: "✅ 景点预约倒计时与清单",
+    resHeading: "景点预约倒计时与清单",
     resDesc: "按 11月30日抵达重庆自动换算建议预约日期，勾选会自动保存。",
-    resDateLabel: "📅 抵达重庆日期：",
+    resDateLabel: "抵达重庆日期：",
     resResetBtn: "重置为11/30",
-    foodHeading: "🍲 长辈友好美食与小吃指南",
+    foodHeading: "长辈友好美食与小吃指南",
     foodDesc: "区分「不辣/温和家常菜」与「地道老火锅/解辣小吃」，点按钮可直接高德地图搜店。",
     foodFilterAll: "全部推荐",
-    foodFilterMild: "🌿 不辣 / 温和家常菜",
-    foodFilterSpicy: "🌶️ 地道老火锅与解辣小吃",
-    tipsHeading: "🛡️ 避坑与出行安全贴士",
-    itinHeading: "📅 每日行程安排",
-    itinDesc: "点击下方<strong>日期卡片</strong>查看当天行程；某天结束后点右上角<strong>「✅」</strong>隐藏，下次打开或刷新就会直接显示下一天。",
-    prevDayBtn: "← 上一天",
-    nextDayBtn: "下一天 →",
-    packHeading: "🧳 必带行李清单",
+    foodFilterMild: "不辣 / 温和家常菜",
+    foodFilterSpicy: "地道老火锅与解辣小吃",
+    tipsHeading: "避坑与出行安全贴士",
+    itinHeading: "每日行程安排",
+    itinDesc: "点击下方<strong>日期标签</strong>查看当天行程；某天结束后点右上角<strong>完成勾选图标</strong>隐藏，下次打开或刷新就会直接显示下一天。",
+    prevDayBtn: "上一天",
+    nextDayBtn: "下一天",
+    packHeading: "必带行李清单",
     packDesc: "出发前对照逐项打勾，勾选状态会自动保存。重庆 11 月底至 12 月初湿冷微凉，武隆山区温度更低，记得带足保暖衣物。",
     packFilterAll: "全部",
     packFilterTodo: "未打包",
     packFilterDone: "已打包",
     packInputPlaceholder: "还要带什么？输入物品名称添加...",
-    packAddBtn: "＋ 添加行李",
-    ledgerHeading: "💰 重庆共享记账本",
+    packAddBtn: "添加行李",
+    ledgerHeading: "重庆共享记账本",
     ledgerDesc: "所有增删改与账单照片都会<strong>实时上传云端</strong>，大家打开网站即可共同查看与记账，支持按<strong>总数</strong>或<strong>每位</strong>输入。",
-    ledgerRefreshBtn: "🔄 刷新同步",
-    ledgerExportBtn: "📋 复制汇总",
-    poolTitle: "🏦 旅游公费账户（人民币）",
-    poolEditBtn: "✏️ 调整公费",
+    ledgerRefreshBtn: "刷新同步",
+    ledgerExportBtn: "复制汇总",
+    poolTitle: "旅游公费账户（人民币）",
+    poolEditBtn: "调整公费",
     poolPerPersonLabel: "每人交公费 (RM)：",
-    poolSaveBtn: "☁️ 保存公费并同步云端",
+    poolSaveBtn: "保存公费并同步云端",
     poolBalanceLabel: "当前公费剩余（人民币）",
     poolTotalLabel: "公费总存入",
     poolSpentLabel: "公费已扣除",
-    poolNote: "💡 包车、龚滩古镇住宿、之后加入的门票以及每天每餐开销均自动从公费扣除（以 1 RM = <strong id=\"poolRateEcho\">1.59</strong> ¥ 换算）。",
+    poolNote: "包车、龚滩古镇住宿、之后加入的门票以及每天每餐开销均自动从公费扣除（以 1 RM = <strong id=\"poolRateEcho\">1.59</strong> ¥ 换算）。",
     totalCnyLabel: "人民币总支出 (CNY)",
     totalMyrLabel: "马币总支出 (MYR)",
     totalCombinedLabel: "全程总花费约合",
@@ -151,7 +240,7 @@ const I18N_UI = {
     rateLabel: "汇率 1 RM =",
     footerTitle: "祝大家重庆临时之旅平安顺心、吃得开心、玩得轻松！",
     footerNote: "温馨提示：账本记录与账单照片已同步云端，大家增删实时共看；行李勾选保存在当前设备浏览器中；航班、天气与景点信息以出行当日为准。",
-    backTopBtn: "↑ 回到页面顶部",
+    backTopBtn: "回到页面顶部",
     modalSectionLabel: "记在哪一栏",
     optPre: "出发前费用（航班/住宿/保险/包车/门票等）",
     optDay0: "出发日 · 11月29日（周日）海口转机",
@@ -165,34 +254,34 @@ const I18N_UI = {
     modalTitleLabel: "消费项目",
     modalTitlePlaceholder: "例如：德福火锅、景点门票、包车费",
     modalPoolLabel: "扣款方式",
-    modalPoolYes: "🏦 从公费扣除",
-    modalPoolNo: "👤 各自另付（不扣公费）",
+    modalPoolYes: "从公费扣除",
+    modalPoolNo: "各自另付（不扣公费）",
     modalSplitLabel: "输入方式",
-    modalSplitTotal: "🧾 整笔总数",
-    modalSplitPer: "👤 每位金额",
+    modalSplitTotal: "整笔总数",
+    modalSplitPer: "每位金额",
     modalCurrencyLabel: "币种",
     optCny: "¥ 人民币 (CNY)",
     optMyr: "RM 马币 (MYR)",
     modalPeopleLabel: "分摊人数：",
     modalPeopleUnit: "位",
     modalCatLabel: "分类标签",
-    catFood: "🍜 餐饮",
-    catTransport: "🚐 交通",
-    catTicket: "🎟️ 门票",
-    catShopping: "🛍️ 购物",
-    catStay: "🏠 住宿",
-    catFlight: "✈️ 航班",
-    catInsurance: "🛡️ 保险",
-    catOther: "📦 其他",
+    catFood: "餐饮",
+    catTransport: "交通",
+    catTicket: "门票",
+    catShopping: "购物",
+    catStay: "住宿",
+    catFlight: "航班",
+    catInsurance: "保险",
+    catOther: "其他",
     modalNoteLabel: "备注（可选）",
     modalNotePlaceholder: "例如：6人餐、微信支付、谁垫付",
-    modalReceiptLabel: "📷 账单 / 收据照片（可选，自动上传云端共看）",
-    modalCameraBtn: "📷 拍照加入账单",
-    modalAlbumBtn: "🖼️ 从相册选择",
-    modalRemoveReceipt: "✕ 移除照片",
+    modalReceiptLabel: "账单 / 收据照片（可选，自动上传云端共看）",
+    modalCameraBtn: "拍照加入账单",
+    modalAlbumBtn: "从相册选择",
+    modalRemoveReceipt: "移除照片",
     modalCancelBtn: "取消",
-    modalSaveBtn: "☁️ 保存并上传云端",
-    lightboxClose: "✕ 关闭"
+    modalSaveBtn: "保存并上传云端",
+    lightboxClose: "关闭"
   },
   en: {
     pageTitle: "Chongqing Trip · Info · Itinerary · Packing · Ledger",
@@ -206,10 +295,10 @@ const I18N_UI = {
     tabItinerary: "Itinerary",
     tabPacking: "Packing",
     tabLedger: "Ledger",
-    weatherHeading: "🌤️ Itinerary Weather",
+    weatherHeading: "Itinerary Weather",
     weatherDesc: "Automatically shown by daily location (Penang · Haikou · Chongqing · Gongtan · Wulong Fairy Mtn), every 2 hours (06:00 – 24:00).",
     weatherLoading: "Loading forecast...",
-    flightsHeading: "✈️ Round-Trip Flights",
+    flightsHeading: "Round-Trip Flights",
     flightsDesc: "Hainan Airlines connecting flights (Penang PEN ⇄ Haikou HAK ⇄ Chongqing CKG). Both transits include <strong>checked baggage through — no re-check needed</strong>.",
     flightDepartBadge: "Outbound",
     flightDepartDate: "Nov 29 (Sun)",
@@ -229,67 +318,67 @@ const I18N_UI = {
     airportPen: "槟城国际机场 Penang Intl Airport",
     airportHak: "海口美兰国际机场 T2 Haikou Meilan T2",
     airportCkg: "重庆江北国际机场 T3 Chongqing Jiangbei T3",
-    transferOutTitle: "🕒 Haikou Meilan T2 Layover · 11h 50m",
-    transferBackTitle: "🕒 Haikou Meilan T2 Layover · 3h 15m",
-    transferBag: "✓ Baggage checked through — no re-check needed",
+    transferOutTitle: "Haikou Meilan T2 Layover · 11h 50m",
+    transferBackTitle: "Haikou Meilan T2 Layover · 3h 15m",
+    transferBag: "Baggage checked through — no re-check needed",
     returnLegLabel: "Return",
-    amapCkgBtn: "🗺️ Open CKG T3 in Amap",
-    copyCkgBtn: "📋 Copy Airport Terminal",
-    flightReminder: "⚠️ Reminder: Leave early on Dec 6 morning and check in at <strong>Chongqing Jiangbei Airport Terminal 3 (重庆江北国际机场 T3)</strong>.",
-    stayHeading: "🏠 Chongqing Accommodation",
+    amapCkgBtn: "Open CKG T3 in Amap",
+    copyCkgBtn: "Copy Airport Terminal",
+    flightReminder: "Reminder: Leave early on Dec 6 morning and check in at <strong>Chongqing Jiangbei Airport Terminal 3 (重庆江北国际机场 T3)</strong>.",
+    stayHeading: "Chongqing Accommodation",
     stayDesc: "Located near 解放碑 Jiefangbei / 湖广会馆 Huguang Guild Hall — whole 3-bedroom apartment with fridge for 6 guests (6 nights).",
     stayBadge: "Booked · 6 Nights",
-    stayAddress: "📍 Address: 重庆市渝中区解放东路湖广印巷1号 (No.1 Huguang Yinxiang, Jiefang East Rd, Yuzhong)",
-    stayMetro: "🚇 Nearest Metro: <strong>小什字站 Xiaoshizi Stn</strong> (<span class=\"line-chip line-1\">Line 1</span> / <span class=\"line-chip line-6\">Line 6</span>, ~290m / 5 min walk)",
+    stayAddress: "Address: 重庆市渝中区解放东路湖广印巷1号 (No.1 Huguang Yinxiang, Jiefang East Rd, Yuzhong)",
+    stayMetro: "Nearest Metro: <strong>小什字站 Xiaoshizi Stn</strong> (<span class=\"line-chip line-1\">Line 1</span> / <span class=\"line-chip line-6\">Line 6</span>, ~290m / 5 min walk)",
     stayCheckinDate: "Nov 30 (Mon)",
     stayCheckinSub: "Check-in 14:00–05:00",
-    stayNights: "🌙 6 Nights",
+    stayNights: "6 Nights",
     stayCheckoutDate: "Dec 6 (Sun)",
     stayCheckoutSub: "Check-out before 12:00",
-    stayRoomTitle: "🛋️ Room: 3-Bedroom Mountain View Homestay w/ Fridge (1 unit)",
-    stayTagGuests: "👨‍👩‍👧‍👦 6 Adults",
-    stayTagBeds: "🛏️ 3 Queen Beds",
-    stayTagMeals: "🍽️ Room Only",
-    stayTagWifi: "📶 Free Wi-Fi",
-    stayTagAc: "❄️ Free A/C",
-    stayTagAppliances: "🧊 Fridge · Hairdryer",
-    amapStayBtn: "🗺️ Open Homestay in Amap",
-    copyStayBtn: "📋 Copy Homestay & Address",
-    extraRefTitle: "📌 Travel Reference (Bookings · Food Guide · Tips)",
+    stayRoomTitle: "Room: 3-Bedroom Mountain View Homestay w/ Fridge (1 unit)",
+    stayTagGuests: "6 Adults",
+    stayTagBeds: "3 Queen Beds",
+    stayTagMeals: "Room Only",
+    stayTagWifi: "Free Wi-Fi",
+    stayTagAc: "Free A/C",
+    stayTagAppliances: "Fridge · Hairdryer",
+    amapStayBtn: "Open Homestay in Amap",
+    copyStayBtn: "Copy Homestay & Address",
+    extraRefTitle: "Travel Reference (Bookings · Food Guide · Tips)",
     extraRefHint: "Tap to expand",
-    resHeading: "✅ Ticket Booking Checklist",
+    resHeading: "Ticket Booking Checklist",
     resDesc: "Suggested booking dates calculated from Nov 30 arrival. Checkboxes auto-save.",
-    resDateLabel: "📅 Arrival Date:",
+    resDateLabel: "Arrival Date:",
     resResetBtn: "Reset to Nov 30",
-    foodHeading: "🍲 Elder-Friendly Food Guide",
+    foodHeading: "Elder-Friendly Food Guide",
     foodDesc: "Separated into mild/non-spicy dishes and classic Chongqing hotpot & snacks, with Amap search links.",
     foodFilterAll: "All Picks",
-    foodFilterMild: "🌿 Mild / Non-Spicy",
-    foodFilterSpicy: "🌶️ Hotpot & Snacks",
-    tipsHeading: "🛡️ Travel & Safety Tips",
-    itinHeading: "📅 Daily Itinerary",
-    itinDesc: "Tap a <strong>date card</strong> below to view the day's plan; tap <strong>「✅」</strong> on the top right when finished to hide it and jump straight to the next day.",
-    prevDayBtn: "← Prev Day",
-    nextDayBtn: "Next Day →",
-    packHeading: "🧳 Packing Checklist",
+    foodFilterMild: "Mild / Non-Spicy",
+    foodFilterSpicy: "Hotpot & Snacks",
+    tipsHeading: "Travel & Safety Tips",
+    itinHeading: "Daily Itinerary",
+    itinDesc: "Tap a <strong>date tab</strong> below to view the day's plan; tap the <strong>check icon</strong> on the top right when finished to hide it and jump straight to the next day.",
+    prevDayBtn: "Prev Day",
+    nextDayBtn: "Next Day",
+    packHeading: "Packing Checklist",
     packDesc: "Check off items as you pack (auto-saved). Chongqing is cool & damp in late Nov/early Dec, and Wulong mountains are colder — pack warm layers.",
     packFilterAll: "All",
     packFilterTodo: "Unpacked",
     packFilterDone: "Packed",
     packInputPlaceholder: "Add a custom packing item...",
-    packAddBtn: "＋ Add Item",
-    ledgerHeading: "💰 Shared Trip Ledger",
+    packAddBtn: "Add Item",
+    ledgerHeading: "Shared Trip Ledger",
     ledgerDesc: "All expenses and receipt photos <strong>sync live to the cloud</strong> for everyone to view & edit, with <strong>Total</strong> or <strong>Per-Person</strong> input.",
-    ledgerRefreshBtn: "🔄 Sync Cloud",
-    ledgerExportBtn: "📋 Copy Summary",
-    poolTitle: "🏦 Shared Public Fund (CNY)",
-    poolEditBtn: "✏️ Edit Fund",
+    ledgerRefreshBtn: "Sync Cloud",
+    ledgerExportBtn: "Copy Summary",
+    poolTitle: "Shared Public Fund (CNY)",
+    poolEditBtn: "Edit Fund",
     poolPerPersonLabel: "Per-person deposit (RM):",
-    poolSaveBtn: "☁️ Save & Sync Fund",
+    poolSaveBtn: "Save & Sync Fund",
     poolBalanceLabel: "Public Fund Balance (CNY)",
     poolTotalLabel: "Total Deposited",
     poolSpentLabel: "Total Deducted",
-    poolNote: "💡 Charter car, Gongtan stay, future attraction tickets, and daily meals deduct automatically from the Public Fund (at 1 RM = <strong id=\"poolRateEcho\">1.59</strong> ¥).",
+    poolNote: "Charter car, Gongtan stay, future attraction tickets, and daily meals deduct automatically from the Public Fund (at 1 RM = <strong id=\"poolRateEcho\">1.59</strong> ¥).",
     totalCnyLabel: "Total CNY Spent",
     totalMyrLabel: "Total MYR Spent",
     totalCombinedLabel: "Combined Total (Est.)",
@@ -298,7 +387,7 @@ const I18N_UI = {
     rateLabel: "Rate 1 RM =",
     footerTitle: "Wishing everyone a smooth, delicious, and joyful Chongqing trip!",
     footerNote: "Note: Ledger records and receipt photos sync to the cloud for everyone; packing checklist saves on this device; flights, weather, and attractions are subject to actual day conditions.",
-    backTopBtn: "↑ Back to Top",
+    backTopBtn: "Back to Top",
     modalSectionLabel: "Section / Day",
     optPre: "Pre-Trip (Flights / Stay / Insurance / Charter / Tickets)",
     optDay0: "Departure · Nov 29 (Sun) Haikou Transit",
@@ -312,34 +401,34 @@ const I18N_UI = {
     modalTitleLabel: "Item Name",
     modalTitlePlaceholder: "e.g. Hotpot dinner, Attraction tickets, Charter car",
     modalPoolLabel: "Payment Source",
-    modalPoolYes: "🏦 Deduct from Public Fund",
-    modalPoolNo: "👤 Pay Separately (No Pool)",
+    modalPoolYes: "Deduct from Public Fund",
+    modalPoolNo: "Pay Separately (No Pool)",
     modalSplitLabel: "Input Mode",
-    modalSplitTotal: "🧾 Total Amount",
-    modalSplitPer: "👤 Per Person",
+    modalSplitTotal: "Total Amount",
+    modalSplitPer: "Per Person",
     modalCurrencyLabel: "Currency",
     optCny: "¥ CNY (RMB)",
     optMyr: "RM MYR",
     modalPeopleLabel: "Split among:",
     modalPeopleUnit: "ppl",
     modalCatLabel: "Category",
-    catFood: "🍜 Dining",
-    catTransport: "🚐 Transport",
-    catTicket: "🎟️ Tickets",
-    catShopping: "🛍️ Shopping",
-    catStay: "🏠 Stay",
-    catFlight: "✈️ Flight",
-    catInsurance: "🛡️ Insurance",
-    catOther: "📦 Other",
+    catFood: "Dining",
+    catTransport: "Transport",
+    catTicket: "Tickets",
+    catShopping: "Shopping",
+    catStay: "Stay",
+    catFlight: "Flight",
+    catInsurance: "Insurance",
+    catOther: "Other",
     modalNoteLabel: "Notes (optional)",
     modalNotePlaceholder: "e.g. 6 ppl dinner, WeChat Pay, paid by...",
-    modalReceiptLabel: "📷 Receipt Photo (optional, syncs to cloud)",
-    modalCameraBtn: "📷 Take Photo",
-    modalAlbumBtn: "🖼️ Choose Photo",
-    modalRemoveReceipt: "✕ Remove Photo",
+    modalReceiptLabel: "Receipt Photo (optional, syncs to cloud)",
+    modalCameraBtn: "Take Photo",
+    modalAlbumBtn: "Choose Photo",
+    modalRemoveReceipt: "Remove Photo",
     modalCancelBtn: "Cancel",
-    modalSaveBtn: "☁️ Save & Sync",
-    lightboxClose: "✕ Close"
+    modalSaveBtn: "Save & Sync",
+    lightboxClose: "Close"
   }
 };
 
@@ -497,26 +586,26 @@ const WEATHER_LOC_SHORT_EN = {
 };
 
 const WEATHER_DAY_LOC_EN = {
-  "2026-11-29": "📍 槟城 Penang ✈ 海口 Haikou",
-  "2026-11-30": "📍 海口 Haikou ✈ 重庆 Chongqing",
-  "2026-12-01": "📍 重庆市区 Chongqing",
-  "2026-12-02": "📍 重庆 Chongqing ➔ 龚滩古镇 Gongtan",
-  "2026-12-03": "📍 龚滩 Gongtan ➔ 仙女山 Fairy Mtn · 天生三桥 ➔ 重庆 CQ",
-  "2026-12-04": "📍 重庆市区 Chongqing",
-  "2026-12-05": "📍 重庆市区 Chongqing",
-  "2026-12-06": "📍 重庆 CQ ✈ 海口 HAK ✈ 槟城 PEN"
+  "2026-11-29": "槟城 Penang → 海口 Haikou",
+  "2026-11-30": "海口 Haikou → 重庆 Chongqing",
+  "2026-12-01": "重庆市区 Chongqing",
+  "2026-12-02": "重庆 Chongqing → 龚滩古镇 Gongtan",
+  "2026-12-03": "龚滩 Gongtan → 仙女山 Fairy Mtn · 天生三桥 → 重庆 CQ",
+  "2026-12-04": "重庆市区 Chongqing",
+  "2026-12-05": "重庆市区 Chongqing",
+  "2026-12-06": "重庆 CQ → 海口 HAK → 槟城 PEN"
 };
 
 const PACKING_CAT_TITLE_EN = {
-  docs: "🛂 Documents & Money",
-  clothes: "🧥 Warm Clothing & Shoes (8–15°C)",
-  tech: "🔋 Electronics & Power",
-  daily: "☂️ Daily Essentials & Medicine",
-  custom: "✨ Custom Items"
+  docs: "Documents & Money",
+  clothes: "Warm Clothing & Shoes (8–15°C)",
+  tech: "Electronics & Power",
+  daily: "Daily Essentials & Medicine",
+  custom: "Custom Items"
 };
 
 const LEDGER_GROUP_EN = {
-  pre: { shortLabel: "Pre-Trip", title: "📌 Pre-Trip Expenses (Flights · Stay · Insurance · Charter)" },
+  pre: { shortLabel: "Pre-Trip", title: "Pre-Trip Expenses (Flights · Stay · Insurance · Charter)" },
   day0: { shortLabel: "Nov 29", title: "Departure · Nov 29 (Sun) Haikou Transit" },
   day1: { shortLabel: "Nov 30", title: "Day 1 · Nov 30 (Mon) 解放碑 · 洪崖洞 · 千厮门大桥 Qiansimen Bridge" },
   day2: { shortLabel: "Dec 1", title: "Day 2 · Dec 1 (Tue) 朝天门 Chaotianmen Market · Square · Cruise" },
@@ -598,7 +687,7 @@ const ITINERARY_DAYS = [
           { text: "中转 11小时50分", type: "ticket" },
           { text: "待上传路线截图", type: "book" }
         ],
-        tip: "📌 预留位置：上传海口机场寻找中转住宿柜台的截图后，这里将更新完整图文路线指引！"
+        tip: "预留位置：上传海口机场寻找中转住宿柜台的截图后，这里将更新完整图文路线指引！"
       }
     ],
     dining: {
@@ -796,7 +885,7 @@ const ITINERARY_DAYS = [
     ],
     dining: {
       breakfast: [
-        { name: "⭐ 必吃 · 重庆碗杂面（花市豌杂面 / 民宿周边）", mapQuery: "花市豌杂面 解放碑", detail: "绵密炖豌豆 + 香浓杂酱，推荐干溜碗杂面（约 12–15 元），可嘱咐免辣或微辣，吃饱去逛朝天门市场！" }
+        { name: "必吃 · 重庆碗杂面（花市豌杂面 / 民宿周边）", mapQuery: "花市豌杂面 解放碑", detail: "绵密炖豌豆 + 香浓杂酱，推荐干溜碗杂面（约 12–15 元），可嘱咐免辣或微辣，吃饱去逛朝天门市场！" }
       ],
       lunch: [
         { name: "来福士广场室内温和川菜 / 汤锅", mapQuery: "重庆来福士广场", detail: "就在朝天门广场旁，室内温暖座位多，逛完批发市场直接上楼吃顿热乎饭歇歇脚最舒服。" },
@@ -1182,7 +1271,7 @@ const ITINERARY_DAYS = [
     ],
     dining: {
       breakfast: [
-        { name: "⭐ 必吃补打卡 · 重庆碗杂面 / 鬼包子（民宿周边）", mapQuery: "花市豌杂面 解放碑", detail: "离渝前再吃一碗心心念念的干溜碗杂面或热腾腾酱肉包配小米粥！" }
+        { name: "必吃补打卡 · 重庆碗杂面 / 鬼包子（民宿周边）", mapQuery: "花市豌杂面 解放碑", detail: "离渝前再吃一碗心心念念的干溜碗杂面或热腾腾酱肉包配小米粥！" }
       ],
       lunch: [
         { name: "下浩里江景茶馆 & 简餐 / 南岸豆花饭", mapQuery: "下浩里老街", detail: "过江后先在上新街/下浩里吃顿清淡家常菜或豆花饭，下午在江景茶馆喝茶歇脚。" }
@@ -1353,7 +1442,7 @@ const FREE_SPOTS = ["洪崖洞", "朝天门广场", "石灰市菜市场", "白�
 const FOOD_ITEMS = [
   {
     category: "mild",
-    badge: "⭐ 必吃美食 · 可免辣/微辣",
+    badge: "必吃美食 · 可免辣/微辣",
     name: "重庆碗杂面（花市豌杂面）",
     area: "解放碑较场口民生路（近民宿）",
     mapQuery: "花市豌杂面 解放碑",
@@ -1361,7 +1450,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "mild",
-    badge: "🌿 不辣 · 温和家常",
+    badge: "不辣 · 温和家常",
     name: "三条凳饭店",
     area: "解放碑磨坊巷",
     mapQuery: "三条凳饭店 解放碑",
@@ -1369,7 +1458,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "mild",
-    badge: "🌿 不辣 · 传统川菜",
+    badge: "不辣 · 传统川菜",
     name: "尘香传统川菜馆",
     area: "解放碑（14年老店）",
     mapQuery: "尘香传统川菜馆 解放碑",
@@ -1377,7 +1466,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "mild",
-    badge: "🌿 清爽 · 不辣面食",
+    badge: "清爽 · 不辣面食",
     name: "王胖娃面",
     area: "市区 / 观音桥可安排",
     mapQuery: "王胖娃面",
@@ -1385,7 +1474,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "mild",
-    badge: "🌿 汤鲜 · 温润软嫩",
+    badge: "汤鲜 · 温润软嫩",
     name: "海关荤豆花",
     area: "南岸 / 市区",
     mapQuery: "海关荤豆花",
@@ -1393,7 +1482,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "mild",
-    badge: "🌿 早餐 / 夜宵暖胃",
+    badge: "早餐 / 夜宵暖胃",
     name: "鬼包子",
     area: "市区老字号",
     mapQuery: "鬼包子",
@@ -1401,7 +1490,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "mild",
-    badge: "🌿 香甜 · 手工早餐",
+    badge: "香甜 · 手工早餐",
     name: "范孃孃糯米团",
     area: "市区特色早点",
     mapQuery: "范孃孃糯米团",
@@ -1409,7 +1498,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "spicy",
-    badge: "🌶️ 地道老火锅",
+    badge: "地道老火锅",
     name: "德福火锅（七星岗店）",
     area: "七星岗（二十多年居民楼老店）",
     mapQuery: "德福火锅 七星岗店",
@@ -1417,7 +1506,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "spicy",
-    badge: "🌶️ 地道老火锅",
+    badge: "地道老火锅",
     name: "黄家码头老火锅 / 唐红英火锅 / 利火锅",
     area: "临江门 / 七星岗等",
     mapQuery: "唐红英火锅 临江门",
@@ -1425,7 +1514,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "spicy",
-    badge: "🌶️ 火锅 + 冰稀饭解辣",
+    badge: "火锅 + 冰稀饭解辣",
     name: "王胖娃火锅",
     area: "市区老火锅",
     mapQuery: "王胖娃火锅",
@@ -1433,7 +1522,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "spicy",
-    badge: "🍧 冰爽解辣小吃",
+    badge: "冰爽解辣小吃",
     name: "眼镜凉虾凉糕 & 李凉虾",
     area: "街头老牌小吃",
     mapQuery: "眼镜凉虾凉糕",
@@ -1441,7 +1530,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "spicy",
-    badge: "🍢 现炸与老式糕点",
+    badge: "现炸与老式糕点",
     name: "肖炮现炸酥肉 & 熨斗糕",
     area: "街边人气小吃",
     mapQuery: "肖炮现炸酥肉",
@@ -1449,7 +1538,7 @@ const FOOD_ITEMS = [
   },
   {
     category: "spicy",
-    badge: "🥛 清甜解辣甜品",
+    badge: "清甜解辣甜品",
     name: "李若桃（白糯米 + 手作酸奶）",
     area: "人气饮品甜品",
     mapQuery: "李若桃",
@@ -1460,7 +1549,7 @@ const FOOD_ITEMS = [
 const TIPS_ACCORDION = [
   {
     id: "tip-food",
-    icon: "🍜",
+    icon: "utensils",
     title: "饮食注意与小面参考价",
     defaultOpen: true,
     bullets: [
@@ -1471,7 +1560,7 @@ const TIPS_ACCORDION = [
   },
   {
     id: "tip-scam",
-    icon: "🛡️",
+    icon: "shield-check",
     title: "防骗防宰重点提醒（务必告知长辈）",
     defaultOpen: true,
     bullets: [
@@ -1483,7 +1572,7 @@ const TIPS_ACCORDION = [
   },
   {
     id: "tip-safety",
-    icon: "👟",
+    icon: "footprints",
     title: "出行安全、地铁换乘、采买与机场提醒",
     defaultOpen: false,
     bullets: [
@@ -1563,12 +1652,22 @@ async function copyText(text, triggerBtn) {
   if (success) {
     showToast(isEn() ? `Copied: "${text}"` : `已复制：「${text}」`);
     if (triggerBtn && triggerBtn.classList.contains("copy-btn")) {
-      const original = triggerBtn.dataset.label || (isEn() ? "📋 Copy Pin" : "复制定位");
+      const labelSpan = triggerBtn.querySelector(".btn-label");
+      const original = triggerBtn.dataset.label || (isEn() ? "Copy Pin" : "复制定位");
       triggerBtn.classList.add("is-copied");
-      triggerBtn.textContent = isEn() ? "✓ Copied" : "✓ 已复制";
+      if (labelSpan) {
+        labelSpan.textContent = isEn() ? "Copied" : "已复制";
+      } else {
+        triggerBtn.innerHTML = `${lucideIcon("check", "icon-sm")}<span>${isEn() ? "Copied" : "已复制"}</span>`;
+      }
       setTimeout(() => {
         triggerBtn.classList.remove("is-copied");
-        triggerBtn.textContent = triggerBtn.dataset.label || original;
+        const nextLabel = triggerBtn.dataset.label || original;
+        if (labelSpan) {
+          labelSpan.textContent = nextLabel;
+        } else {
+          triggerBtn.innerHTML = `${lucideIcon("copy", "icon-sm")}<span>${nextLabel}</span>`;
+        }
       }, 1800);
     }
   } else {
@@ -1712,8 +1811,8 @@ function restoreAllStopsForDay(dayNum) {
 function buildTeardropPinSvg(num, fillColor) {
   return `
     <svg class="map-teardrop-svg" viewBox="0 0 36 46" width="34" height="44" xmlns="http://www.w3.org/2000/svg">
-      <path d="M18 44 C18 44 4 28.5 4 17.5 C4 9.5 10.3 3 18 3 C25.7 3 32 9.5 32 17.5 C32 28.5 18 44 18 44 Z" fill="${fillColor}" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" />
-      <text x="18" y="22.5" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900" font-family="Noto Sans SC, PingFang SC, sans-serif">${num}</text>
+      <path d="M18 44 C18 44 4 28.5 4 17.5 C4 9.5 10.3 3 18 3 C25.7 3 32 9.5 32 17.5 C32 28.5 18 44 18 44 Z" fill="${fillColor}" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" />
+      <text x="18" y="22.5" text-anchor="middle" fill="#ffffff" font-size="14.5" font-weight="700" font-family="Inter, Noto Sans SC, sans-serif">${num}</text>
     </svg>
   `;
 }
@@ -1727,17 +1826,15 @@ function renderDayRouteMap(dayData) {
   const mapEl = document.getElementById("dayRouteMap");
   if (!mapEl || !dayData.mapRoute || typeof L === "undefined") return;
 
-  const { color, stops, segments } = dayData.mapRoute;
+  const { stops, segments } = dayData.mapRoute;
   const gcjPoints = stops.map((s) => wgs84ToGcj02(s.lat, s.lng));
 
-  // 鼠标在地图内滚轮缩放，移出地图外恢复页面正常上下滑动
   const map = L.map(mapEl, {
     scrollWheelZoom: true,
     zoomControl: true
   });
   activeDayMap = map;
 
-  // 高德地图中文矢量底图（清晰展示重庆两江、路网与轨道交通站点）
   const amapTile = L.tileLayer(
     "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=2&style=8&x={x}&y={y}&z={z}",
     {
@@ -1760,10 +1857,8 @@ function renderDayRouteMap(dayData) {
   });
   amapTile.addTo(map);
 
-  // 根据已隐藏的站点筛选显示路线与倒立水滴数字标点
   const hiddenSet = new Set(getHiddenStopsForDay(dayData.day));
 
-  // 分段绘制路线：仅显示未完全隐藏的路段（或两头均未隐藏的路段）
   for (let i = 0; i < gcjPoints.length - 1; i += 1) {
     if (hiddenSet.has(i) || hiddenSet.has(i + 1)) continue;
     const p1 = gcjPoints[i];
@@ -1771,11 +1866,11 @@ function renderDayRouteMap(dayData) {
     const seg = (segments && segments[i]) || { mode: "car" };
     const mode = seg.mode || "car";
     const isTransit = mode === "metro" || mode === "cable" || mode === "ferry";
-    const segColor = seg.lineColor || (mode === "walk" ? "#2e7350" : color);
+    const segColor = isTransit ? "#18181b" : "#0f766e";
 
     const outlineLine = L.polyline([p1, p2], {
       color: "#ffffff",
-      weight: isTransit ? 9 : 8,
+      weight: isTransit ? 8 : 7,
       opacity: 0.92,
       lineCap: "round",
       lineJoin: "round"
@@ -1783,9 +1878,9 @@ function renderDayRouteMap(dayData) {
 
     const routeLine = L.polyline([p1, p2], {
       color: segColor,
-      weight: isTransit ? 5 : 4.5,
-      opacity: 0.95,
-      dashArray: mode === "metro" ? "10 6" : isTransit ? "6 7" : null,
+      weight: isTransit ? 4.5 : 4,
+      opacity: 0.92,
+      dashArray: mode === "metro" ? "8 6" : isTransit ? "6 6" : null,
       lineCap: "round",
       lineJoin: "round"
     }).addTo(map);
@@ -1800,7 +1895,6 @@ function renderDayRouteMap(dayData) {
     }
   }
 
-  // 地图上只放倒立水滴形数字标点（1、2、3、4...），清爽不遮挡路网
   const markers = {};
   const visiblePoints = [];
   stops.forEach((stop, idx) => {
@@ -1808,7 +1902,7 @@ function renderDayRouteMap(dayData) {
     const pos = gcjPoints[idx];
     visiblePoints.push(pos);
     const isFirstVisible = visiblePoints.length === 1;
-    const pinColor = isFirstVisible ? "#0071e3" : stop.isMetro ? "#1d1d1f" : color;
+    const pinColor = isFirstVisible ? "#0f766e" : "#18181b";
 
     const stopIcon = L.divIcon({
       className: "map-teardrop-wrap",
@@ -1821,8 +1915,8 @@ function renderDayRouteMap(dayData) {
     const popupHtml = `
       <div class="map-popup-title">${idx + 1}. ${stop.name}</div>
       <p class="map-popup-note">${stop.note}</p>
-      ${stop.metro ? `<div class="map-popup-metro">🚇 ${stop.metro}</div>` : ""}
-      <a class="map-popup-link" href="${buildAmapUrl(stop.query || stop.name)}" target="_blank" rel="noopener noreferrer">🗺️ 在高德地图打开</a>
+      ${stop.metro ? `<div class="map-popup-metro">${lucideIcon("train-front", "icon-sm")}<span>${stop.metro}</span></div>` : ""}
+      <a class="map-popup-link" href="${buildAmapUrl(stop.query || stop.name)}" target="_blank" rel="noopener noreferrer">${lucideIcon("map-pin", "icon-sm")}<span>${isEn() ? "Open in Amap" : "在高德地图打开"}</span></a>
     `;
 
     const marker = L.marker(pos, { icon: stopIcon, zIndexOffset: isFirstVisible ? 700 : 500 + idx })
@@ -1946,13 +2040,13 @@ function renderDayTabs() {
     if (hidden.length > 0) {
       restoreBar.hidden = false;
       restoreBar.innerHTML = `
-        <span>${
+        <span>${lucideIcon("check-circle-2", "icon-sm")}<span>${
           isEn()
-            ? `✅ ${hidden.length} finished day${hidden.length > 1 ? "s" : ""} hidden (saved across refresh)`
-            : `✓ 已隐藏 ${hidden.length} 天已结束行程（刷新后保持记住）`
-        }</span>
+            ? `${hidden.length} finished day${hidden.length > 1 ? "s" : ""} hidden (saved across refresh)`
+            : `已隐藏 ${hidden.length} 天已结束行程（刷新后保持记住）`
+        }</span></span>
         <div class="map-restore-actions">
-          <button type="button" class="map-restore-btn" id="restoreLastDayBtn">${isEn() ? "↺ Restore Last" : "↺ 恢复上一天"}</button>
+          <button type="button" class="map-restore-btn" id="restoreLastDayBtn">${lucideIcon("rotate-ccw", "icon-sm")}<span>${isEn() ? "Restore Last" : "恢复上一天"}</span></button>
           <button type="button" class="map-restore-btn is-all" id="restoreAllDaysBtn">${isEn() ? "Restore All" : "恢复全部天数"}</button>
         </div>
       `;
@@ -2025,9 +2119,9 @@ function renderDayPanel() {
     if (pager) pager.hidden = true;
     panel.innerHTML = `
       <div class="all-days-done-card">
-        <h3>${isEn() ? "🎉 All itinerary days are finished & hidden!" : "🎉 本次重庆临时之旅的全部行程都已完成并隐藏啦！"}</h3>
+        <h3>${isEn() ? "All itinerary days are finished & hidden" : "本次重庆临时之旅的全部行程都已完成并隐藏"}</h3>
         <p>${isEn() ? "You can restore any day anytime with one tap." : "如果想回顾任何一天的安排，随时可以一键恢复。"}</p>
-        <button type="button" class="copy-btn" id="restoreAllFromEmptyBtn">${isEn() ? "↺ Restore All Days" : "↺ 恢复全部行程日期"}</button>
+        <button type="button" class="copy-btn" id="restoreAllFromEmptyBtn">${lucideIcon("rotate-ccw", "icon-sm")}<span>${isEn() ? "Restore All Days" : "恢复全部行程日期"}</span></button>
       </div>
     `;
     const btn = document.getElementById("restoreAllFromEmptyBtn");
@@ -2046,13 +2140,13 @@ function renderDayPanel() {
 
   const routeHtml = data.route
     .map((step, idx) => {
-      const arrow = idx < data.route.length - 1 ? `<span class="route-arrow" aria-hidden="true">➔</span>` : "";
+      const arrow = idx < data.route.length - 1 ? `<span class="route-arrow" aria-hidden="true">${lucideIcon("arrow-right", "icon-sm")}</span>` : "";
       return `<span class="route-step">${bilingualPlace(step)}</span>${arrow}`;
     })
     .join("");
 
-  const copyPinLabel = isEn() ? "📋 Copy Pin" : "📋 复制定位";
-  const amapLabel = isEn() ? "🗺️ Open Amap" : "🗺️ 高德地图";
+  const copyPinText = isEn() ? "Copy Pin" : "复制定位";
+  const amapText = isEn() ? "Open Amap" : "高德地图";
 
   const driverHtml = data.driverPins
     .map(
@@ -2060,26 +2154,26 @@ function renderDayPanel() {
       <div class="driver-item">
         <div class="driver-item-content">
           <span class="driver-spot">${bilingualPlace(pin.spot)}</span>
-          <div class="driver-pin">📍 ${isEn() ? "Pin: " : "定位「"}${bilingualPlace(pin.pin)}${isEn() ? "" : "」"}</div>
+          <div class="driver-pin">${lucideIcon("map-pin", "icon-sm")}<span>${isEn() ? "Pin: " : "定位「"}${bilingualPlace(pin.pin)}${isEn() ? "" : "」"}</span></div>
           <p class="driver-reason">${pin.reason}</p>
         </div>
         <div class="driver-btn-group">
           <a
-            class="amap-btn"
+            class="amap-btn amap-btn-primary"
             href="${buildAmapUrl(pin.mapQuery || pin.pin)}"
             target="_blank"
             rel="noopener noreferrer"
           >
-            ${amapLabel}
+            ${lucideIcon("map-pin", "icon-sm")}<span>${amapText}</span>
           </a>
           <button
             type="button"
             class="copy-btn"
             id="copyPin-${data.day}-${idx}"
             data-copy="${pin.pin}"
-            data-label="${copyPinLabel}"
+            data-label="${copyPinText}"
           >
-            ${copyPinLabel}
+            ${lucideIcon("copy", "icon-sm")}<span class="btn-label">${copyPinText}</span>
           </button>
         </div>
       </div>
@@ -2097,12 +2191,12 @@ function renderDayPanel() {
       const metroHtml = step.metro
         ? `
           <div class="metro-box">
-            <div class="metro-box-title">🚇 ${bilingualPlace(step.metro.title)}</div>
+            <div class="metro-box-title">${lucideIcon("train-front", "icon-sm")}<span>${bilingualPlace(step.metro.title)}</span></div>
             <p class="metro-box-detail">${step.metro.detail}</p>
           </div>
         `
         : "";
-      const tipHtml = step.tip ? `<div class="timeline-tip">💡 ${step.tip}</div>` : "";
+      const tipHtml = step.tip ? `<div class="timeline-tip">${lucideIcon("lightbulb", "icon-sm")}<span>${step.tip}</span></div>` : "";
       return `
         <article class="timeline-card ${step.isNature ? "is-nature" : ""}">
           <div class="timeline-top">
@@ -2119,9 +2213,9 @@ function renderDayPanel() {
     .join("");
 
   const MEAL_DEFS = [
-    { key: "breakfast", icon: "🌅", label: isEn() ? "Breakfast 早餐" : "早餐" },
-    { key: "lunch", icon: "☀️", label: isEn() ? "Lunch 午餐" : "午餐" },
-    { key: "dinner", icon: "🌙", label: isEn() ? "Dinner 晚餐" : "晚餐" }
+    { key: "breakfast", icon: "sunrise", label: isEn() ? "Breakfast 早餐" : "早餐" },
+    { key: "lunch", icon: "sun", label: isEn() ? "Lunch 午餐" : "午餐" },
+    { key: "dinner", icon: "moon", label: isEn() ? "Dinner 晚餐" : "晚餐" }
   ];
 
   const mealRowsHtml = MEAL_DEFS.map((m) => {
@@ -2132,10 +2226,10 @@ function renderDayPanel() {
             (d) => `
             <div class="dining-item">
               <div class="dining-item-head">
-                <h4 class="dining-name">${m.icon} ${bilingualPlace(d.name)}</h4>
+                <h4 class="dining-name">${lucideIcon("utensils", "icon-sm")}<span>${bilingualPlace(d.name)}</span></h4>
                 ${
                   d.mapQuery
-                    ? `<a class="amap-btn amap-btn-sm" href="${buildAmapUrl(d.mapQuery)}" target="_blank" rel="noopener noreferrer">${isEn() ? "🗺️ Amap" : "🗺️ 高德搜店"}</a>`
+                    ? `<a class="amap-btn amap-btn-sm" href="${buildAmapUrl(d.mapQuery)}" target="_blank" rel="noopener noreferrer">${lucideIcon("map-pin", "icon-sm")}<span>${isEn() ? "Amap" : "高德搜店"}</span></a>`
                     : ""
                 }
               </div>
@@ -2150,12 +2244,15 @@ function renderDayPanel() {
       <details class="meal-row-details">
         <summary class="meal-row-summary">
           <span class="meal-row-left">
-            <span class="meal-tile-icon" aria-hidden="true">${m.icon}</span>
+            <span class="meal-tile-icon" aria-hidden="true">${lucideIcon(m.icon)}</span>
             <span class="meal-tile-label">${m.label}</span>
           </span>
-          <span class="meal-row-pill">${
-            isEn() ? `${items.length} pick${items.length > 1 ? "s" : ""} · Tap` : `${items.length} 项推荐 · 点击查看`
-          }</span>
+          <span class="summary-right">
+            <span class="meal-row-pill">${
+              isEn() ? `${items.length} pick${items.length > 1 ? "s" : ""}` : `${items.length} 项推荐`
+            }</span>
+            ${lucideIcon("chevron-down", "accordion-chevron-svg")}
+          </span>
         </summary>
         <div class="meal-row-body">
           <div class="dining-list-single">${itemsHtml}</div>
@@ -2178,9 +2275,9 @@ function renderDayPanel() {
     hiddenList.length > 0
       ? `
         <div class="map-restore-bar">
-          <span>${isEn() ? `${hiddenList.length} stop${hiddenList.length > 1 ? "s" : ""} hidden` : `已划走隐藏 ${hiddenList.length} 站`}</span>
+          <span>${lucideIcon("check-circle-2", "icon-sm")}<span>${isEn() ? `${hiddenList.length} stop${hiddenList.length > 1 ? "s" : ""} hidden` : `已划走隐藏 ${hiddenList.length} 站`}</span></span>
           <div class="map-restore-actions">
-            <button type="button" class="map-restore-btn" id="restoreLastStopBtn">${isEn() ? "↺ Undo" : "↺ 恢复上一站"}</button>
+            <button type="button" class="map-restore-btn" id="restoreLastStopBtn">${lucideIcon("rotate-ccw", "icon-sm")}<span>${isEn() ? "Undo" : "恢复上一站"}</span></button>
             <button type="button" class="map-restore-btn is-all" id="restoreAllStopsBtn">${isEn() ? "Restore All" : "恢复全部"}</button>
           </div>
         </div>
@@ -2192,7 +2289,7 @@ function renderDayPanel() {
       ? visibleStops
           .map(({ stop, idx }, visPos) => {
             const isCurrentTop = visPos === 0;
-            const badgeBg = isCurrentTop ? "#0071e3" : stop.isMetro ? "#1d1d1f" : mapRoute.color;
+            const badgeBg = isCurrentTop ? "#0f766e" : "#18181b";
             return `
               <div class="map-legend-row" data-swipe-idx="${idx}">
                 <div class="map-legend-card ${isCurrentTop ? "is-next-stop" : ""}">
@@ -2200,42 +2297,42 @@ function renderDayPanel() {
                     <div class="legend-stop-main">
                       <span class="legend-num" style="background:${badgeBg};">${idx + 1}</span>
                       <div>
-                        <span class="legend-name">${isCurrentTop ? (isEn() ? "📍 Current / Next · " : "📍 当前/下一站 · ") : ""}${bilingualPlace(stop.name)}</span>
-                        <span class="legend-sub">${stop.metro ? `🚇 ${bilingualPlace(stop.metro)} · ` : ""}${stop.note}</span>
+                        <span class="legend-name">${isCurrentTop ? `<span class="legend-next-tag">${isEn() ? "Next · " : "当前/下一站 · "}</span>` : ""}${bilingualPlace(stop.name)}</span>
+                        <span class="legend-sub">${stop.metro ? `${bilingualPlace(stop.metro)} · ` : ""}${stop.note}</span>
                       </div>
                     </div>
                   </button>
                   <button type="button" class="stop-hide-btn" data-hide-idx="${idx}" title="${isEn() ? "Mark stop done & hide" : "此站已完成，点击隐藏"}" aria-label="${isEn() ? "Hide completed stop" : "此站已完成并隐藏"}">
-                    ✅
+                    ${lucideIcon("check", "icon-sm")}
                   </button>
                 </div>
               </div>
             `;
           })
           .join("")
-      : `<p class="ledger-empty">${isEn() ? "All stops completed & hidden 🎉 Tap Restore All above to view again" : "本日全部站点已完成并隐藏 🎉 点上方「恢复全部」可重新查看"}</p>`
+      : `<p class="ledger-empty">${isEn() ? "All stops completed & hidden. Tap Restore All above to view again." : "本日全部站点已完成并隐藏，点上方「恢复全部」可重新查看。"}</p>`
     : "";
 
   const mapSectionHtml = mapRoute
     ? `
       <section class="day-map-section" aria-label="${isEn() ? "Route Map" : "本日路线地图"}">
         <div class="day-map-head">
-          <h4 class="day-map-title">${
+          <h4 class="day-map-title">${lucideIcon("map")}<span>${
             isEn()
-              ? `🗺️ Day ${data.day} Route Map (${visibleStops.length} / ${mapRoute.stops.length} stops left)`
-              : `🗺️ Day ${data.day} 实景路线图（剩余 ${visibleStops.length} / ${mapRoute.stops.length} 站）`
-          }</h4>
+              ? `Day ${data.day} Route Map (${visibleStops.length} / ${mapRoute.stops.length} stops left)`
+              : `Day ${data.day} 实景路线图（剩余 ${visibleStops.length} / ${mapRoute.stops.length} 站）`
+          }</span></h4>
           <div class="day-map-tools">
-            <button type="button" class="map-reset-btn" id="resetMapBoundsBtn">${isEn() ? "🔄 Reset View" : "🔄 恢复全景视野"}</button>
+            <button type="button" class="map-reset-btn" id="resetMapBoundsBtn">${lucideIcon("refresh-cw", "icon-sm")}<span>${isEn() ? "Reset View" : "恢复全景视野"}</span></button>
           </div>
         </div>
         <div id="dayRouteMap" class="day-map-canvas" role="region" aria-label="${mapRoute.subtitle}"></div>
         <div class="map-legend">
-          <p class="map-legend-hint">${
+          <p class="map-legend-hint">${lucideIcon("navigation", "icon-sm")}<span>${
             isEn()
-              ? `💧 Pins show stop numbers on the map; tap <strong>「✅」</strong> or swipe left when done so the next stop moves to the top:`
-              : `💧 地图中倒立水滴仅标数字，详细站名见下方；某站结束后可<strong>点右侧「✅」或向左划走</strong>，下一站会自动顶到最上方：`
-          }</p>
+              ? `Pins show stop numbers on the map; tap the check button or swipe left when done so the next stop moves to the top:`
+              : `地图中倒立水滴仅标数字，详细站名见下方；某站结束后可<strong>点右侧完成勾选或向左划走</strong>，下一站会自动顶到最上方：`
+          }</span></p>
           ${restoreBarHtml}
           <div class="map-legend-list">${legendHtml}</div>
         </div>
@@ -2252,7 +2349,7 @@ function renderDayPanel() {
     <div class="day-header">
       <div class="day-header-top">
         <span class="day-badge">${dayBadgeLabel}</span>
-        <button type="button" class="hide-day-btn" id="hideCurrentDayBtn" title="${isEn() ? "Hide finished day" : "今日行程已结束，点击隐藏"}" aria-label="${isEn() ? "Hide today" : "隐藏今天已结束行程"}">✅</button>
+        <button type="button" class="hide-day-btn" id="hideCurrentDayBtn" title="${isEn() ? "Hide finished day" : "今日行程已结束，点击隐藏"}" aria-label="${isEn() ? "Hide today" : "隐藏今天已结束行程"}">${lucideIcon("check", "icon-sm")}</button>
       </div>
       <h3 class="day-title">${bilingualPlace(data.title)}</h3>
       <div class="route-trail" aria-label="${isEn() ? "Daily Route" : "当日路线"}">${routeHtml}</div>
@@ -2260,32 +2357,35 @@ function renderDayPanel() {
 
     <details class="driver-box-details" aria-label="${isEn() ? "Driver Navigation Pins" : "司机精准导航定位"}">
       <summary class="driver-box-summary">
-        <span class="driver-box-title"><span aria-hidden="true">🚐</span> ${
+        <span class="driver-box-title">${lucideIcon("car")}<span>${
           isEn() ? "Driver Navigation Pins (Amap / Copy)" : "司机精准导航定位（高德地图 / 一键复制）"
-        }</span>
-        <span class="driver-summary-pill">${
-          isEn() ? `${data.driverPins.length} pins · Tap` : `共 ${data.driverPins.length} 个 · 点击展开`
-        }</span>
+        }</span></span>
+        <span class="summary-right">
+          <span class="driver-summary-pill">${
+            isEn() ? `${data.driverPins.length} pins` : `共 ${data.driverPins.length} 个`
+          }</span>
+          ${lucideIcon("chevron-down", "accordion-chevron-svg")}
+        </span>
       </summary>
       <div class="driver-box-body">
         <div class="driver-body-toolbar">
           <button type="button" class="copy-all-btn" data-copy-all="${allPinsSummary}">
-            ${isEn() ? "📋 Copy All Pins for Driver" : "📋 一键复制本日全部定位"}
+            ${lucideIcon("copy", "icon-sm")}<span>${isEn() ? "Copy All Pins for Driver" : "一键复制本日全部定位"}</span>
           </button>
         </div>
         <div class="driver-list">${driverHtml}</div>
       </div>
     </details>
 
-    <h4 class="sub-heading"><span aria-hidden="true">🕒</span> ${
+    <h4 class="sub-heading">${lucideIcon("clock")}<span>${
       isEn() ? "Timeline, Metro & Highlights" : "时间线、地铁站指引与景点亮点"
-    }</h4>
+    }</span></h4>
     <div class="timeline">${timelineHtml}</div>
 
     <div class="day-dining">
-      <h4 class="sub-heading"><span aria-hidden="true">🍲</span> ${
+      <h4 class="sub-heading">${lucideIcon("utensils-crossed")}<span>${
         isEn() ? "Daily Dining (Tap to expand)" : "本日餐饮推荐（点击展开）"
-      }</h4>
+      }</span></h4>
       <div class="meal-rows-stack">${mealRowsHtml}</div>
     </div>
 
@@ -2425,7 +2525,7 @@ function renderReservations() {
         if (isChecked) checkedCount += 1;
         const calcDate = computeBookingDate(departureDate, item.visitDayIndex, item.advanceDays);
         const calcHtml = calcDate
-          ? `<span class="res-calc-date">⏰ ${isEn() ? "Book by: " : "建议预约日："}${calcDate}</span>`
+          ? `<span class="res-calc-date">${lucideIcon("clock", "icon-sm")}<span>${isEn() ? "Book by: " : "建议预约日："}${calcDate}</span></span>`
           : "";
 
         return `
@@ -2448,7 +2548,7 @@ function renderReservations() {
               class="copy-account-btn"
               data-copy="${item.account}"
             >
-              ${isEn() ? "Copy WeChat ID" : "复制公众号名"}
+              ${lucideIcon("copy", "icon-sm")}<span>${isEn() ? "Copy WeChat ID" : "复制公众号名"}</span>
             </button>
           </div>
         `;
@@ -2473,7 +2573,7 @@ function renderReservations() {
         <span class="res-timing-pill timing-free">${isEn() ? "Walk-in" : "随到随逛"}</span>
       </div>
       <div class="free-spot-chips">
-        ${FREE_SPOTS.map((spot) => `<span class="free-chip">✓ ${bilingualPlace(spot)}</span>`).join("")}
+        ${FREE_SPOTS.map((spot) => `<span class="free-chip">${lucideIcon("check", "icon-sm")}<span>${bilingualPlace(spot)}</span></span>`).join("")}
       </div>
     </div>
   `;
@@ -2543,8 +2643,8 @@ function renderFoodGuide() {
       return `
         <article class="food-card ${isMild ? "is-mild" : "is-spicy"}">
           <div class="food-card-top">
-            <span class="food-badge ${isMild ? "badge-mild" : "badge-spicy"}">${item.badge}</span>
-            <span class="food-area">📍 ${bilingualPlace(item.area)}</span>
+            <span class="food-badge ${isMild ? "badge-mild" : "badge-spicy"}">${lucideIcon(isMild ? "leaf" : "flame", "icon-sm")}<span>${item.badge}</span></span>
+            <span class="food-area">${lucideIcon("map-pin", "icon-sm")}<span>${bilingualPlace(item.area)}</span></span>
           </div>
           <h3 class="food-name">${bilingualPlace(item.name)}</h3>
           <p class="food-dishes">${item.dishes}</p>
@@ -2555,7 +2655,7 @@ function renderFoodGuide() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              ${isEn() ? "🗺️ Search in Amap" : "🗺️ 高德地图搜店"}
+              ${lucideIcon("map-pin", "icon-sm")}<span>${isEn() ? "Search in Amap" : "高德地图搜店"}</span>
             </a>
           </div>
         </article>
@@ -2590,10 +2690,10 @@ function renderTipsAccordion() {
           aria-expanded="${tip.defaultOpen ? "true" : "false"}"
         >
           <span class="accordion-title-wrap">
-            <span aria-hidden="true">${tip.icon}</span>
+            ${lucideIcon(tip.icon)}
             <span>${tip.title}</span>
           </span>
-          <span class="accordion-chevron" aria-hidden="true">▼</span>
+          ${lucideIcon("chevron-down", "accordion-chevron-svg")}
         </button>
         <div class="accordion-content">
           <ul class="tip-bullet-list">
@@ -2645,7 +2745,7 @@ function syncToggleAllTipsBtn() {
 }
 
 /* ==========================================================================
-   一、底部 4 大类导航切换 & 左上角当前栏目指示（资讯 · 行程 · 行李 · 账本）
+   一、底部 + 顶部 4 大类导航切换 & 左上角当前栏目指示（资讯 · 行程 · 行李 · 账本）
    ========================================================================== */
 let currentMainTab = "info";
 const VALID_TABS = ["info", "itinerary", "packing", "ledger"];
@@ -2669,8 +2769,12 @@ function switchMainTab(tabName, updateHash = true) {
     pill.className = `current-tab-pill tab-${tabName}`;
   }
 
-  document.querySelectorAll(".mobile-nav-item").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.tab === tabName);
+  document.querySelectorAll(".mobile-nav-item, .desktop-tab-btn").forEach((btn) => {
+    const isAct = btn.dataset.tab === tabName;
+    btn.classList.toggle("is-active", isAct);
+    if (btn.getAttribute("role") === "tab") {
+      btn.setAttribute("aria-selected", isAct ? "true" : "false");
+    }
   });
 
   VALID_TABS.forEach((t) => {
@@ -2701,7 +2805,7 @@ function switchMainTab(tabName, updateHash = true) {
 }
 
 function initMainTabs() {
-  document.querySelectorAll(".mobile-nav-item").forEach((btn) => {
+  document.querySelectorAll(".mobile-nav-item, .desktop-tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       switchMainTab(btn.dataset.tab);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2740,12 +2844,12 @@ function getNextIsoDate(iso) {
 function mapWmoWeather(code, hour = "12:00") {
   const hr = parseInt(hour.slice(0, 2), 10);
   const isNight = hr >= 20 || hr <= 6;
-  if (code === 0) return { icon: isNight ? "🌙" : "☀️", cond: "晴", type: "sunny" };
-  if (code <= 2) return { icon: isNight ? "☁️" : "⛅", cond: "多云", type: "cloudy" };
-  if (code === 3 || code === 45 || code === 48) return { icon: "☁️", cond: "阴", type: "cloudy" };
-  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon: "🌧️", cond: "雨", type: "rain" };
-  if (code >= 95) return { icon: "⛈️", cond: "雷雨", type: "rain" };
-  return { icon: "☁️", cond: "阴", type: "cloudy" };
+  if (code === 0) return { icon: isNight ? "moon" : "sun", cond: "晴", type: "sunny" };
+  if (code <= 2) return { icon: isNight ? "cloud" : "cloud-sun", cond: "多云", type: "cloudy" };
+  if (code === 3 || code === 45 || code === 48) return { icon: "cloud", cond: "阴", type: "cloudy" };
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon: "cloud-rain", cond: "雨", type: "rain" };
+  if (code >= 95) return { icon: "cloud-lightning", cond: "雷雨", type: "rain" };
+  return { icon: "cloud", cond: "阴", type: "cloudy" };
 }
 
 function buildFallbackDay(iso, date, week, locationLabel, slotLocs, temps, codes) {
@@ -2773,66 +2877,66 @@ const ALL_CQ = Array(10).fill("chongqing");
 
 const TRIP_WEATHER_FALLBACK = [
   buildFallbackDay(
-    "2026-11-29", "11月29日", "周日", "📍 槟城 ✈ 海口",
+    "2026-11-29", "11月29日", "周日", "槟城 → 海口",
     ["penang", "penang", "penang", "penang", "penang", "penang", "penang", "penang", "haikou", "haikou"],
     [26, 27, 29, 31, 31, 30, 29, 28, 22, 21],
     [2, 2, 1, 1, 2, 61, 2, 2, 2, 2]
   ),
   buildFallbackDay(
-    "2026-11-30", "11月30日", "周一", "📍 海口 ✈ 重庆",
+    "2026-11-30", "11月30日", "周一", "海口 → 重庆",
     ["haikou", "haikou", "haikou", "haikou", "chongqing", "chongqing", "chongqing", "chongqing", "chongqing", "chongqing"],
     [20, 21, 23, 24, 14, 14, 13, 12, 11, 10],
     [2, 2, 1, 1, 3, 2, 3, 3, 3, 3]
   ),
   buildFallbackDay(
-    "2026-12-01", "12月1日", "周二", "📍 重庆市区",
+    "2026-12-01", "12月1日", "周二", "重庆市区",
     ALL_CQ,
     [9, 9, 10, 12, 13, 12, 11, 10, 9, 8],
     [3, 3, 61, 61, 61, 61, 3, 3, 3, 3]
   ),
   buildFallbackDay(
-    "2026-12-02", "12月2日", "周三", "📍 重庆 ➔ 龚滩古镇",
+    "2026-12-02", "12月2日", "周三", "重庆 → 龚滩古镇",
     ["chongqing", "chongqing", "gongtan", "gongtan", "gongtan", "gongtan", "gongtan", "gongtan", "gongtan", "gongtan"],
     [9, 9, 10, 12, 13, 13, 11, 10, 9, 8],
     [3, 3, 2, 2, 2, 3, 3, 3, 3, 3]
   ),
   buildFallbackDay(
-    "2026-12-03", "12月3日", "周四", "📍 龚滩 ➔ 仙女山·天生三桥 ➔ 重庆",
+    "2026-12-03", "12月3日", "周四", "龚滩 → 仙女山·天生三桥 → 重庆",
     ["gongtan", "gongtan", "wulong", "wulong", "wulong", "wulong", "wulong", "chongqing", "chongqing", "chongqing"],
     [8, 9, 5, 7, 8, 7, 5, 11, 10, 9],
     [2, 2, 2, 1, 1, 2, 3, 3, 3, 3]
   ),
   buildFallbackDay(
-    "2026-12-04", "12月4日", "周五", "📍 重庆市区",
+    "2026-12-04", "12月4日", "周五", "重庆市区",
     ALL_CQ,
     [9, 10, 12, 15, 17, 16, 14, 12, 10, 9],
     [2, 1, 0, 0, 0, 0, 1, 2, 2, 2]
   ),
   buildFallbackDay(
-    "2026-12-05", "12月5日", "周六", "📍 重庆市区",
+    "2026-12-05", "12月5日", "周六", "重庆市区",
     ALL_CQ,
     [9, 9, 10, 12, 13, 12, 11, 10, 9, 8],
     [61, 61, 61, 61, 3, 3, 3, 3, 3, 3]
   ),
   buildFallbackDay(
-    "2026-12-06", "12月6日", "周日", "📍 重庆 ✈ 海口 ✈ 槟城",
+    "2026-12-06", "12月6日", "周日", "重庆 → 海口 → 槟城",
     ["chongqing", "chongqing", "chongqing", "haikou", "haikou", "haikou", "penang", "penang", "penang", "penang"],
     [8, 9, 11, 23, 24, 23, 29, 28, 27, 26],
     [2, 2, 1, 1, 1, 2, 2, 2, 2, 2]
   )
 ];
 
-function buildTempCurveSvg(slots, dotFillColor) {
+function buildTempCurveSvg(slots) {
   const width = 680;
-  const height = 52;
+  const height = 46;
   const colW = width / slots.length;
   const temps = slots.map((s) => s.temp);
   const minT = Math.min(...temps);
   const maxT = Math.max(...temps);
   const span = Math.max(maxT - minT, 4);
 
-  const yTop = 24;
-  const yBottom = 42;
+  const yTop = 21;
+  const yBottom = 38;
 
   const pts = slots.map((s, idx) => {
     const x = colW * (idx + 0.5);
@@ -2852,15 +2956,15 @@ function buildTempCurveSvg(slots, dotFillColor) {
   const dotsAndLabels = pts
     .map(
       (p) => `
-      <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="14.5" font-weight="800" font-family="Noto Sans SC, PingFang SC, sans-serif">${p.temp}°</text>
-      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="${dotFillColor}" stroke="#ffffff" stroke-width="2" />
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" fill="#18181b" font-size="13" font-weight="600" font-family="Inter, Noto Sans SC, sans-serif">${p.temp}°</text>
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
     `
     )
     .join("");
 
   return `
     <svg class="weather-curve-svg" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="${d}" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="2" stroke-linecap="round" />
+      <path d="${d}" fill="none" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" />
       ${dotsAndLabels}
     </svg>
   `;
@@ -2871,12 +2975,12 @@ let latestWeatherMode = "fallback";
 
 function getWeatherBadgeText(mode) {
   if (isEn()) {
-    if (mode === "live_all") return "✨ Live Multi-City Forecast";
-    if (mode === "live_partial") return "✨ Live Forecast (Partial)";
+    if (mode === "live_all") return "Live Multi-City Forecast";
+    if (mode === "live_partial") return "Live Forecast (Partial)";
     return "Reference Forecast";
   }
-  if (mode === "live_all") return "✨ 各行程地实时预报";
-  if (mode === "live_partial") return "✨ 部分已更新实时预报";
+  if (mode === "live_all") return "各行程地实时预报";
+  if (mode === "live_partial") return "部分已更新实时预报";
   return "行程地点参考天气";
 }
 
@@ -2898,7 +3002,6 @@ function renderWeatherCards(list = latestWeatherList, mode = latestWeatherMode) 
       const hasRain = day.slots.some((s) => s.type === "rain");
       const hasSunny = day.slots.some((s) => s.type === "sunny");
       const rowClass = hasRain ? "is-rain" : hasSunny ? "is-sunny" : "is-cloudy";
-      const dotFill = hasRain ? "#4b5c72" : hasSunny ? "#4d739c" : "#5c708a";
       const isMultiCity = new Set(day.slotLocs).size > 1;
 
       const hoursRow = day.slots
@@ -2917,11 +3020,11 @@ function renderWeatherCards(list = latestWeatherList, mode = latestWeatherMode) 
       const iconsRow = day.slots
         .map((s) => {
           const condTxt = isEn() ? WEATHER_COND_EN[s.cond] || s.cond : s.cond;
-          return `<span class="weather-hour-icon" aria-label="${condTxt}">${s.icon}</span>`;
+          return `<span class="weather-hour-icon is-${s.type}" aria-label="${condTxt}">${lucideIcon(s.icon)}</span>`;
         })
         .join("");
 
-      const curveSvg = buildTempCurveSvg(day.slots, dotFill);
+      const curveSvg = buildTempCurveSvg(day.slots);
 
       const condRow = day.slots
         .map((s) => {
@@ -2933,7 +3036,7 @@ function renderWeatherCards(list = latestWeatherList, mode = latestWeatherMode) 
       const dispDate = formatDateI18n(day.date);
       const dispWeek = formatWeekI18n(day.week);
       const dispLoc = isEn() ? WEATHER_DAY_LOC_EN[day.iso] || bilingualPlace(day.locationLabel) : day.locationLabel;
-      const scrollHint = isEn() ? "← Swipe left/right for 06:00 – 24:00 →" : "← 左右滑动查看 06:00 – 24:00 →";
+      const scrollHint = isEn() ? "Swipe left/right for 06:00 – 24:00" : "左右滑动查看 06:00 – 24:00";
 
       return `
         <article class="weather-day-row ${rowClass}">
@@ -2941,7 +3044,7 @@ function renderWeatherCards(list = latestWeatherList, mode = latestWeatherMode) 
             <div class="weather-row-date-wrap">
               <span class="weather-row-date">${dispDate}</span>
               <span class="weather-row-week">${dispWeek}</span>
-              <span class="weather-row-loc">${dispLoc}</span>
+              <span class="weather-row-loc">${lucideIcon("map-pin", "icon-sm")}<span>${dispLoc}</span></span>
             </div>
             <div class="weather-row-meta">
               <span class="weather-row-range">${minT}° ~ ${maxT}°C</span>
@@ -3036,30 +3139,38 @@ const STORAGE_KEY_PACKING_CHECKS = "cq2026_packing_checks_v1";
 const STORAGE_KEY_PACKING_CUSTOM = "cq2026_packing_custom_v1";
 let currentPackingFilter = "all";
 
-const PACKING_SVGS = {
-  passport: `<svg viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="28" height="36" rx="4" fill="#B5382A" stroke="#781E14" stroke-width="2.2"/><rect x="13" y="9" width="22" height="30" rx="2" stroke="#F6CF71" stroke-width="1.4" stroke-dasharray="2 2"/><circle cx="24" cy="21" r="6.5" stroke="#F6CF71" stroke-width="1.8"/><ellipse cx="24" cy="21" rx="3" ry="6.5" stroke="#F6CF71" stroke-width="1.4"/><path d="M17.5 21H30.5M18.5 32H29.5" stroke="#F6CF71" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-  idcard: `<svg viewBox="0 0 48 48" fill="none"><rect x="6" y="11" width="36" height="26" rx="5" fill="#E9F4FF" stroke="#2D6FC4" stroke-width="2.2"/><circle cx="16.5" cy="21.5" r="4" fill="#F4A261"/><path d="M11 31C11.8 27.8 14 26.5 16.5 26.5C19 26.5 21.2 27.8 22 31" stroke="#2D6FC4" stroke-width="2" stroke-linecap="round"/><path d="M26 19H36M26 24H36M26 29H33" stroke="#2D6FC4" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-  phone: `<svg viewBox="0 0 48 48" fill="none"><rect x="13" y="6" width="22" height="36" rx="5" fill="#3D405B" stroke="#232538" stroke-width="2"/><rect x="16" y="11" width="16" height="24" rx="2" fill="#9BD1FA"/><circle cx="24" cy="38.5" r="1.6" fill="#F4F1DE"/><path d="M21 8.5H27" stroke="#A8ABB8" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="18" r="2" fill="#FFF"/><path d="M19 27L23 23L26 26L29 21" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  wallet: `<svg viewBox="0 0 48 48" fill="none"><rect x="7" y="13" width="34" height="24" rx="5" fill="#D9822B" stroke="#8C4E0E" stroke-width="2.2"/><path d="M7 19H41" stroke="#8C4E0E" stroke-width="2"/><rect x="28" y="22" width="13" height="8" rx="4" fill="#F7C97E" stroke="#8C4E0E" stroke-width="2"/><circle cx="33" cy="26" r="1.8" fill="#8C4E0E"/></svg>`,
-  coat: `<svg viewBox="0 0 48 48" fill="none"><path d="M16 10L10 15L6 29L13 31L15 22V39H33V22L35 31L42 29L38 15L32 10L28 13H20L16 10Z" fill="#E06D53" stroke="#8F3420" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 13V39" stroke="#8F3420" stroke-width="2"/><path d="M18 10C18 14 21 16 24 16C27 16 30 14 30 10" fill="#FFF3E0" stroke="#8F3420" stroke-width="2"/><circle cx="21" cy="22" r="1.4" fill="#FFF3E0"/><circle cx="21" cy="29" r="1.4" fill="#FFF3E0"/></svg>`,
-  sweater: `<svg viewBox="0 0 48 48" fill="none"><path d="M15 11L9 17L7 30L13 31L15 22V38H33V22L35 31L41 30L39 17L33 11L29 14H19L15 11Z" fill="#63A375" stroke="#2D613D" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 24H33M15 30H33" stroke="#DDF2E3" stroke-width="2.4" stroke-dasharray="4 3"/></svg>`,
-  scarf: `<svg viewBox="0 0 48 48" fill="none"><rect x="10" y="13" width="28" height="11" rx="5.5" fill="#F2B84B" stroke="#9C5B00" stroke-width="2.2"/><path d="M27 23H35V38L31 35L27 38V23Z" fill="#E06D53" stroke="#8F3420" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 13V24M22 13V24" stroke="#FFF4DC" stroke-width="2.2"/></svg>`,
-  sneakers: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 29C8 24 11 19 15 18L20 22C24 23 29 24 35 26C39 27.3 41 29.5 41 32.5V35H8V29Z" fill="#4D90FE" stroke="#1E4B94" stroke-width="2.2" stroke-linejoin="round"/><rect x="7" y="34" width="35" height="4.5" rx="2.2" fill="#FFFFFF" stroke="#1E4B94" stroke-width="2"/><path d="M20 23L22 26M25 24L27 27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>`,
-  socks: `<svg viewBox="0 0 48 48" fill="none"><path d="M17 9H28V24L35 29C37.5 31 37 35 34 37C31 39 27.5 38 25 36L17 29V9Z" fill="#F6BD60" stroke="#9C5B00" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 14H28" stroke="#E06D53" stroke-width="3"/><circle cx="32" cy="33" r="3" fill="#FFF3D6"/></svg>`,
-  powerbank: `<svg viewBox="0 0 48 48" fill="none"><rect x="12" y="9" width="24" height="31" rx="5" fill="#52B788" stroke="#1F5C3F" stroke-width="2.2"/><path d="M25 16L19 25H24L22 33L29 23H24L25 16Z" fill="#FFE066" stroke="#8C5B00" stroke-width="1.4" stroke-linejoin="round"/><circle cx="18" cy="13" r="1.4" fill="#FFF"/><circle cx="22" cy="13" r="1.4" fill="#FFF"/></svg>`,
-  charger: `<svg viewBox="0 0 48 48" fill="none"><path d="M19 8V16M29 8V16" stroke="#534438" stroke-width="3" stroke-linecap="round"/><rect x="14" y="16" width="20" height="14" rx="4" fill="#FFFFFF" stroke="#534438" stroke-width="2.2"/><path d="M24 30V36C24 39 28 40 31 38" stroke="#D24D33" stroke-width="2.6" stroke-linecap="round"/></svg>`,
-  umbrella: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 25C8 15.5 15.2 9 24 9C32.8 9 40 15.5 40 25H8Z" fill="#5EA3D6" stroke="#1E5280" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 9V35C24 37.8 21.8 39.5 19.5 39.5C17.5 39.5 16 38 16 36" stroke="#8C4E0E" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="19" r="2" fill="#FFF"/><circle cx="29" cy="18" r="2" fill="#FFF"/><circle cx="23" cy="14" r="1.6" fill="#FFF"/></svg>`,
-  medicine: `<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="13" width="32" height="25" rx="5" fill="#FFFFFF" stroke="#D24D33" stroke-width="2.4"/><path d="M18 13V10C18 8.9 18.9 8 20 8H28C29.1 8 30 8.9 30 10V13" stroke="#D24D33" stroke-width="2.4"/><path d="M24 19V31M18 25H30" stroke="#D24D33" stroke-width="3.4" stroke-linecap="round"/></svg>`,
-  thermos: `<svg viewBox="0 0 48 48" fill="none"><rect x="18" y="8" width="12" height="6" rx="2" fill="#534438"/><rect x="15" y="14" width="18" height="26" rx="5" fill="#F29E74" stroke="#9E421B" stroke-width="2.2"/><path d="M15 22H33" stroke="#FFF4E4" stroke-width="3"/><circle cx="24" cy="30" r="3" fill="#FFF4E4"/></svg>`,
-  toiletries: `<svg viewBox="0 0 48 48" fill="none"><rect x="13" y="16" width="14" height="23" rx="4" fill="#90D4F7" stroke="#226B94" stroke-width="2.2"/><path d="M20 16V11H26" stroke="#226B94" stroke-width="2.4" stroke-linecap="round"/><rect x="30" y="21" width="8" height="18" rx="3" fill="#F9B5AC" stroke="#A63F32" stroke-width="2"/></svg>`,
-  backpack: `<svg viewBox="0 0 48 48" fill="none"><path d="M18 12C18 8.8 20.6 7 24 7C27.4 7 30 8.8 30 12" stroke="#2E7350" stroke-width="2.6" stroke-linecap="round"/><rect x="11" y="13" width="26" height="27" rx="7" fill="#4E9A74" stroke="#1E5238" stroke-width="2.2"/><rect x="16" y="24" width="16" height="11" rx="3.5" fill="#E7F6EC" stroke="#1E5238" stroke-width="2"/><path d="M20 28H28" stroke="#D24D33" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-  custom: `<svg viewBox="0 0 48 48" fill="none"><rect x="11" y="12" width="26" height="24" rx="5" fill="#FFE8A3" stroke="#A36B00" stroke-width="2.2"/><path d="M19 24L22.5 27.5L30 19.5" stroke="#2E7350" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+const PACKING_ICON_NAMES = {
+  passport: "file-text",
+  idcard: "credit-card",
+  phone: "smartphone",
+  wallet: "wallet",
+  coat: "shirt",
+  sweater: "shirt",
+  scarf: "shirt",
+  sneakers: "footprints",
+  socks: "footprints",
+  powerbank: "battery-charging",
+  charger: "plug",
+  umbrella: "umbrella",
+  medicine: "pill",
+  thermos: "cup-soda",
+  toiletries: "sparkles",
+  backpack: "backpack",
+  custom: "package"
+};
+
+const PACKING_GROUP_ICONS = {
+  docs: "file-text",
+  clothes: "shirt",
+  tech: "battery-charging",
+  daily: "umbrella",
+  custom: "sparkles"
 };
 
 const PACKING_CATEGORIES = [
   {
     id: "docs",
-    title: "🛂 重要证件与随身财物",
+    title: "重要证件与随身财物",
     items: [
       { id: "p-passport", icon: "passport", name: "护照 & 往返机票行程单", note: "确认护照有效期超过 6 个月，建议打印纸质行程单备用" },
       { id: "p-idcard", icon: "idcard", name: "身份证 / 长辈优待证件", note: "70岁以上长辈游武隆等景点可享优待，务必随身带好" },
@@ -3069,7 +3180,7 @@ const PACKING_CATEGORIES = [
   },
   {
     id: "clothes",
-    title: "🧥 保暖衣物与鞋袜（重庆 8–15℃）",
+    title: "保暖衣物与鞋袜（重庆 8–15℃）",
     items: [
       { id: "p-coat", icon: "coat", name: "保暖寒衣 / 防风羽绒服", note: "重庆初冬湿冷、武隆山区风大更冷，必须带厚外套" },
       { id: "p-sweater", icon: "sweater", name: "保暖内衣 & 针织毛衣", note: "洋葱式叠穿，室内有空调脱穿方便" },
@@ -3080,7 +3191,7 @@ const PACKING_CATEGORIES = [
   },
   {
     id: "tech",
-    title: "🔋 电子设备与电源",
+    title: "电子设备与电源",
     items: [
       { id: "p-powerbank", icon: "powerbank", name: "充电宝（务必随身登机）", note: "拍照导航耗电快；充电宝不可托运，需随身携带" },
       { id: "p-charger", icon: "charger", name: "手机充电线 & 转换插头", note: "中国常用两脚扁插/三脚斜插，备好马来西亚转接头" }
@@ -3088,7 +3199,7 @@ const PACKING_CATEGORIES = [
   },
   {
     id: "daily",
-    title: "☂️ 随身日用与常备药品",
+    title: "随身日用与常备药品",
     items: [
       { id: "p-umbrella", icon: "umbrella", name: "轻便折叠雨伞", note: "山城多雾偶有小雨，随身放包里最安心" },
       { id: "p-medicine", icon: "medicine", name: "肠胃药、消食片与个人常备药", note: "重庆偏麻辣，备好肠胃药、感冒药及长辈日常用药" },
@@ -3149,7 +3260,7 @@ function renderPackingList() {
   const allGroups = [
     ...PACKING_CATEGORIES,
     ...(customItems.length > 0
-      ? [{ id: "custom", title: "✨ 家人自定义行李", items: customItems }]
+      ? [{ id: "custom", title: "家人自定义行李", items: customItems }]
       : [])
   ];
 
@@ -3189,17 +3300,18 @@ function renderPackingList() {
 
       const groupDone = group.items.filter((it) => Boolean(checks[it.id])).length;
       const gTitle = isEn() && PACKING_CAT_TITLE_EN[group.id] ? PACKING_CAT_TITLE_EN[group.id] : group.title;
+      const gIcon = PACKING_GROUP_ICONS[group.id] || "package";
       const itemsHtml = filtered
         .map((it) => {
           const isDone = Boolean(checks[it.id]);
-          const svg = PACKING_SVGS[it.icon] || PACKING_SVGS.custom;
+          const iconName = PACKING_ICON_NAMES[it.icon] || "package";
           const delBtn = it.isCustom
-            ? `<button type="button" class="packing-del-btn" data-del-pack="${it.id}" aria-label="${isEn() ? "Delete custom item" : "删除自定义行李"}">✕</button>`
+            ? `<button type="button" class="packing-del-btn" data-del-pack="${it.id}" aria-label="${isEn() ? "Delete custom item" : "删除自定义行李"}">${lucideIcon("x", "icon-sm")}</button>`
             : "";
           return `
             <label class="packing-item ${isDone ? "is-packed" : ""}">
               <input type="checkbox" class="packing-checkbox" data-pack-id="${it.id}" ${isDone ? "checked" : ""} />
-              <span class="packing-svg-wrap" aria-hidden="true">${svg}</span>
+              <span class="packing-svg-wrap" aria-hidden="true">${lucideIcon(iconName, "icon-md")}</span>
               <span class="packing-item-body">
                 <div class="packing-item-name">${escapeHtml(it.name)}</div>
                 ${it.note ? `<div class="packing-item-note">${escapeHtml(it.note)}</div>` : ""}
@@ -3213,7 +3325,7 @@ function renderPackingList() {
       return `
         <section class="packing-group">
           <div class="packing-group-head">
-            <h3 class="packing-group-title">${gTitle}</h3>
+            <h3 class="packing-group-title">${lucideIcon(gIcon)}<span>${gTitle}</span></h3>
             <span class="packing-group-count">${groupDone} / ${group.items.length}</span>
           </div>
           <div class="packing-grid">${itemsHtml}</div>
@@ -3224,7 +3336,7 @@ function renderPackingList() {
 
   container.innerHTML =
     html ||
-    `<div class="packing-group"><p class="ledger-empty">${isEn() ? "No packing items under this filter 🎉" : "当前筛选下没有行李项目啦 🎉"}</p></div>`;
+    `<div class="packing-group"><p class="ledger-empty">${isEn() ? "No packing items under this filter." : "当前筛选下没有行李项目。"}</p></div>`;
 
   container.querySelectorAll(".packing-checkbox").forEach((cb) => {
     cb.addEventListener("change", () => {
@@ -3296,7 +3408,7 @@ const STORAGE_KEY_RATE = "cq2026_exchange_rate_v1";
 const STORAGE_KEY_HIDDEN_LEDGER_GROUPS = "cq2026_hidden_ledger_groups_v1";
 
 const LEDGER_GROUPS = [
-  { id: "pre", shortLabel: "出发前", title: "📌 出发前费用（航班 · 住宿 · 保险及其他）", isPre: true },
+  { id: "pre", shortLabel: "出发前", title: "出发前费用（航班 · 住宿 · 保险及其他）", isPre: true },
   { id: "day0", shortLabel: "11/29", title: "出发日 · 11月29日（周日）海口转机" },
   { id: "day1", shortLabel: "11/30", title: "Day 1 · 11月30日（周一）解放碑 · 洪崖洞 · 千厮门大桥" },
   { id: "day2", shortLabel: "12/1", title: "Day 2 · 12月1日（周二）朝天门市场 · 广场 · 游船" },
@@ -3346,14 +3458,14 @@ function restoreAllLedgerGroups() {
 }
 
 const EXPENSE_CAT_ICONS = {
-  food: "🍜",
-  transport: "🚐",
-  ticket: "🎟️",
-  shopping: "🛍️",
-  stay: "🏠",
-  flight: "✈️",
-  insurance: "🛡️",
-  other: "📦"
+  food: "utensils",
+  transport: "car",
+  ticket: "ticket",
+  shopping: "shopping-bag",
+  stay: "home",
+  flight: "plane",
+  insurance: "shield-check",
+  other: "package"
 };
 
 const DEFAULT_EXCHANGE_RATE = 1.59;
@@ -3505,7 +3617,7 @@ function formatSyncTime() {
 
 async function fetchCloudLedger({ silent = false } = {}) {
   if (!silent) {
-    setCloudSyncStatus("syncing", "☁️ 正在从云端拉取最新共享账本...");
+    setCloudSyncStatus("syncing", isEn() ? "Syncing shared cloud ledger..." : "正在从云端拉取最新共享账本...");
   }
   try {
     const res = await fetch(`${CLOUD_LEDGER_URL}?t=${Date.now()}`, {
@@ -3538,25 +3650,35 @@ async function fetchCloudLedger({ silent = false } = {}) {
 
     saveLocalLedgerCache(entries);
     renderLedger();
-    setCloudSyncStatus("ok", `☁️ 云端已同步（${formatSyncTime()} · 大家实时共看）`);
+    setCloudSyncStatus(
+      "ok",
+      isEn()
+        ? `Cloud synced (${formatSyncTime()} · live for everyone)`
+        : `云端已同步（${formatSyncTime()} · 大家实时共看）`
+    );
     return entries;
   } catch {
     if (!ledgerEntriesCache.length) {
       ledgerEntriesCache = loadLocalLedgerCache();
     }
     renderLedger();
-    setCloudSyncStatus("error", "⚠️ 暂时无法连接云端，当前显示本机缓存（点右上角刷新重试）");
+    setCloudSyncStatus(
+      "error",
+      isEn()
+        ? "Offline — showing local cache (tap Sync Cloud to retry)"
+        : "暂时无法连接云端，当前显示本机缓存（点右上角刷新重试）"
+    );
     return ledgerEntriesCache;
   }
 }
 
 async function mutateCloudLedger(mutatorFn, successToast) {
   if (isSyncingCloud) {
-    showToast("正在同步云端，请稍候...");
+    showToast(isEn() ? "Syncing to cloud, please wait..." : "正在同步云端，请稍候...");
     return false;
   }
   isSyncingCloud = true;
-  setCloudSyncStatus("syncing", "☁️ 正在上传到云端共享账本...");
+  setCloudSyncStatus("syncing", isEn() ? "Uploading to shared cloud ledger..." : "正在上传到云端共享账本...");
 
   try {
     // 先拉取最新云端数据，避免覆盖家人刚添加的记录
@@ -3596,12 +3718,22 @@ async function mutateCloudLedger(mutatorFn, successToast) {
 
     saveLocalLedgerCache(updatedEntries);
     renderLedger();
-    setCloudSyncStatus("ok", `☁️ 已上传云端（${formatSyncTime()} · 大家实时共看）`);
+    setCloudSyncStatus(
+      "ok",
+      isEn()
+        ? `Uploaded to cloud (${formatSyncTime()} · live for everyone)`
+        : `已上传云端（${formatSyncTime()} · 大家实时共看）`
+    );
     if (successToast) showToast(successToast);
     return true;
   } catch {
-    setCloudSyncStatus("error", "⚠️ 云端上传失败，请检查网络或缩小照片后重试");
-    showToast("云端上传失败，请检查网络后重试");
+    setCloudSyncStatus(
+      "error",
+      isEn()
+        ? "Cloud upload failed — check network or retry with smaller photo"
+        : "云端上传失败，请检查网络或缩小照片后重试"
+    );
+    showToast(isEn() ? "Cloud upload failed, please retry" : "云端上传失败，请检查网络后重试");
     return false;
   } finally {
     isSyncingCloud = false;
@@ -3689,8 +3821,8 @@ function renderLedger() {
     setElText(
       "poolRemainingSub",
       isEn()
-        ? `⚠️ Over budget! Top up ${formatMoney("CNY", deficitPerPersonCny)} / person (~${formatMoney("MYR", deficitPerPersonMyr)})`
-        : `⚠️ 已超出公费！每人需补 ${formatMoney("CNY", deficitPerPersonCny)}（约 ${formatMoney("MYR", deficitPerPersonMyr)}）`
+        ? `Over budget: top up ${formatMoney("CNY", deficitPerPersonCny)} / person (~${formatMoney("MYR", deficitPerPersonMyr)})`
+        : `已超出公费：每人需补 ${formatMoney("CNY", deficitPerPersonCny)}（约 ${formatMoney("MYR", deficitPerPersonMyr)}）`
     );
   }
 
@@ -3763,11 +3895,11 @@ function renderLedger() {
         })
         .join("");
       restoreBar.innerHTML = `
-        <span>${
+        <span>${lucideIcon("check-circle-2", "icon-sm")}<span>${
           isEn()
-            ? `✅ ${hiddenGroups.length} day${hiddenGroups.length > 1 ? "s" : ""} hidden (still counted in totals & Public Fund)`
-            : `✅ 已隐藏 ${hiddenGroups.length} 栏账单（仍计入总账与公费余额，刷新后保持记住）`
-        }</span>
+            ? `${hiddenGroups.length} day${hiddenGroups.length > 1 ? "s" : ""} hidden (still counted in totals & Public Fund)`
+            : `已隐藏 ${hiddenGroups.length} 栏账单（仍计入总账与公费余额，刷新后保持记住）`
+        }</span></span>
         <div class="stop-restore-btns">
           ${hiddenChipsHtml}
           <button type="button" class="stop-restore-btn is-all" id="restoreAllLedgerBtn">${isEn() ? "Restore All" : "恢复全部"}</button>
@@ -3800,13 +3932,13 @@ function renderLedger() {
   if (visibleGroups.length === 0) {
     container.innerHTML = `
       <div class="ledger-group all-days-done-card">
-        <h3>${isEn() ? "🎉 All ledger days are hidden!" : "🎉 所有日期账单栏已隐藏！"}</h3>
+        <h3>${isEn() ? "All ledger days are hidden" : "所有日期账单栏已隐藏"}</h3>
         <p class="section-desc">${
           isEn()
             ? "All expenses remain counted in the totals and Public Fund above. Tap below to restore anytime."
             : "所有支出均已完整计入上方总账与公费余额，点击下方按钮可随时重新展开查看。"
         }</p>
-        <button type="button" class="ledger-add-btn" id="restoreAllLedgerEmptyBtn">${isEn() ? "🔄 Restore All Days" : "🔄 恢复全部账单栏"}</button>
+        <button type="button" class="ledger-add-btn" id="restoreAllLedgerEmptyBtn">${lucideIcon("rotate-ccw", "icon-sm")}<span>${isEn() ? "Restore All Days" : "恢复全部账单栏"}</span></button>
       </div>
     `;
     const emptyRestoreBtn = container.querySelector("#restoreAllLedgerEmptyBtn");
@@ -3869,7 +4001,7 @@ function renderLedger() {
                 ? Number(item.unitAmount)
                 : amt / hc;
             const fromPool = isEntryFromPool(item);
-            const icon = EXPENSE_CAT_ICONS[item.category] || "📦";
+            const iconName = EXPENSE_CAT_ICONS[item.category] || "package";
             const photoBtn = item.photo
               ? `<button type="button" class="expense-thumb-btn" data-view-photo="${item.id}" title="${isEn() ? "View receipt photo" : "点击查看账单照片"}"><img src="${item.photo}" alt="${isEn() ? "Receipt" : "账单照片"}" /></button>`
               : "";
@@ -3882,15 +4014,15 @@ function renderLedger() {
                   : `人均 ${formatMoney(item.currency, perHead)}/位（${hc}人）`
               }</span>`;
               const poolTag = fromPool
-                ? `<span class="expense-pool-badge is-pool">${isEn() ? "🏦 Public Fund" : "🏦 扣公费"}${item.currency === "MYR" ? ` ${formatMoney("CNY", amt * rate)}` : ""}</span>`
-                : `<span class="expense-pool-badge is-self">${isEn() ? "👤 Separate" : "👤 各自另付"}</span>`;
+                ? `<span class="expense-pool-badge is-pool">${lucideIcon("landmark", "icon-sm")}<span>${isEn() ? "Public Fund" : "扣公费"}${item.currency === "MYR" ? ` ${formatMoney("CNY", amt * rate)}` : ""}</span></span>`
+                : `<span class="expense-pool-badge is-self">${lucideIcon("user", "icon-sm")}<span>${isEn() ? "Separate" : "各自另付"}</span></span>`;
               badgesHtml = `<div class="expense-badges-row">${perPersonTag}${poolTag}</div>`;
             }
 
             return `
               <div class="expense-item ${fromPool ? "is-from-pool" : ""}">
                 <div class="expense-left">
-                  <span class="expense-cat-icon" aria-hidden="true">${icon}</span>
+                  <span class="expense-cat-icon" aria-hidden="true">${lucideIcon(iconName)}</span>
                   <div class="expense-info">
                     <div class="expense-title">${escapeHtml(item.title)}</div>
                     ${item.note ? `<div class="expense-note">${escapeHtml(item.note)}</div>` : ""}
@@ -3913,8 +4045,8 @@ function renderLedger() {
           .join("")
       : `<p class="ledger-empty">${
           isEn()
-            ? `No expenses yet — tap "＋ Add Expense" or "📷 Receipt" above (deducts from Public Fund by default)`
-            : `当天还没有记账，点上方「＋ 加入开销」或「📷 拍照记账」（默认自动扣公费）`
+            ? `No expenses yet — tap "Add Expense" or "Receipt" above (deducts from Public Fund by default).`
+            : `当天还没有记账，点上方「加入开销」或「拍照记账」（默认自动扣公费）。`
         }</p>`;
 
     const gTitle = getGroupTitle(group);
@@ -3928,11 +4060,11 @@ function renderLedger() {
               <h3 class="ledger-group-title">${gTitle}</h3>
               <span class="ledger-group-subtotal">${subText}</span>
             </div>
-            <button type="button" class="ledger-hide-btn" data-hide-ledger="${group.id}" title="${isEn() ? "Day finished — tap to hide" : "该日账单已结束，点击隐藏"}" aria-label="${isEn() ? `Hide ${gShort}` : `隐藏 ${gShort} 账单栏`}">✅</button>
+            <button type="button" class="ledger-hide-btn" data-hide-ledger="${group.id}" title="${isEn() ? "Day finished — tap to hide" : "该日账单已结束，点击隐藏"}" aria-label="${isEn() ? `Hide ${gShort}` : `隐藏 ${gShort} 账单栏`}">${lucideIcon("check", "icon-sm")}</button>
           </div>
           <div class="ledger-group-actions">
-            <button type="button" class="ledger-add-btn" data-add-sec="${group.id}">${isEn() ? "＋ Add Expense" : "＋ 加入开销"}</button>
-            <button type="button" class="ledger-cam-btn" data-cam-sec="${group.id}">${isEn() ? "📷 Receipt" : "📷 拍照记账"}</button>
+            <button type="button" class="ledger-add-btn" data-add-sec="${group.id}">${lucideIcon("plus", "icon-sm")}<span>${isEn() ? "Add Expense" : "加入开销"}</span></button>
+            <button type="button" class="ledger-cam-btn" data-cam-sec="${group.id}">${lucideIcon("camera", "icon-sm")}<span>${isEn() ? "Receipt" : "拍照记账"}</span></button>
           </div>
         </div>
         <div class="ledger-list">${itemsHtml}</div>
@@ -3976,7 +4108,7 @@ function renderLedger() {
       const id = btn.dataset.delExp;
       await mutateCloudLedger(
         (list) => list.filter((x) => x.id !== id),
-        isEn() ? "Deleted from cloud ✓" : "已从云端删除该笔记录 ✓"
+        isEn() ? "Deleted from cloud" : "已从云端删除该笔记录"
       );
     });
   });
@@ -4067,7 +4199,7 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
   const noteInput = document.getElementById("expenseNoteInput");
 
   if (entry) {
-    titleEl.textContent = isEn() ? "✏️ Edit Expense" : "✏️ 编辑开销记录";
+    titleEl.innerHTML = `${lucideIcon("pencil", "icon-sm")}<span>${isEn() ? "Edit Expense" : "编辑开销记录"}</span>`;
     idInput.value = entry.id;
     secSelect.value = entry.section;
     nameInput.value = entry.title;
@@ -4084,13 +4216,9 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
     setSelectedExpenseCat(entry.category || "other");
     updateReceiptPreview(entry.photo || "");
   } else {
-    titleEl.textContent = triggerCamera
-      ? isEn()
-        ? "📷 Add Receipt Expense"
-        : "📷 拍照加入账单"
-      : isEn()
-      ? "➕ Add Expense"
-      : "➕ 加入一笔开销";
+    titleEl.innerHTML = triggerCamera
+      ? `${lucideIcon("camera", "icon-sm")}<span>${isEn() ? "Add Receipt Expense" : "拍照加入账单"}</span>`
+      : `${lucideIcon("plus", "icon-sm")}<span>${isEn() ? "Add Expense" : "加入一笔开销"}</span>`;
     idInput.value = "";
     secSelect.value = section;
     nameInput.value = "";
@@ -4159,9 +4287,9 @@ async function handleReceiptFile(file) {
   try {
     const dataUrl = await compressImageFile(file);
     updateReceiptPreview(dataUrl);
-    showToast("账单照片已压缩准备好 ✓");
+    showToast(isEn() ? "Receipt photo ready" : "账单照片已压缩准备好");
   } catch {
-    showToast("图片读取失败，请重试");
+    showToast(isEn() ? "Failed to load image, please retry" : "图片读取失败，请重试");
   }
 }
 
@@ -4215,10 +4343,10 @@ function exportLedgerSummary() {
   const poolRemain = poolTotalCny - poolSpentCny;
   const combinedMyr = totalMyr + totalCny / rate;
 
-  lines.push(`\n🏦 公费账户（${formatMoney("MYR", poolTotalMyr)} × ${rate} = ${formatMoney("CNY", poolTotalCny)}）`);
+  lines.push(`\n【公费账户】（${formatMoney("MYR", poolTotalMyr)} × ${rate} = ${formatMoney("CNY", poolTotalCny)}）`);
   lines.push(`- 公费已扣：${formatMoney("CNY", poolSpentCny)}（人均 ${formatMoney("CNY", poolSpentCny / people)}）`);
   lines.push(`- 公费剩余：${formatMoney("CNY", poolRemain)}（人均 ${formatMoney("CNY", poolRemain / people)}）`);
-  lines.push(`\n💰 全程总计`);
+  lines.push(`\n【全程总计】`);
   lines.push(`- 人民币支出：${formatMoney("CNY", totalCny)}（人均 ${formatMoney("CNY", totalCny / people)}）`);
   lines.push(`- 马币支出：${formatMoney("MYR", totalMyr)}（人均 ${formatMoney("MYR", totalMyr / people)}）`);
   lines.push(`- 折合总计：${formatMoney("MYR", combinedMyr)}（${people}人均约 ${formatMoney("MYR", combinedMyr / people)}）`);
@@ -4245,7 +4373,7 @@ function initLedger() {
         // ignore
       }
       renderLedger();
-      mutateCloudLedger((list) => list, "汇率已同步云端 ✓");
+      mutateCloudLedger((list) => list, isEn() ? "Exchange rate synced to cloud" : "汇率已同步云端");
     });
   }
 
@@ -4281,12 +4409,12 @@ function initLedger() {
     savePoolBtn.addEventListener("click", async () => {
       const val = parseFloat(poolInput.value);
       if (!Number.isFinite(val) || val < 0) {
-        showToast("请输入有效的每人公费金额");
+        showToast(isEn() ? "Please enter a valid deposit amount" : "请输入有效的每人公费金额");
         return;
       }
       saveLocalPoolCache(val);
       renderLedger();
-      const ok = await mutateCloudLedger((list) => list, "公费总额已更新并同步云端 ✓");
+      const ok = await mutateCloudLedger((list) => list, isEn() ? "Public fund updated & synced" : "公费总额已更新并同步云端");
       if (ok && poolEditBox) poolEditBox.hidden = true;
     });
   }
@@ -4347,7 +4475,7 @@ function initLedger() {
       const note = document.getElementById("expenseNoteInput").value.trim();
 
       if (!title || !Number.isFinite(rawAmount) || rawAmount < 0) {
-        showToast("请填写消费项目与有效金额");
+        showToast(isEn() ? "Please enter item name and valid amount" : "请填写消费项目与有效金额");
         return;
       }
 
@@ -4377,9 +4505,10 @@ function initLedger() {
       };
 
       const saveBtn = document.getElementById("saveExpenseBtn");
+      const saveLabel = saveBtn && saveBtn.querySelector(".btn-label");
       if (saveBtn) {
         saveBtn.disabled = true;
-        saveBtn.textContent = "☁️ 正在上传云端...";
+        if (saveLabel) saveLabel.textContent = isEn() ? "Uploading to cloud..." : "正在上传云端...";
       }
 
       const ok = await mutateCloudLedger((list) => {
@@ -4387,11 +4516,11 @@ function initLedger() {
         if (idx >= 0) list[idx] = record;
         else list.push(record);
         return list;
-      }, id ? "已更新并同步云端 ✓" : "已记入共享账本 ✓");
+      }, id ? (isEn() ? "Updated & synced to cloud" : "已更新并同步云端") : (isEn() ? "Added to shared ledger" : "已记入共享账本"));
 
       if (saveBtn) {
         saveBtn.disabled = false;
-        saveBtn.textContent = "☁️ 保存并上传云端";
+        if (saveLabel) saveLabel.textContent = isEn() ? "Save & Sync" : "保存并上传云端";
       }
 
       if (ok) {
@@ -4408,7 +4537,7 @@ function initLedger() {
   if (refreshBtn) {
     refreshBtn.addEventListener("click", async () => {
       await fetchCloudLedger({ silent: false });
-      showToast("已同步云端最新账本 ✓");
+      showToast(isEn() ? "Synced latest cloud ledger" : "已同步云端最新账本");
     });
   }
 
@@ -4472,15 +4601,15 @@ function setLanguage(lang, { rerender = true, announce = false } = {}) {
     const syncTxt = document.getElementById("cloudSyncText");
     if (syncBar && syncTxt) {
       if (syncBar.classList.contains("is-ok")) {
-        syncTxt.textContent = isEn() ? "☁️ Cloud ledger synced" : "☁️ 云端共享账本已同步";
+        syncTxt.textContent = isEn() ? "Cloud ledger synced" : "云端共享账本已同步";
       } else if (syncBar.classList.contains("is-error")) {
         syncTxt.textContent = isEn()
-          ? "⚠️ Offline mode — showing cached local ledger"
-          : "⚠️ 暂无法连接云端，当前显示本地缓存";
+          ? "Offline mode — showing cached local ledger"
+          : "暂无法连接云端，当前显示本地缓存";
       } else {
         syncTxt.textContent = isEn()
-          ? "☁️ Connecting to shared cloud ledger..."
-          : "☁️ 正在连接云端共享账本...";
+          ? "Connecting to shared cloud ledger..."
+          : "正在连接云端共享账本...";
       }
     }
   }
@@ -4514,6 +4643,7 @@ function initLanguageToggle() {
    启动初始化
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
+  hydrateLucideIcons(document);
   initLanguageToggle();
   initFontScale();
   renderDayTabs();
