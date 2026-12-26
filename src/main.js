@@ -1,6 +1,59 @@
 /* ==========================================================================
-   重庆 6天5夜 家庭包车慢游指南 — 交互、地铁指引与每日高德实景路线图
+   Multi-Trip Interactive Travel Template (Supabase + Static Fallback)
    ========================================================================== */
+import "../styles.css";
+import {
+  DEFAULT_TRIP_SLUG,
+  parseTripRoute,
+  syncBrowserRoute
+} from "./lib/router.js";
+import {
+  DEFAULT_TRIP_SEED,
+  DEFAULT_MEMBERS_SEED,
+  DEFAULT_EXPENSES_SEED,
+  loadTripBundle,
+  verifyTripPin,
+  saveItineraryItem,
+  deleteItineraryItem,
+  reorderDayItineraryItems,
+  saveExpenseRecord,
+  deleteExpenseRecord,
+  updateTripSettings,
+  subscribeTripRealtime,
+  extractStaticItineraryItems
+} from "./lib/tripRepository.js";
+import {
+  getSavedMemberId,
+  saveMemberId,
+  getMemberDisplayName,
+  renderMemberHeaderPill,
+  openMemberPickerModal,
+  closeMemberPickerModal
+} from "./components/memberIdentity.js";
+import {
+  isPinUnlockedInSession,
+  setPinUnlockedInSession,
+  openPinModal,
+  closePinModal,
+  openItineraryItemModal,
+  closeItineraryItemModal
+} from "./components/pinEditMode.js";
+import {
+  renderSettlementPanel,
+  populateExpenseMemberControls,
+  getCheckedSplitAmongIds
+} from "./components/settlementView.js";
+import { toHomeCurrencyMyr } from "./lib/settlement.js";
+
+/* Multi-trip runtime state */
+let activeTripSlug = DEFAULT_TRIP_SLUG;
+let activeTripMode = "local"; // "supabase" | "local" | "local_fallback"
+let activeTrip = { ...DEFAULT_TRIP_SEED };
+let activeMembers = [...DEFAULT_MEMBERS_SEED];
+let activeItineraryItems = [];
+let currentMemberId = "";
+let isEditModeUnlocked = false;
+let unsubscribeTripRealtime = () => {};
 
 function buildAmapUrl(keyword) {
   return `https://www.amap.com/ssr/search?query_type=TQUERY&query=${encodeURIComponent(keyword)}&city=500000`;
@@ -78,6 +131,7 @@ const LUCIDE_ICONS = {
   "pencil": `<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>`,
   "info": `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`,
   "arrow-up": `<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>`,
+  "arrow-down": `<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>`,
   "arrow-right": `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`,
   "x": `<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,
   "user": `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
@@ -105,7 +159,11 @@ const LUCIDE_ICONS = {
   "cup-soda": `<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/>`,
   "backpack": `<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>`,
   "sparkles": `<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>`,
-  "navigation": `<polygon points="3 11 22 2 13 21 11 13 3 11"/>`
+  "navigation": `<polygon points="3 11 22 2 13 21 11 13 3 11"/>`,
+  "lock": `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+  "unlock": `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>`,
+  "trash-2": `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
+  "globe": `<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>`
 };
 
 function lucideIcon(name, extraClass = "") {
@@ -281,7 +339,23 @@ const I18N_UI = {
     modalRemoveReceipt: "移除照片",
     modalCancelBtn: "取消",
     modalSaveBtn: "保存并上传云端",
-    lightboxClose: "关闭"
+    lightboxClose: "关闭",
+    openDefaultTripBtn: "前往重庆示例行程 (/trip/chongqing-2026-nov)",
+    editModeBtn: "编辑模式",
+    editModeActiveDesc: "编辑模式已开启 — 可直接新增、修改、排序或删除行程项目并实时同步",
+    exitEditModeBtn: "退出编辑",
+    modalPaidByLabel: "付款人（谁先垫付）",
+    modalSplitAmongLabel: "分摊对象（谁参与分摊）",
+    splitSelectAll: "全选",
+    splitOnlyMe: "仅自己",
+    pinUnlockBtn: "验证并开启编辑",
+    itinFormTime: "时段（例如 09:30–12:00）",
+    itinFormTitle: "行程标题",
+    itinFormDesc: "详细说明",
+    itinFormLoc: "地点 / 地图搜索词",
+    itinFormTags: "标签（逗号分隔）",
+    itinFormTip: "温馨提醒 / 避坑贴士（可选）",
+    itinFormSave: "保存行程"
   },
   en: {
     pageTitle: "Chongqing Trip · Info · Itinerary · Packing · Ledger",
@@ -428,7 +502,23 @@ const I18N_UI = {
     modalRemoveReceipt: "Remove Photo",
     modalCancelBtn: "Cancel",
     modalSaveBtn: "Save & Sync",
-    lightboxClose: "Close"
+    lightboxClose: "Close",
+    openDefaultTripBtn: "Open Chongqing Demo Trip (/trip/chongqing-2026-nov)",
+    editModeBtn: "Edit Mode",
+    editModeActiveDesc: "Edit Mode unlocked — add, edit, reorder, or delete itinerary items with live sync",
+    exitEditModeBtn: "Exit Edit",
+    modalPaidByLabel: "Paid By (Who Paid First)",
+    modalSplitAmongLabel: "Split Among (Participants)",
+    splitSelectAll: "Select All",
+    splitOnlyMe: "Only Me",
+    pinUnlockBtn: "Verify & Unlock Edit",
+    itinFormTime: "Time Slot (e.g. 09:30–12:00)",
+    itinFormTitle: "Item Title",
+    itinFormDesc: "Description",
+    itinFormLoc: "Location / Map Query",
+    itinFormTags: "Tags (comma-separated)",
+    itinFormTip: "Tip / Note (optional)",
+    itinFormSave: "Save Item"
   }
 };
 
@@ -2183,34 +2273,71 @@ function renderDayPanel() {
 
   const allPinsSummary = data.driverPins.map((p) => `${p.spot}：${p.pin}`).join("；");
 
-  const timelineHtml = data.timeline
-    .map((step) => {
-      const tagsHtml = (step.tags || [])
-        .map((t) => `<span class="tag tag-${t.type}">${t.text}</span>`)
-        .join("");
-      const metroHtml = step.metro
-        ? `
-          <div class="metro-box">
-            <div class="metro-box-title">${lucideIcon("train-front", "icon-sm")}<span>${bilingualPlace(step.metro.title)}</span></div>
-            <p class="metro-box-detail">${step.metro.detail}</p>
-          </div>
-        `
-        : "";
-      const tipHtml = step.tip ? `<div class="timeline-tip">${lucideIcon("lightbulb", "icon-sm")}<span>${step.tip}</span></div>` : "";
-      return `
-        <article class="timeline-card ${step.isNature ? "is-nature" : ""}">
-          <div class="timeline-top">
-            <span class="timeline-time">${step.time}</span>
-            <div class="timeline-tags">${tagsHtml}</div>
-          </div>
-          <h4 class="timeline-title">${bilingualPlace(step.title)}</h4>
-          <p class="timeline-desc">${step.desc}</p>
-          ${metroHtml}
-          ${tipHtml}
-        </article>
-      `;
-    })
-    .join("");
+  const dayItemsFromStore = activeItineraryItems
+    .filter((it) => it.dayNumber === data.day)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const dayTimelineItems = activeItineraryItems.length
+    ? dayItemsFromStore
+    : extractStaticItineraryItems([data]);
+
+  const timelineHtml = dayTimelineItems.length
+    ? dayTimelineItems
+        .map((step, idx) => {
+          const tagsHtml = (step.tags || [])
+            .map((t) => `<span class="tag tag-${t.type || "free"}">${t.text}</span>`)
+            .join("");
+          const metroHtml = step.metro
+            ? `
+              <div class="metro-box">
+                <div class="metro-box-title">${lucideIcon("train-front", "icon-sm")}<span>${bilingualPlace(step.metro.title)}</span></div>
+                <p class="metro-box-detail">${step.metro.detail}</p>
+              </div>
+            `
+            : "";
+          const tipHtml = step.tip ? `<div class="timeline-tip">${lucideIcon("lightbulb", "icon-sm")}<span>${step.tip}</span></div>` : "";
+          const locHtml =
+            step.locationName && !step.metro
+              ? `<div class="timeline-tip">${lucideIcon("map-pin", "icon-sm")}<span><a href="${buildAmapUrl(step.mapQuery || step.locationName)}" target="_blank" rel="noopener noreferrer">${bilingualPlace(step.locationName)}</a></span></div>`
+              : "";
+          const editControlsHtml = isEditModeUnlocked
+            ? `
+              <div class="timeline-edit-actions">
+                <button type="button" class="timeline-edit-btn" data-move-up="${step.id}" ${idx === 0 ? "disabled" : ""} title="${isEn() ? "Move Up" : "上移"}">
+                  ${lucideIcon("arrow-up", "icon-sm")}
+                </button>
+                <button type="button" class="timeline-edit-btn" data-move-down="${step.id}" ${idx === dayTimelineItems.length - 1 ? "disabled" : ""} title="${isEn() ? "Move Down" : "下移"}">
+                  ${lucideIcon("arrow-down", "icon-sm")}
+                </button>
+                <button type="button" class="timeline-edit-btn" data-edit-itin="${step.id}">
+                  ${lucideIcon("pencil", "icon-sm")}<span>${isEn() ? "Edit" : "编辑"}</span>
+                </button>
+                <button type="button" class="timeline-edit-btn is-danger" data-del-itin="${step.id}">
+                  ${lucideIcon("trash-2", "icon-sm")}<span>${isEn() ? "Del" : "删除"}</span>
+                </button>
+              </div>
+            `
+            : "";
+          return `
+            <article class="timeline-card ${step.isNature ? "is-nature" : ""}" data-itin-id="${step.id}">
+              <div class="timeline-top">
+                <span class="timeline-time">${step.time}</span>
+                <div class="timeline-tags">${tagsHtml}</div>
+              </div>
+              <h4 class="timeline-title">${bilingualPlace(step.title)}</h4>
+              <p class="timeline-desc">${step.desc}</p>
+              ${metroHtml}
+              ${locHtml}
+              ${tipHtml}
+              ${editControlsHtml}
+            </article>
+          `;
+        })
+        .join("")
+    : `<p class="ledger-empty">${
+        isEn()
+          ? "No itinerary items for this day yet. Unlock Edit Mode to add one."
+          : "这一天暂时没有行程项目，开启「编辑模式」即可新增。"
+      }</p>`;
 
   const MEAL_DEFS = [
     { key: "breakfast", icon: "sunrise", label: isEn() ? "Breakfast 早餐" : "早餐" },
@@ -2377,9 +2504,18 @@ function renderDayPanel() {
       </div>
     </details>
 
-    <h4 class="sub-heading">${lucideIcon("clock")}<span>${
-      isEn() ? "Timeline, Metro & Highlights" : "时间线、地铁站指引与景点亮点"
-    }</span></h4>
+    <div class="timeline-head-row">
+      <h4 class="sub-heading">${lucideIcon("clock")}<span>${
+        isEn() ? "Timeline, Metro & Highlights" : "时间线、地铁站指引与景点亮点"
+      }</span></h4>
+      ${
+        isEditModeUnlocked
+          ? `<button type="button" class="ledger-add-btn" id="addItinItemBtn">${lucideIcon("plus", "icon-sm")}<span>${
+              isEn() ? "Add Item" : "新增行程项目"
+            }</span></button>`
+          : ""
+      }
+    </div>
     <div class="timeline">${timelineHtml}</div>
 
     <div class="day-dining">
@@ -2391,6 +2527,119 @@ function renderDayPanel() {
 
     ${mapSectionHtml}
   `;
+
+  // PIN 编辑模式事件：新增 / 编辑 / 删除 / 上下排序
+  const addItinBtn = panel.querySelector("#addItinItemBtn");
+  if (addItinBtn) {
+    addItinBtn.addEventListener("click", () => {
+      const nextSortOrder =
+        dayTimelineItems.reduce((mx, x) => Math.max(mx, Number(x.sortOrder) || 0), 0) + 1;
+      openItineraryItemModal({
+        dayNumber: data.day,
+        item: null,
+        nextSortOrder,
+        isEn: isEn(),
+        lucideIcon,
+        onSave: async (newItem) => {
+          try {
+            activeItineraryItems = await saveItineraryItem({
+              mode: activeTripMode,
+              trip: activeTrip,
+              currentItems: activeItineraryItems.length
+                ? activeItineraryItems
+                : extractStaticItineraryItems(ITINERARY_DAYS),
+              item: newItem
+            });
+            renderDayPanel();
+            showToast(isEn() ? "Itinerary item added" : "已新增行程项目");
+          } catch (err) {
+            showToast(isEn() ? `Save failed: ${err.message}` : `保存失败：${err.message}`);
+          }
+        }
+      });
+    });
+  }
+
+  panel.querySelectorAll("[data-edit-itin]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.editItin;
+      const target = dayTimelineItems.find((x) => x.id === id);
+      if (!target) return;
+      openItineraryItemModal({
+        dayNumber: data.day,
+        item: target,
+        nextSortOrder: target.sortOrder,
+        isEn: isEn(),
+        lucideIcon,
+        onSave: async (updatedItem) => {
+          try {
+            activeItineraryItems = await saveItineraryItem({
+              mode: activeTripMode,
+              trip: activeTrip,
+              currentItems: activeItineraryItems.length
+                ? activeItineraryItems
+                : extractStaticItineraryItems(ITINERARY_DAYS),
+              item: updatedItem
+            });
+            renderDayPanel();
+            showToast(isEn() ? "Itinerary item updated" : "已更新行程项目");
+          } catch (err) {
+            showToast(isEn() ? `Update failed: ${err.message}` : `更新失败：${err.message}`);
+          }
+        }
+      });
+    });
+  });
+
+  panel.querySelectorAll("[data-del-itin]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.delItin;
+      try {
+        activeItineraryItems = await deleteItineraryItem({
+          mode: activeTripMode,
+          trip: activeTrip,
+          currentItems: activeItineraryItems.length
+            ? activeItineraryItems
+            : extractStaticItineraryItems(ITINERARY_DAYS),
+          itemId: id
+        });
+        renderDayPanel();
+        showToast(isEn() ? "Itinerary item deleted" : "已删除该行程项目");
+      } catch (err) {
+        showToast(isEn() ? `Delete failed: ${err.message}` : `删除失败：${err.message}`);
+      }
+    });
+  });
+
+  const handleReorder = async (itemId, direction) => {
+    const ids = dayTimelineItems.map((x) => x.id);
+    const idx = ids.indexOf(itemId);
+    const swapIdx = idx + direction;
+    if (idx < 0 || swapIdx < 0 || swapIdx >= ids.length) return;
+    [ids[idx], ids[swapIdx]] = [ids[swapIdx], ids[idx]];
+    try {
+      activeItineraryItems = await reorderDayItineraryItems({
+        mode: activeTripMode,
+        trip: activeTrip,
+        currentItems: activeItineraryItems.length
+          ? activeItineraryItems
+          : extractStaticItineraryItems(ITINERARY_DAYS),
+        dayNumber: data.day,
+        orderedIds: ids
+      });
+      renderDayPanel();
+      showToast(isEn() ? "Order updated" : "已调整行程顺序");
+    } catch (err) {
+      showToast(isEn() ? `Reorder failed: ${err.message}` : `排序更新失败：${err.message}`);
+    }
+  };
+
+  panel.querySelectorAll("[data-move-up]").forEach((btn) => {
+    btn.addEventListener("click", () => handleReorder(btn.dataset.moveUp, -1));
+  });
+  panel.querySelectorAll("[data-move-down]").forEach((btn) => {
+    btn.addEventListener("click", () => handleReorder(btn.dataset.moveDown, 1));
+  });
 
   const hideDayBtn = panel.querySelector("#hideCurrentDayBtn");
   if (hideDayBtn) {
@@ -2777,15 +3026,18 @@ function switchMainTab(tabName, updateHash = true) {
     }
   });
 
+  const notFoundCard = document.getElementById("tripNotFoundCard");
+  const isNotFound = notFoundCard && !notFoundCard.hidden;
+
   VALID_TABS.forEach((t) => {
     const panel = document.getElementById(`panel-${t}`);
     if (!panel) return;
-    const isCurrent = t === tabName;
+    const isCurrent = !isNotFound && t === tabName;
     panel.hidden = !isCurrent;
     panel.classList.toggle("is-active", isCurrent);
   });
 
-  if (tabName === "itinerary") {
+  if (!isNotFound && tabName === "itinerary") {
     const data = ITINERARY_DAYS.find((d) => d.day === currentDay);
     if (data) {
       setTimeout(() => {
@@ -2795,16 +3047,16 @@ function switchMainTab(tabName, updateHash = true) {
     }
   }
 
-  if (tabName === "ledger") {
-    fetchCloudLedger({ silent: true });
+  if (!isNotFound && tabName === "ledger") {
+    refreshActiveTripData({ silent: true });
   }
 
-  if (updateHash && history.replaceState) {
-    history.replaceState(null, "", `#${tabName}`);
+  if (updateHash) {
+    syncBrowserRoute(activeTripSlug, tabName);
   }
 }
 
-function initMainTabs() {
+function initMainTabs(initialTab = "info") {
   document.querySelectorAll(".mobile-nav-item, .desktop-tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       switchMainTab(btn.dataset.tab);
@@ -2812,12 +3064,7 @@ function initMainTabs() {
     });
   });
 
-  const hashTab = window.location.hash.replace("#", "");
-  if (VALID_TABS.includes(hashTab)) {
-    switchMainTab(hashTab, false);
-  } else {
-    switchMainTab("info", false);
-  }
+  switchMainTab(VALID_TABS.includes(initialTab) ? initialTab : "info", false);
 }
 
 /* ==========================================================================
@@ -3615,157 +3862,130 @@ function formatSyncTime() {
   return `${hh}:${mm}:${ss}`;
 }
 
-async function fetchCloudLedger({ silent = false } = {}) {
+async function refreshActiveTripData({ silent = false } = {}) {
   if (!silent) {
-    setCloudSyncStatus("syncing", isEn() ? "Syncing shared cloud ledger..." : "正在从云端拉取最新共享账本...");
+    setCloudSyncStatus(
+      "syncing",
+      isEn() ? "Syncing trip & expenses..." : "正在同步最新行程与共享账本..."
+    );
   }
   try {
-    const res = await fetch(`${CLOUD_LEDGER_URL}?t=${Date.now()}`, {
-      method: "GET",
-      cache: "no-store"
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const entries = Array.isArray(data && data.entries) ? data.entries : [...DEFAULT_LEDGER_ENTRIES];
+    const bundle = await loadTripBundle(activeTripSlug, ITINERARY_DAYS);
+    if (bundle.notFound) return ledgerEntriesCache;
 
-    if (data && Number.isFinite(Number(data.rate)) && Number(data.rate) > 0) {
+    activeTripMode = bundle.mode;
+    activeTrip = bundle.trip;
+    activeMembers = bundle.members;
+    activeItineraryItems = bundle.itineraryItems;
+    ledgerEntriesCache = bundle.expenses;
+
+    if (Number.isFinite(Number(activeTrip.exchange_rate)) && Number(activeTrip.exchange_rate) > 0) {
       const rateInput = document.getElementById("exchangeRateInput");
       if (rateInput && document.activeElement !== rateInput) {
-        rateInput.value = String(data.rate);
-      }
-      try {
-        localStorage.setItem(STORAGE_KEY_RATE, String(data.rate));
-      } catch {
-        // ignore
+        rateInput.value = String(activeTrip.exchange_rate);
       }
     }
-
-    if (data && Number.isFinite(Number(data.poolPerPersonMyr)) && Number(data.poolPerPersonMyr) >= 0) {
-      saveLocalPoolCache(Number(data.poolPerPersonMyr));
+    if (
+      Number.isFinite(Number(activeTrip.public_fund_per_person)) &&
+      Number(activeTrip.public_fund_per_person) >= 0
+    ) {
+      saveLocalPoolCache(Number(activeTrip.public_fund_per_person));
       const poolInput = document.getElementById("poolPerPersonInput");
       if (poolInput && document.activeElement !== poolInput) {
         poolInput.value = String(poolPerPersonMyrCache);
       }
     }
 
-    saveLocalLedgerCache(entries);
+    syncTripHeaderUI();
+    renderMemberHeaderPill({
+      members: activeMembers,
+      currentMemberId,
+      isEn: isEn(),
+      lucideIcon
+    });
+    renderDayPanel();
     renderLedger();
-    setCloudSyncStatus(
-      "ok",
-      isEn()
-        ? `Cloud synced (${formatSyncTime()} · live for everyone)`
-        : `云端已同步（${formatSyncTime()} · 大家实时共看）`
-    );
-    return entries;
-  } catch {
-    if (!ledgerEntriesCache.length) {
-      ledgerEntriesCache = loadLocalLedgerCache();
-    }
-    renderLedger();
+    updateCloudSyncBanner();
+    return ledgerEntriesCache;
+  } catch (err) {
+    console.warn("[TripSync] refresh failed:", err);
     setCloudSyncStatus(
       "error",
       isEn()
-        ? "Offline — showing local cache (tap Sync Cloud to retry)"
-        : "暂时无法连接云端，当前显示本机缓存（点右上角刷新重试）"
+        ? "Offline — showing local cache (tap Sync to retry)"
+        : "暂时无法连接云端，当前显示本地缓存（点刷新重试）"
     );
     return ledgerEntriesCache;
   }
 }
 
-async function mutateCloudLedger(mutatorFn, successToast) {
-  if (isSyncingCloud) {
-    showToast(isEn() ? "Syncing to cloud, please wait..." : "正在同步云端，请稍候...");
-    return false;
-  }
-  isSyncingCloud = true;
-  setCloudSyncStatus("syncing", isEn() ? "Uploading to shared cloud ledger..." : "正在上传到云端共享账本...");
-
-  try {
-    // 先拉取最新云端数据，避免覆盖家人刚添加的记录
-    let latestEntries = ledgerEntriesCache;
-    try {
-      const getRes = await fetch(`${CLOUD_LEDGER_URL}?t=${Date.now()}`, {
-        method: "GET",
-        cache: "no-store"
-      });
-      if (getRes.ok) {
-        const latestData = await getRes.json();
-        if (Array.isArray(latestData && latestData.entries)) {
-          latestEntries = latestData.entries;
-        }
-      }
-    } catch {
-      // 拉取失败则基于当前缓存更新
-    }
-
-    const updatedEntries = mutatorFn([...latestEntries]);
-    const payload = {
-      version: 2,
-      rate: getExchangeRate(),
-      people: DEFAULT_PEOPLE,
-      poolPerPersonMyr: getPoolPerPersonMyr(),
-      updatedAt: new Date().toISOString(),
-      entries: updatedEntries
-    };
-
-    const postRes = await fetch(CLOUD_LEDGER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    if (!postRes.ok) throw new Error(`HTTP ${postRes.status}`);
-
-    saveLocalLedgerCache(updatedEntries);
-    renderLedger();
+function updateCloudSyncBanner() {
+  if (activeTripMode === "supabase") {
     setCloudSyncStatus(
       "ok",
       isEn()
-        ? `Uploaded to cloud (${formatSyncTime()} · live for everyone)`
-        : `已上传云端（${formatSyncTime()} · 大家实时共看）`
+        ? `Supabase live synced (${formatSyncTime()} · realtime enabled)`
+        : `Supabase 云端已同步（${formatSyncTime()} · 多人实时更新）`
     );
-    if (successToast) showToast(successToast);
-    return true;
-  } catch {
+  } else {
     setCloudSyncStatus(
-      "error",
+      "ok",
       isEn()
-        ? "Cloud upload failed — check network or retry with smaller photo"
-        : "云端上传失败，请检查网络或缩小照片后重试"
+        ? `Local preset showcase mode (${formatSyncTime()} · changes saved in browser)`
+        : `本地预设展示模式（${formatSyncTime()} · 修改已保存在本机浏览器，配置 .env 后自动切换 Supabase 云端）`
     );
-    showToast(isEn() ? "Cloud upload failed, please retry" : "云端上传失败，请检查网络后重试");
-    return false;
-  } finally {
-    isSyncingCloud = false;
   }
+}
+
+function getActivePeopleCount() {
+  return Math.max(1, (activeMembers && activeMembers.length) || DEFAULT_PEOPLE);
 }
 
 function getExchangeRate() {
   const input = document.getElementById("exchangeRateInput");
   const val = parseFloat(input && input.value);
-  return Number.isFinite(val) && val > 0 ? val : DEFAULT_EXCHANGE_RATE;
+  return Number.isFinite(val) && val > 0 ? val : Number(activeTrip?.exchange_rate) || DEFAULT_EXCHANGE_RATE;
 }
 
 function formatMoney(currency, amount) {
   const n = Number(amount) || 0;
   const sign = n < 0 ? "-" : "";
+  const code = String(currency || "CNY").toUpperCase();
   const formatted = Math.abs(n).toLocaleString("zh-CN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
-  return currency === "MYR" ? `${sign}RM ${formatted}` : `${sign}¥ ${formatted}`;
+  if (code === "MYR") return `${sign}RM ${formatted}`;
+  if (code === "CNY") return `${sign}¥ ${formatted}`;
+  if (code === "TWD") return `${sign}NT$ ${formatted}`;
+  if (code === "JPY") return `${sign}JPY ${formatted}`;
+  if (code === "USD") return `${sign}$ ${formatted}`;
+  return `${sign}${code} ${formatted}`;
 }
 
 function renderLedger() {
-  const entries = ledgerEntriesCache.length ? ledgerEntriesCache : loadLocalLedgerCache();
+  const entries = ledgerEntriesCache;
   const rate = getExchangeRate();
-  const people = DEFAULT_PEOPLE;
+  const people = getActivePeopleCount();
   const poolPerPersonMyr = getPoolPerPersonMyr();
   const poolTotalMyr = poolPerPersonMyr * people;
   const poolTotalCny = poolTotalMyr * rate;
 
+  // 渲染「我的个人花费 / 全团总花费 / 谁该付给谁」结算卡片
+  renderSettlementPanel({
+    entries,
+    members: activeMembers,
+    currentMemberId,
+    exchangeRate: rate,
+    isEn: isEn(),
+    lucideIcon,
+    isFromPoolFn: isEntryFromPool,
+    onSwitchMember: () => openCurrentMemberPicker(true)
+  });
+
   let totalCny = 0;
   let totalMyr = 0;
+  let combinedMyr = 0;
   let preCny = 0;
   let preMyr = 0;
   let dailyCny = 0;
@@ -3774,18 +3994,28 @@ function renderLedger() {
 
   entries.forEach((e) => {
     const amt = Number(e.amount) || 0;
-    if (e.currency === "MYR") {
+    const curr = String(e.currency || "CNY").toUpperCase();
+    const amtMyr = toHomeCurrencyMyr(amt, curr, rate);
+    combinedMyr += amtMyr;
+
+    if (curr === "MYR") {
       totalMyr += amt;
       if (e.section === "pre") preMyr += amt;
       else dailyMyr += amt;
-    } else {
+    } else if (curr === "CNY") {
       totalCny += amt;
       if (e.section === "pre") preCny += amt;
       else dailyCny += amt;
+    } else {
+      // 其他外币折算到每日/出发前人民币显示
+      const eqCny = amtMyr * rate;
+      totalCny += eqCny;
+      if (e.section === "pre") preCny += eqCny;
+      else dailyCny += eqCny;
     }
 
     if (isEntryFromPool(e) && amt > 0) {
-      poolSpentCny += e.currency === "MYR" ? amt * rate : amt;
+      poolSpentCny += amtMyr * rate;
     }
   });
 
@@ -3794,7 +4024,6 @@ function renderLedger() {
   const poolRemainingPerPersonMyr = poolRemainingPerPersonCny / rate;
   const poolPct = poolTotalCny > 0 ? Math.max(0, Math.min(100, (poolRemainingCny / poolTotalCny) * 100)) : 0;
 
-  const combinedMyr = totalMyr + totalCny / rate;
   const perPersonMyr = combinedMyr / people;
 
   const setElText = (id, txt) => {
@@ -3995,13 +4224,19 @@ function renderLedger() {
       ? list
           .map((item) => {
             const amt = Number(item.amount) || 0;
-            const hc = Math.max(1, Number(item.headcount) || people);
+            const splitCount =
+              Array.isArray(item.splitAmong) && item.splitAmong.length
+                ? item.splitAmong.length
+                : Math.max(1, Number(item.headcount) || people);
+            const hc = splitCount;
             const perHead =
               item.splitMode === "per_person" && Number(item.unitAmount) > 0
                 ? Number(item.unitAmount)
                 : amt / hc;
             const fromPool = isEntryFromPool(item);
             const iconName = EXPENSE_CAT_ICONS[item.category] || "package";
+            const payerMember = activeMembers.find((m) => m.id === item.paidBy);
+            const payerName = payerMember ? getMemberDisplayName(payerMember, isEn()) : "";
             const photoBtn = item.photo
               ? `<button type="button" class="expense-thumb-btn" data-view-photo="${item.id}" title="${isEn() ? "View receipt photo" : "点击查看账单照片"}"><img src="${item.photo}" alt="${isEn() ? "Receipt" : "账单照片"}" /></button>`
               : "";
@@ -4013,9 +4248,15 @@ function renderLedger() {
                   ? `${formatMoney(item.currency, perHead)}/pax (${hc}p)`
                   : `人均 ${formatMoney(item.currency, perHead)}/位（${hc}人）`
               }</span>`;
+              const payerTag =
+                !fromPool && payerName
+                  ? `<span class="expense-pool-badge is-self">${lucideIcon("user", "icon-sm")}<span>${
+                      isEn() ? `Paid by ${payerName}` : `${payerName} 垫付`
+                    }</span></span>`
+                  : "";
               const poolTag = fromPool
                 ? `<span class="expense-pool-badge is-pool">${lucideIcon("landmark", "icon-sm")}<span>${isEn() ? "Public Fund" : "扣公费"}${item.currency === "MYR" ? ` ${formatMoney("CNY", amt * rate)}` : ""}</span></span>`
-                : `<span class="expense-pool-badge is-self">${lucideIcon("user", "icon-sm")}<span>${isEn() ? "Separate" : "各自另付"}</span></span>`;
+                : payerTag || `<span class="expense-pool-badge is-self">${lucideIcon("user", "icon-sm")}<span>${isEn() ? "Separate" : "各自另付"}</span></span>`;
               badgesHtml = `<div class="expense-badges-row">${perPersonTag}${poolTag}</div>`;
             }
 
@@ -4045,8 +4286,8 @@ function renderLedger() {
           .join("")
       : `<p class="ledger-empty">${
           isEn()
-            ? `No expenses yet — tap "Add Expense" or "Receipt" above (deducts from Public Fund by default).`
-            : `当天还没有记账，点上方「加入开销」或「拍照记账」（默认自动扣公费）。`
+            ? `No expenses yet — tap "Add Expense" or "Receipt" above.`
+            : `当天还没有记账，点上方「加入开销」或「拍照记账」。`
         }</p>`;
 
     const gTitle = getGroupTitle(group);
@@ -4106,10 +4347,19 @@ function renderLedger() {
   container.querySelectorAll("[data-del-exp]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const id = btn.dataset.delExp;
-      await mutateCloudLedger(
-        (list) => list.filter((x) => x.id !== id),
-        isEn() ? "Deleted from cloud" : "已从云端删除该笔记录"
-      );
+      try {
+        ledgerEntriesCache = await deleteExpenseRecord({
+          mode: activeTripMode,
+          trip: activeTrip,
+          currentExpenses: ledgerEntriesCache,
+          expenseId: id
+        });
+        renderLedger();
+        updateCloudSyncBanner();
+        showToast(isEn() ? "Expense deleted" : "已删除该笔支出记录");
+      } catch (err) {
+        showToast(isEn() ? `Delete failed: ${err.message}` : `删除失败：${err.message}`);
+      }
     });
   });
 
@@ -4197,6 +4447,8 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
   const amtInput = document.getElementById("expenseAmountInput");
   const hcInput = document.getElementById("expenseHeadcountInput");
   const noteInput = document.getElementById("expenseNoteInput");
+  const allMemberIds = activeMembers.map((m) => m.id);
+  const people = getActivePeopleCount();
 
   if (entry) {
     titleEl.innerHTML = `${lucideIcon("pencil", "icon-sm")}<span>${isEn() ? "Edit Expense" : "编辑开销记录"}</span>`;
@@ -4206,7 +4458,8 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
     currSelect.value = entry.currency || "CNY";
     selectedSplitMode = entry.splitMode === "per_person" ? "per_person" : "total";
     selectedUsePool = isEntryFromPool(entry);
-    hcInput.value = String(entry.headcount || DEFAULT_PEOPLE);
+    const splitList = Array.isArray(entry.splitAmong) && entry.splitAmong.length ? entry.splitAmong : allMemberIds;
+    hcInput.value = String(splitList.length || entry.headcount || people);
     if (selectedSplitMode === "per_person") {
       amtInput.value = entry.unitAmount ? String(entry.unitAmount) : "";
     } else {
@@ -4215,6 +4468,16 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
     noteInput.value = entry.note || "";
     setSelectedExpenseCat(entry.category || "other");
     updateReceiptPreview(entry.photo || "");
+    populateExpenseMemberControls({
+      members: activeMembers,
+      selectedPaidBy: entry.paidBy || currentMemberId || allMemberIds[0],
+      selectedSplitAmong: splitList,
+      isEn: isEn(),
+      onSplitChange: (ids) => {
+        if (ids.length > 0) hcInput.value = String(ids.length);
+        updateSplitModeUI();
+      }
+    });
   } else {
     titleEl.innerHTML = triggerCamera
       ? `${lucideIcon("camera", "icon-sm")}<span>${isEn() ? "Add Receipt Expense" : "拍照加入账单"}</span>`
@@ -4222,15 +4485,24 @@ function openExpenseModal({ section = "day1", entry = null, triggerCamera = fals
     idInput.value = "";
     secSelect.value = section;
     nameInput.value = "";
-    // 之后的门票、每天每餐开销默认以人民币并从公费扣除
-    currSelect.value = "CNY";
+    currSelect.value = activeTrip?.default_currency || "CNY";
     selectedSplitMode = "total";
-    selectedUsePool = true;
-    hcInput.value = String(DEFAULT_PEOPLE);
+    selectedUsePool = false;
+    hcInput.value = String(people);
     amtInput.value = "";
     noteInput.value = "";
     setSelectedExpenseCat(section === "pre" ? "ticket" : "food");
     updateReceiptPreview("");
+    populateExpenseMemberControls({
+      members: activeMembers,
+      selectedPaidBy: currentMemberId || allMemberIds[0],
+      selectedSplitAmong: allMemberIds,
+      isEn: isEn(),
+      onSplitChange: (ids) => {
+        if (ids.length > 0) hcInput.value = String(ids.length);
+        updateSplitModeUI();
+      }
+    });
   }
 
   updatePoolModeUI();
@@ -4309,30 +4581,35 @@ function closeLightbox() {
 }
 
 function exportLedgerSummary() {
-  const entries = ledgerEntriesCache.length ? ledgerEntriesCache : loadLocalLedgerCache();
+  const entries = ledgerEntriesCache;
   const rate = getExchangeRate();
-  const people = DEFAULT_PEOPLE;
+  const people = getActivePeopleCount();
   const poolTotalMyr = getPoolPerPersonMyr() * people;
   const poolTotalCny = poolTotalMyr * rate;
 
   let totalCny = 0;
   let totalMyr = 0;
+  let combinedMyr = 0;
   let poolSpentCny = 0;
 
-  const lines = ["【重庆临时之旅 · 共享账本与公费汇总】"];
+  const lines = [`【${activeTrip?.title || "重庆临时之旅"} · 共享账本与公费汇总】`];
   LEDGER_GROUPS.forEach((group) => {
     const list = entries.filter((e) => e.section === group.id && (Number(e.amount) || 0) > 0);
     if (!list.length) return;
     lines.push(`\n${group.title}`);
     list.forEach((it) => {
       const amt = Number(it.amount) || 0;
-      const hc = Math.max(1, Number(it.headcount) || people);
+      const hc = Math.max(1, (it.splitAmong && it.splitAmong.length) || Number(it.headcount) || people);
       const perHead = amt / hc;
+      const amtMyr = toHomeCurrencyMyr(amt, it.currency, rate);
+      combinedMyr += amtMyr;
       if (it.currency === "MYR") totalMyr += amt;
-      else totalCny += amt;
+      else if (it.currency === "CNY") totalCny += amt;
+      else totalCny += amtMyr * rate;
       const fromPool = isEntryFromPool(it);
-      if (fromPool) poolSpentCny += it.currency === "MYR" ? amt * rate : amt;
-      const poolFlag = fromPool ? " [扣公费]" : "";
+      if (fromPool) poolSpentCny += amtMyr * rate;
+      const payer = activeMembers.find((m) => m.id === it.paidBy);
+      const poolFlag = fromPool ? " [扣公费]" : payer ? ` [${payer.name}垫付]` : "";
       const notePart = it.note ? `（${it.note}）` : "";
       lines.push(
         `- ${it.title}：${formatMoney(it.currency, amt)}（人均 ${formatMoney(it.currency, perHead)}）${poolFlag}${notePart}`
@@ -4341,7 +4618,6 @@ function exportLedgerSummary() {
   });
 
   const poolRemain = poolTotalCny - poolSpentCny;
-  const combinedMyr = totalMyr + totalCny / rate;
 
   lines.push(`\n【公费账户】（${formatMoney("MYR", poolTotalMyr)} × ${rate} = ${formatMoney("CNY", poolTotalCny)}）`);
   lines.push(`- 公费已扣：${formatMoney("CNY", poolSpentCny)}（人均 ${formatMoney("CNY", poolSpentCny / people)}）`);
@@ -4355,25 +4631,22 @@ function exportLedgerSummary() {
 }
 
 function initLedger() {
-  ledgerEntriesCache = loadLocalLedgerCache();
-
-  const savedPool = parseFloat(localStorage.getItem(STORAGE_KEY_POOL));
-  if (Number.isFinite(savedPool) && savedPool >= 0) {
-    poolPerPersonMyrCache = savedPool;
-  }
-
   const rateInput = document.getElementById("exchangeRateInput");
   if (rateInput) {
-    const savedRate = localStorage.getItem(STORAGE_KEY_RATE);
-    rateInput.value = savedRate || String(DEFAULT_EXCHANGE_RATE);
-    rateInput.addEventListener("change", () => {
+    rateInput.addEventListener("change", async () => {
+      const val = parseFloat(rateInput.value);
+      if (!Number.isFinite(val) || val <= 0) return;
       try {
-        localStorage.setItem(STORAGE_KEY_RATE, rateInput.value);
-      } catch {
-        // ignore
+        activeTrip = await updateTripSettings({
+          mode: activeTripMode,
+          trip: activeTrip,
+          patch: { exchange_rate: val }
+        });
+        renderLedger();
+        showToast(isEn() ? "Exchange rate saved" : "汇率已更新保存");
+      } catch (err) {
+        showToast(isEn() ? `Save failed: ${err.message}` : `汇率保存失败：${err.message}`);
       }
-      renderLedger();
-      mutateCloudLedger((list) => list, isEn() ? "Exchange rate synced to cloud" : "汇率已同步云端");
     });
   }
 
@@ -4386,7 +4659,7 @@ function initLedger() {
 
   const syncPoolEditPreview = () => {
     const val = parseFloat(poolInput && poolInput.value) || 0;
-    if (poolPreview) poolPreview.textContent = formatMoney("MYR", val * DEFAULT_PEOPLE);
+    if (poolPreview) poolPreview.textContent = formatMoney("MYR", val * getActivePeopleCount());
   };
 
   if (poolInput) {
@@ -4412,10 +4685,50 @@ function initLedger() {
         showToast(isEn() ? "Please enter a valid deposit amount" : "请输入有效的每人公费金额");
         return;
       }
-      saveLocalPoolCache(val);
-      renderLedger();
-      const ok = await mutateCloudLedger((list) => list, isEn() ? "Public fund updated & synced" : "公费总额已更新并同步云端");
-      if (ok && poolEditBox) poolEditBox.hidden = true;
+      try {
+        saveLocalPoolCache(val);
+        activeTrip = await updateTripSettings({
+          mode: activeTripMode,
+          trip: activeTrip,
+          patch: { public_fund_per_person: val }
+        });
+        renderLedger();
+        showToast(isEn() ? "Public fund updated" : "公费总额已更新保存");
+        if (poolEditBox) poolEditBox.hidden = true;
+      } catch (err) {
+        showToast(isEn() ? `Save failed: ${err.message}` : `保存失败：${err.message}`);
+      }
+    });
+  }
+
+  // 分摊成员快捷按钮（全选 / 仅自己）
+  const splitAllBtn = document.getElementById("splitSelectAllBtn");
+  const splitMeBtn = document.getElementById("splitOnlyMeBtn");
+  if (splitAllBtn) {
+    splitAllBtn.addEventListener("click", () => {
+      document.querySelectorAll("#expenseSplitAmongGrid .split-member-cb").forEach((cb) => {
+        cb.checked = true;
+        cb.closest(".split-member-chip")?.classList.add("is-checked");
+      });
+      const hcInput = document.getElementById("expenseHeadcountInput");
+      if (hcInput) hcInput.value = String(getActivePeopleCount());
+      updateSplitModeUI();
+    });
+  }
+  if (splitMeBtn) {
+    splitMeBtn.addEventListener("click", () => {
+      const targetId =
+        currentMemberId ||
+        document.getElementById("expensePaidBySelect")?.value ||
+        activeMembers[0]?.id;
+      document.querySelectorAll("#expenseSplitAmongGrid .split-member-cb").forEach((cb) => {
+        const match = cb.value === targetId;
+        cb.checked = match;
+        cb.closest(".split-member-chip")?.classList.toggle("is-checked", match);
+      });
+      const hcInput = document.getElementById("expenseHeadcountInput");
+      if (hcInput) hcInput.value = "1";
+      updateSplitModeUI();
     });
   }
 
@@ -4471,7 +4784,14 @@ function initLedger() {
       const title = document.getElementById("expenseTitleInput").value.trim();
       const currency = document.getElementById("expenseCurrencySelect").value;
       const rawAmount = parseFloat(document.getElementById("expenseAmountInput").value);
-      const headcount = Math.max(1, parseInt(document.getElementById("expenseHeadcountInput").value, 10) || DEFAULT_PEOPLE);
+      const paidBy =
+        document.getElementById("expensePaidBySelect")?.value ||
+        currentMemberId ||
+        activeMembers[0]?.id ||
+        "";
+      const checkedSplit = getCheckedSplitAmongIds();
+      const splitAmong = checkedSplit.length ? checkedSplit : activeMembers.map((m) => m.id);
+      const headcount = Math.max(1, splitAmong.length);
       const note = document.getElementById("expenseNoteInput").value.trim();
 
       if (!title || !Number.isFinite(rawAmount) || rawAmount < 0) {
@@ -4490,7 +4810,7 @@ function initLedger() {
           : Math.round((totalAmount / headcount) * 100) / 100;
 
       const record = {
-        id: id || `exp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: id || "",
         section,
         title,
         amount: totalAmount,
@@ -4499,6 +4819,8 @@ function initLedger() {
         headcount,
         currency,
         category: selectedExpenseCat,
+        paidBy,
+        splitAmong,
         usePool: selectedUsePool,
         note,
         photo: pendingReceiptDataUrl
@@ -4508,27 +4830,40 @@ function initLedger() {
       const saveLabel = saveBtn && saveBtn.querySelector(".btn-label");
       if (saveBtn) {
         saveBtn.disabled = true;
-        if (saveLabel) saveLabel.textContent = isEn() ? "Uploading to cloud..." : "正在上传云端...";
+        if (saveLabel) saveLabel.textContent = isEn() ? "Saving..." : "正在保存...";
       }
 
-      const ok = await mutateCloudLedger((list) => {
-        const idx = list.findIndex((x) => x.id === record.id);
-        if (idx >= 0) list[idx] = record;
-        else list.push(record);
-        return list;
-      }, id ? (isEn() ? "Updated & synced to cloud" : "已更新并同步云端") : (isEn() ? "Added to shared ledger" : "已记入共享账本"));
-
-      if (saveBtn) {
-        saveBtn.disabled = false;
-        if (saveLabel) saveLabel.textContent = isEn() ? "Save & Sync" : "保存并上传云端";
-      }
-
-      if (ok) {
+      try {
+        ledgerEntriesCache = await saveExpenseRecord({
+          mode: activeTripMode,
+          trip: activeTrip,
+          members: activeMembers,
+          currentExpenses: ledgerEntriesCache,
+          record
+        });
+        renderLedger();
+        updateCloudSyncBanner();
         const hidden = loadHiddenLedgerGroups();
         if (hidden.includes(section)) {
           restoreLedgerGroup(section);
         }
         closeExpenseModal();
+        showToast(
+          id
+            ? isEn()
+              ? "Expense updated"
+              : "已更新支出记录"
+            : isEn()
+            ? "Added to trip ledger"
+            : "已记入共享账本"
+        );
+      } catch (err) {
+        showToast(isEn() ? `Save failed: ${err.message}` : `保存失败：${err.message}`);
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          if (saveLabel) saveLabel.textContent = isEn() ? "Save & Sync" : "保存并上传云端";
+        }
       }
     });
   }
@@ -4536,8 +4871,8 @@ function initLedger() {
   const refreshBtn = document.getElementById("refreshCloudLedgerBtn");
   if (refreshBtn) {
     refreshBtn.addEventListener("click", async () => {
-      await fetchCloudLedger({ silent: false });
-      showToast(isEn() ? "Synced latest cloud ledger" : "已同步云端最新账本");
+      await refreshActiveTripData({ silent: false });
+      showToast(isEn() ? "Synced latest trip & ledger" : "已同步最新行程与账本");
     });
   }
 
@@ -4552,15 +4887,263 @@ function initLedger() {
       if (e.target === lb) closeLightbox();
     });
   }
+}
 
-  renderLedger();
-  fetchCloudLedger({ silent: false });
+/* ==========================================================================
+   多行程路由状态条、免注册团员身分选择器与 4 码 PIN 编辑模式控制
+   ========================================================================== */
+function syncTripHeaderUI() {
+  const brandText = document.getElementById("brandText");
+  if (brandText && activeTrip) {
+    brandText.textContent = isEn()
+      ? activeTrip.title_en || activeTrip.title
+      : activeTrip.title || I18N_UI.zh.brandText;
+  }
 
-  setInterval(() => {
-    if (currentMainTab === "ledger" && !isSyncingCloud) {
-      fetchCloudLedger({ silent: true });
+  const slugBadge = document.getElementById("tripSlugBadge");
+  if (slugBadge) {
+    slugBadge.textContent = `/trip/${activeTripSlug}`;
+  }
+
+  const modeEl = document.getElementById("tripDataModeText");
+  if (modeEl) {
+    if (activeTripMode === "supabase") {
+      modeEl.textContent = isEn() ? "Supabase Realtime Cloud" : "Supabase 实时云端模式";
+    } else {
+      modeEl.textContent = isEn() ? "Local Preset Showcase Mode" : "本地预设展示模式";
     }
-  }, 30000);
+  }
+
+  const dateSpan = document.getElementById("tripDateSpan");
+  if (dateSpan && activeTrip) {
+    if (activeTrip.start_date && activeTrip.end_date) {
+      dateSpan.textContent = `${activeTrip.start_date} – ${activeTrip.end_date}`;
+    }
+  }
+}
+
+function syncEditModeUI() {
+  const banner = document.getElementById("editModeBanner");
+  const toggleBtn = document.getElementById("toggleEditModeBtn");
+  if (banner) {
+    banner.hidden = !isEditModeUnlocked;
+  }
+  if (toggleBtn) {
+    toggleBtn.classList.toggle("is-unlocked", isEditModeUnlocked);
+    toggleBtn.innerHTML = isEditModeUnlocked
+      ? `${lucideIcon("unlock", "icon-sm")}<span>${isEn() ? "Edit Mode On" : "编辑模式已开启"}</span>`
+      : `${lucideIcon("lock", "icon-sm")}<span>${isEn() ? "Edit Mode" : "编辑模式"}</span>`;
+  }
+}
+
+function openCurrentMemberPicker(allowClose = false) {
+  openMemberPickerModal({
+    trip: activeTrip,
+    members: activeMembers,
+    currentMemberId,
+    isEn: isEn(),
+    lucideIcon,
+    allowClose,
+    onSelect: (chosenId) => {
+      currentMemberId = chosenId;
+      saveMemberId(activeTripSlug, chosenId);
+      renderMemberHeaderPill({
+        members: activeMembers,
+        currentMemberId,
+        isEn: isEn(),
+        lucideIcon
+      });
+      renderLedger();
+      const m = activeMembers.find((x) => x.id === chosenId);
+      const name = getMemberDisplayName(m, isEn());
+      showToast(isEn() ? `Switched to ${name}` : `已切换当前身分：${name}`);
+    }
+  });
+}
+
+async function bootstrapTrip(slug, initialTab = "info") {
+  activeTripSlug = slug || DEFAULT_TRIP_SLUG;
+  unsubscribeTripRealtime();
+  unsubscribeTripRealtime = () => {};
+
+  const notFoundCard = document.getElementById("tripNotFoundCard");
+  const bundle = await loadTripBundle(activeTripSlug, ITINERARY_DAYS);
+
+  if (bundle.notFound) {
+    activeTripMode = bundle.mode || "local";
+    if (notFoundCard) {
+      notFoundCard.hidden = false;
+      const tEl = document.getElementById("tripNotFoundTitle");
+      const dEl = document.getElementById("tripNotFoundDesc");
+      if (tEl) tEl.textContent = isEn() ? `Trip Not Found: ${activeTripSlug}` : `未找到行程：${activeTripSlug}`;
+      if (dEl) {
+        dEl.textContent = isEn()
+          ? "This trip slug does not exist yet (or Supabase is not configured). Open the Chongqing demo trip below."
+          : "找不到该行程代码（或尚未配置 Supabase 云端数据库）。你可以点击下方按钮返回重庆示例行程。";
+      }
+    }
+    VALID_TABS.forEach((t) => {
+      const p = document.getElementById(`panel-${t}`);
+      if (p) {
+        p.hidden = true;
+        p.classList.remove("is-active");
+      }
+    });
+    syncTripHeaderUI();
+    return;
+  }
+
+  if (notFoundCard) notFoundCard.hidden = true;
+
+  activeTripMode = bundle.mode;
+  activeTrip = bundle.trip;
+  activeMembers = bundle.members;
+  activeItineraryItems = bundle.itineraryItems;
+  ledgerEntriesCache = bundle.expenses;
+
+  if (Number.isFinite(Number(activeTrip.exchange_rate)) && Number(activeTrip.exchange_rate) > 0) {
+    const rateInput = document.getElementById("exchangeRateInput");
+    if (rateInput) rateInput.value = String(activeTrip.exchange_rate);
+  }
+  if (
+    Number.isFinite(Number(activeTrip.public_fund_per_person)) &&
+    Number(activeTrip.public_fund_per_person) >= 0
+  ) {
+    saveLocalPoolCache(Number(activeTrip.public_fund_per_person));
+    const poolInput = document.getElementById("poolPerPersonInput");
+    if (poolInput) poolInput.value = String(poolPerPersonMyrCache);
+  }
+
+  isEditModeUnlocked = isPinUnlockedInSession(activeTripSlug);
+  syncTripHeaderUI();
+  syncEditModeUI();
+
+  // 免注册团员身分识别（未选过则自动弹出「你是谁？」）
+  const savedMember = getSavedMemberId(activeTripSlug);
+  const validSaved = activeMembers.some((m) => m.id === savedMember);
+  currentMemberId = validSaved ? savedMember : "";
+
+  renderMemberHeaderPill({
+    members: activeMembers,
+    currentMemberId,
+    isEn: isEn(),
+    lucideIcon
+  });
+
+  renderDayTabs();
+  renderDayPanel();
+  renderLedger();
+  updateCloudSyncBanner();
+  switchMainTab(initialTab, false);
+
+  if (!currentMemberId) {
+    openCurrentMemberPicker(false);
+  }
+
+  // Supabase Realtime 实时监听
+  unsubscribeTripRealtime = subscribeTripRealtime({
+    mode: activeTripMode,
+    tripId: activeTrip.id,
+    onChange: () => {
+      refreshActiveTripData({ silent: true });
+    }
+  });
+}
+
+function initMultiTripControls() {
+  const memberBtn = document.getElementById("currentMemberBtn");
+  if (memberBtn) {
+    memberBtn.addEventListener("click", () => openCurrentMemberPicker(Boolean(currentMemberId)));
+  }
+
+  const closeMemberBtn = document.getElementById("closeMemberPickerBtn");
+  const memberModal = document.getElementById("memberPickerModal");
+  if (closeMemberBtn) {
+    closeMemberBtn.addEventListener("click", () => {
+      if (currentMemberId) closeMemberPickerModal();
+    });
+  }
+  if (memberModal) {
+    memberModal.addEventListener("click", (e) => {
+      if (e.target === memberModal && currentMemberId) closeMemberPickerModal();
+    });
+  }
+
+  const openDefaultBtn = document.getElementById("openDefaultTripBtn");
+  if (openDefaultBtn) {
+    openDefaultBtn.addEventListener("click", () => {
+      syncBrowserRoute(DEFAULT_TRIP_SLUG, "info");
+      bootstrapTrip(DEFAULT_TRIP_SLUG, "info");
+    });
+  }
+
+  // PIN 编辑模式开启/退出
+  const toggleEditBtn = document.getElementById("toggleEditModeBtn");
+  const exitEditBtn = document.getElementById("exitEditModeBtn");
+  const closePinBtn = document.getElementById("closePinModalBtn");
+  const pinModal = document.getElementById("pinModal");
+
+  const lockEditMode = () => {
+    isEditModeUnlocked = false;
+    setPinUnlockedInSession(activeTripSlug, false);
+    syncEditModeUI();
+    renderDayPanel();
+    showToast(isEn() ? "Edit Mode locked" : "已退出编辑模式");
+  };
+
+  if (toggleEditBtn) {
+    toggleEditBtn.addEventListener("click", () => {
+      if (isEditModeUnlocked) {
+        lockEditMode();
+        return;
+      }
+      openPinModal({
+        mode: activeTripMode,
+        isEn: isEn(),
+        lucideIcon,
+        onVerify: async (pin) => {
+          const ok = await verifyTripPin({ mode: activeTripMode, trip: activeTrip, pin });
+          if (ok) {
+            isEditModeUnlocked = true;
+            setPinUnlockedInSession(activeTripSlug, true);
+            syncEditModeUI();
+            renderDayPanel();
+            showToast(isEn() ? "Edit Mode unlocked" : "验证成功，已开启编辑模式");
+          }
+          return ok;
+        }
+      });
+    });
+  }
+
+  if (exitEditBtn) exitEditBtn.addEventListener("click", lockEditMode);
+  if (closePinBtn) closePinBtn.addEventListener("click", closePinModal);
+  if (pinModal) {
+    pinModal.addEventListener("click", (e) => {
+      if (e.target === pinModal) closePinModal();
+    });
+  }
+
+  const closeItinBtn = document.getElementById("closeItinModalBtn");
+  const itinModal = document.getElementById("itineraryItemModal");
+  if (closeItinBtn) closeItinBtn.addEventListener("click", closeItineraryItemModal);
+  if (itinModal) {
+    itinModal.addEventListener("click", (e) => {
+      if (e.target === itinModal) closeItineraryItemModal();
+    });
+  }
+
+  // 监听 URL hash / 浏览器前进后退切换行程或 Tab
+  const onRouteChange = () => {
+    const parsed = parseTripRoute(window.location.pathname, window.location.hash);
+    if (parsed.slug !== activeTripSlug) {
+      bootstrapTrip(parsed.slug, parsed.tab || "info");
+    } else if (parsed.tab && parsed.tab !== currentMainTab) {
+      switchMainTab(parsed.tab, false);
+    }
+  };
+  window.addEventListener("hashchange", onRouteChange);
+  window.addEventListener("popstate", onRouteChange);
 }
 
 /* ==========================================================================
@@ -4587,6 +5170,14 @@ function setLanguage(lang, { rerender = true, announce = false } = {}) {
   }
 
   if (rerender) {
+    syncTripHeaderUI();
+    syncEditModeUI();
+    renderMemberHeaderPill({
+      members: activeMembers,
+      currentMemberId,
+      isEn: isEn(),
+      lucideIcon
+    });
     renderWeatherCards();
     renderDayTabs();
     renderDayPanel();
@@ -4596,22 +5187,7 @@ function setLanguage(lang, { rerender = true, announce = false } = {}) {
     renderPackingList();
     renderLedger();
     updateSplitModeUI();
-
-    const syncBar = document.getElementById("cloudSyncBar");
-    const syncTxt = document.getElementById("cloudSyncText");
-    if (syncBar && syncTxt) {
-      if (syncBar.classList.contains("is-ok")) {
-        syncTxt.textContent = isEn() ? "Cloud ledger synced" : "云端共享账本已同步";
-      } else if (syncBar.classList.contains("is-error")) {
-        syncTxt.textContent = isEn()
-          ? "Offline mode — showing cached local ledger"
-          : "暂无法连接云端，当前显示本地缓存";
-      } else {
-        syncTxt.textContent = isEn()
-          ? "Connecting to shared cloud ledger..."
-          : "正在连接云端共享账本...";
-      }
-    }
+    updateCloudSyncBanner();
   }
 
   if (announce) {
@@ -4646,9 +5222,11 @@ document.addEventListener("DOMContentLoaded", () => {
   hydrateLucideIcons(document);
   initLanguageToggle();
   initFontScale();
-  renderDayTabs();
-  renderDayPanel();
-  initMainTabs();
+
+  const initialRoute = parseTripRoute(window.location.pathname, window.location.hash);
+  activeTripSlug = initialRoute.slug;
+
+  initMainTabs(initialRoute.tab);
   loadChongqingWeather();
 
   document.getElementById("prevDayBtn").addEventListener("click", () => {
@@ -4675,5 +5253,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initPackingChecklist();
   initLedger();
+  initMultiTripControls();
+
+  bootstrapTrip(initialRoute.slug, initialRoute.tab);
 });
+
 

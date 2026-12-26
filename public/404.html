@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting...</title>
+  <script>
+    // GitHub Pages SPA fallback: preserves /trip/:slug deep links on hard refresh
+    (function () {
+      var l = window.location;
+      var path = l.pathname;
+      var tripMatch = path.match(/\/trip\/([^\/?#]+)/i);
+      if (tripMatch) {
+        var slug = tripMatch[1];
+        var base = path.slice(0, path.indexOf("/trip/")) || "/";
+        if (!base.endsWith("/")) base += "/";
+        var hashSuffix = l.hash ? l.hash.replace(/^#/, "") : "";
+        var targetHash = "#/trip/" + encodeURIComponent(slug) + (hashSuffix ? "/" + hashSuffix : "");
+        l.replace(l.origin + base + targetHash);
+      } else {
+        l.replace(l.origin + "/");
+      }
+    })();
+  </script>
+</head>
+<body>Redirecting to trip...</body>
+</html>

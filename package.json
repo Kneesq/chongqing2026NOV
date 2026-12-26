@@ -1,0 +1,19 @@
+{
+  "name": "chongqing-travel-template",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-trip interactive family travel guide & expense splitter powered by Vite and Supabase",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

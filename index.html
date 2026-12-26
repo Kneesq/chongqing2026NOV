@@ -13,7 +13,6 @@
     href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=minimal20261214" />
 </head>
 <body data-font-scale="large">
   <!-- 顶部栏 -->
@@ -26,6 +25,10 @@
       </a>
 
       <div class="header-controls">
+        <button type="button" class="member-pill-btn" id="currentMemberBtn" title="切换当前团员身分">
+          <i data-lucide="user" class="icon-sm" aria-hidden="true"></i>
+          <span class="member-pill-name">选择身分</span>
+        </button>
         <div class="font-control" role="group" aria-label="字号大小切换">
           <span class="font-control-label" data-i18n="fontLabel">字号</span>
           <button type="button" class="font-btn is-active" data-scale="large" id="fontLargeBtn" aria-pressed="true" data-i18n="fontLarge">大</button>
@@ -64,6 +67,26 @@
 
   <main class="container main-content">
     <h1 class="sr-only">重庆临时之旅：资讯、行程、行李清单与旅行账本</h1>
+
+    <!-- 多行程路由与数据同步状态条 -->
+    <div class="trip-status-strip" id="tripStatusStrip">
+      <div class="trip-status-left">
+        <i data-lucide="globe" class="icon-sm" aria-hidden="true"></i>
+        <span class="trip-slug-code" id="tripSlugBadge">/trip/chongqing-2026-nov</span>
+        <span id="tripDataModeText">本地预设展示模式</span>
+      </div>
+      <span id="tripDateSpan" class="tabular-nums">2026-11-29 – 2026-12-06</span>
+    </div>
+
+    <!-- 未找到对应行程 Slug 时的友好提示 -->
+    <div class="trip-not-found-card" id="tripNotFoundCard" hidden>
+      <h2 id="tripNotFoundTitle">未找到该行程</h2>
+      <p id="tripNotFoundDesc">无法读取对应的行程代码，请检查链接或返回默认示例行程。</p>
+      <button type="button" class="amap-btn amap-btn-primary" id="openDefaultTripBtn">
+        <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+        <span data-i18n="openDefaultTripBtn">前往重庆示例行程 (/trip/chongqing-2026-nov)</span>
+      </button>
+    </div>
 
     <!-- ====================================================================
          第一格：资讯（天气预报 + 往返航班 + 重庆住宿 + 折叠参考）
@@ -430,13 +453,30 @@
          ==================================================================== -->
     <div id="panel-itinerary" class="tab-panel" role="tabpanel" aria-label="行程" hidden>
       <section id="itinerary" class="section-block" aria-labelledby="itinerary-heading">
-        <div class="section-header">
-          <div class="section-kicker">DAILY ITINERARY</div>
-          <h2 id="itinerary-heading" class="section-title">
-            <i data-lucide="calendar-days" aria-hidden="true"></i>
-            <span data-i18n="itinHeading">每日行程安排</span>
-          </h2>
-          <p class="section-desc" data-i18n-html="itinDesc">点击下方<strong>日期标签</strong>查看当天行程；某天结束后点右上角<strong>完成勾选图标</strong>隐藏，下次打开或刷新就会直接显示下一天。</p>
+        <div class="section-header section-header-row">
+          <div>
+            <div class="section-kicker">DAILY ITINERARY</div>
+            <h2 id="itinerary-heading" class="section-title">
+              <i data-lucide="calendar-days" aria-hidden="true"></i>
+              <span data-i18n="itinHeading">每日行程安排</span>
+            </h2>
+            <p class="section-desc" data-i18n-html="itinDesc">点击下方<strong>日期标签</strong>查看当天行程；某天结束后点右上角<strong>完成勾选图标</strong>隐藏，下次打开或刷新就会直接显示下一天。</p>
+          </div>
+          <div class="itinerary-header-actions">
+            <button type="button" class="copy-soft-btn edit-mode-toggle-btn" id="toggleEditModeBtn">
+              <i data-lucide="lock" class="icon-sm" aria-hidden="true"></i>
+              <span data-i18n="editModeBtn">编辑模式</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PIN 编辑模式开启状态横幅 -->
+        <div id="editModeBanner" class="edit-mode-banner" hidden>
+          <span class="edit-mode-banner-left">
+            <i data-lucide="unlock" class="icon-sm" aria-hidden="true"></i>
+            <span data-i18n="editModeActiveDesc">编辑模式已开启 — 可直接新增、修改、排序或删除行程项目并实时同步</span>
+          </span>
+          <button type="button" class="btn-ghost-sm" id="exitEditModeBtn" data-i18n="exitEditModeBtn">退出编辑</button>
         </div>
 
         <!-- 已隐藏天数恢复栏 -->
@@ -544,6 +584,9 @@
           <i data-lucide="cloud" class="icon-sm" aria-hidden="true"></i>
           <span id="cloudSyncText">正在连接云端共享账本...</span>
         </div>
+
+        <!-- 个人花销、全团总花费与「谁该付给谁」结清卡片 -->
+        <div class="settlement-card" id="settlementCard" aria-live="polite"></div>
 
         <!-- 旅游公费账户卡片（浅色通透纯白卡片 + #0F766E 强调） -->
         <div class="pool-card" id="poolCard">
@@ -753,12 +796,33 @@
             <select id="expenseCurrencySelect" class="form-control">
               <option value="CNY" data-i18n="optCny">¥ 人民币 (CNY)</option>
               <option value="MYR" data-i18n="optMyr">RM 马币 (MYR)</option>
+              <option value="TWD">NT$ 台币 (TWD)</option>
+              <option value="JPY">¥ 日元 (JPY)</option>
+              <option value="USD">$ 美元 (USD)</option>
             </select>
           </div>
           <div>
             <label for="expenseAmountInput" class="form-label" id="expenseAmountLabel">总金额</label>
             <input type="number" id="expenseAmountInput" class="form-control tabular-nums" placeholder="0.00" step="0.01" min="0" required />
           </div>
+        </div>
+
+        <!-- 付款人 paid_by -->
+        <div class="form-row">
+          <label for="expensePaidBySelect" class="form-label" data-i18n="modalPaidByLabel">付款人（谁先垫付）</label>
+          <select id="expensePaidBySelect" class="form-control"></select>
+        </div>
+
+        <!-- 分摊对象 split_among -->
+        <div class="form-row">
+          <div class="split-members-head">
+            <label class="form-label" data-i18n="modalSplitAmongLabel">分摊对象（谁参与分摊）</label>
+            <div class="split-quick-actions">
+              <button type="button" class="btn-ghost-sm" id="splitSelectAllBtn" data-i18n="splitSelectAll">全选</button>
+              <button type="button" class="btn-ghost-sm" id="splitOnlyMeBtn" data-i18n="splitOnlyMe">仅自己</button>
+            </div>
+          </div>
+          <div class="split-member-grid" id="expenseSplitAmongGrid"></div>
         </div>
 
         <!-- 人数与实时人均/总金额预览 -->
@@ -828,6 +892,113 @@
     </div>
   </div>
 
+  <!-- 免注册「你是谁？」团员身分选择弹窗 -->
+  <div class="modal-backdrop" id="memberPickerModal" hidden aria-modal="true" role="dialog" aria-labelledby="memberPickerTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="memberPickerTitle" class="modal-title">
+          <i data-lucide="users" class="icon-sm" aria-hidden="true"></i>
+          <span>你是哪一位团员？</span>
+        </h3>
+        <button type="button" class="modal-close-btn" id="closeMemberPickerBtn" aria-label="关闭弹窗">
+          <i data-lucide="x" class="icon-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p id="memberPickerDesc" class="section-desc">请点选你在本次行程中的名字，用于统计个人花销与分账结算（免注册，随时可切换）。</p>
+      <div class="member-pick-list" id="memberPickerList"></div>
+    </div>
+  </div>
+
+  <!-- 4 码 PIN 编辑模式验证弹窗 -->
+  <div class="modal-backdrop" id="pinModal" hidden aria-modal="true" role="dialog" aria-labelledby="pinModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="pinModalTitle" class="modal-title">
+          <i data-lucide="lock" class="icon-sm" aria-hidden="true"></i>
+          <span>开启行程编辑模式（4 码 PIN）</span>
+        </h3>
+        <button type="button" class="modal-close-btn" id="closePinModalBtn" aria-label="关闭弹窗">
+          <i data-lucide="x" class="icon-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p id="pinModalDesc" class="section-desc">请输入本团 4 位数字 PIN 码，验证通过后即可直接编辑行程。</p>
+      <form id="pinVerifyForm" class="expense-form">
+        <div class="form-row">
+          <input
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            id="pinCodeInput"
+            class="form-control pin-input"
+            placeholder="••••"
+            autocomplete="one-time-code"
+            required
+          />
+          <p id="pinDemoHint" class="pin-demo-hint" hidden></p>
+          <p id="pinErrorMsg" class="pin-error-msg" hidden></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancelPinBtn" data-i18n="modalCancelBtn">取消</button>
+          <button type="submit" class="copy-btn modal-save-btn" id="submitPinBtn">
+            <i data-lucide="unlock" class="icon-sm" aria-hidden="true"></i>
+            <span data-i18n="pinUnlockBtn">验证并开启编辑</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 行程项目新增 / 编辑弹窗 -->
+  <div class="modal-backdrop" id="itineraryItemModal" hidden aria-modal="true" role="dialog" aria-labelledby="itinModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="itinModalTitle" class="modal-title">
+          <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
+          <span>新增行程项目</span>
+        </h3>
+        <button type="button" class="modal-close-btn" id="closeItinModalBtn" aria-label="关闭弹窗">
+          <i data-lucide="x" class="icon-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+      <form id="itineraryItemForm" class="expense-form">
+        <div class="form-row">
+          <label for="itinTimeInput" class="form-label" data-i18n="itinFormTime">时段（例如 09:30–12:00）</label>
+          <input type="text" id="itinTimeInput" class="form-control tabular-nums" placeholder="例如：上午 09:30–12:00" maxlength="40" />
+        </div>
+        <div class="form-row">
+          <label for="itinTitleInput" class="form-label" data-i18n="itinFormTitle">行程标题</label>
+          <input type="text" id="itinTitleInput" class="form-control" placeholder="例如：解放碑漫步与晚餐" required maxlength="80" />
+        </div>
+        <div class="form-row">
+          <label for="itinDescInput" class="form-label" data-i18n="itinFormDesc">详细说明</label>
+          <textarea id="itinDescInput" class="form-control textarea-control" rows="3" placeholder="输入景点亮点、交通或集合说明..." maxlength="400"></textarea>
+        </div>
+        <div class="form-row form-row-2col">
+          <div>
+            <label for="itinLocInput" class="form-label" data-i18n="itinFormLoc">地点 / 地图搜索词</label>
+            <input type="text" id="itinLocInput" class="form-control" placeholder="例如：洪崖洞" maxlength="60" />
+          </div>
+          <div>
+            <label for="itinTagsInput" class="form-label" data-i18n="itinFormTags">标签（逗号分隔）</label>
+            <input type="text" id="itinTagsInput" class="form-control" placeholder="免费免预约, 省力" maxlength="80" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="itinTipInput" class="form-label" data-i18n="itinFormTip">温馨提醒 / 避坑贴士（可选）</label>
+          <input type="text" id="itinTipInput" class="form-control" placeholder="例如：江风偏凉记得穿外套" maxlength="200" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancelItinModalBtn" data-i18n="modalCancelBtn">取消</button>
+          <button type="submit" class="copy-btn modal-save-btn" id="saveItinModalBtn">
+            <i data-lucide="check" class="icon-sm" aria-hidden="true"></i>
+            <span data-i18n="itinFormSave">保存行程</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- 账单照片全屏预览灯箱 -->
   <div class="lightbox-backdrop" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="账单照片预览">
     <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="关闭大图">
@@ -845,6 +1016,6 @@
     src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
     crossorigin=""
   ></script>
-  <script src="app.js?v=minimal20261214"></script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
