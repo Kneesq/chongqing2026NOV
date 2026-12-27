@@ -1,40 +1,43 @@
 /* ==========================================================================
-   重庆临时之旅 — Minimalist Practical Light Design System
-   Principles: 极简实用 · 浅色通透 · 一目了然
-   Layout: max-w-3xl (48rem), space-y-8 (2rem), card p-6 (1.5rem)
-   Palette: #FAFAFA canvas, #FFFFFF card, border-zinc-200/80,
-            text-zinc-900 (#18181B), text-zinc-500 (#71717A),
-            sole accent #0F766E (Deep Teal)
-   Typography: Inter + Noto Sans SC, leading-relaxed (1.625), tabular-nums
-   Components: shadcn/ui Tabs, Accordion, Badge + Lucide 1.5px icons
+   重庆临时之旅 — Proposal D: 东京蓝染手账 (Japanese Indigo & Snow Paper)
+   Grounded in impeccable-design (pbakaus/impeccable + Leonxlnx/taste-skill)
+   Palette: Snow White #FAFBFC canvas, Pure White #FFFFFF cards, #E5E7EB hairlines,
+            Deep Charcoal #1C2127 ink, Japanese Indigo #23476A sole primary accent,
+            tiny Vermilion Hanko dot #C93B2B strictly on active tab indicator.
    ========================================================================== */
 
 :root {
-  --bg-page: #fafafa;
+  --bg-page: #fafbfc;
   --bg-card: #ffffff;
-  --bg-subtle: #f4f4f5;
-  --bg-muted: #fafafa;
-  --border: rgba(228, 228, 231, 0.8);
-  --border-strong: #d4d4d8;
-  --text-primary: #18181b;
-  --text-secondary: #52525b;
-  --text-muted: #71717a;
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --accent-soft: rgba(15, 118, 110, 0.08);
-  --accent-border: rgba(15, 118, 110, 0.22);
+  --bg-subtle: #f3f5f8;
+  --bg-muted: #f7f9fb;
+  --border: #e5e7eb;
+  --border-strong: #cbd5e1;
+  --text-primary: #1c2127;
+  --text-secondary: #4e5966;
+  --text-muted: #7c8794;
+  --accent: #23476a;
+  --accent-hover: #1a3652;
+  --accent-soft: #edf2f7;
+  --accent-border: #cbd8e6;
+  --hanko: #c93b2b;
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 14px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
 
-  --space-card: 24px;        /* p-6 */
-  --space-section: 32px;     /* space-y-8 */
-  --max-width: 768px;        /* max-w-3xl = 768px */
+  --space-card: 24px;
+  --space-section: 32px;
+  --max-width: 768px;
 
   --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 /* Root Font Size Scaling (大 / 中 / 小) */
@@ -3378,7 +3381,7 @@ details[open] > summary .accordion-chevron-svg,
 }
 
 .member-pill-btn:hover {
-  background: rgba(15, 118, 110, 0.14);
+  background: rgba(35, 71, 106, 0.14);
 }
 
 .member-pill-name {
@@ -3826,3 +3829,525 @@ details[open] > summary .accordion-chevron-svg,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==========================================================================
+   Proposal D — 东京蓝染手账 (Japanese Indigo & Snow Paper) Refinement Layer
+   ========================================================================== */
+
+/* 1. Quiet 3-part Centered Header (Left Member Pill · Center Title · Right Gear) */
+.site-header {
+  background: rgba(250, 251, 252, 0.94);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+.member-pill-btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  max-width: 100%;
+}
+
+.member-pill-btn:hover {
+  background: #e2ebf4;
+  border-color: var(--accent-border);
+}
+
+.member-dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.brand {
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.0625rem;
+  text-align: center;
+}
+
+.brand-text {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.header-icon-btn {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.header-icon-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.header-icon-btn .lucide-icon {
+  width: 1.1875rem;
+  height: 1.1875rem;
+}
+
+/* 2. Active Tab Indicator with Single Tiny Japanese Vermilion Hanko Dot (#C93B2B) */
+.desktop-top-tabs {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+}
+
+.desktop-tab-btn {
+  border-radius: 999px;
+  padding: 0.4375rem 1rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.desktop-tab-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.desktop-tab-btn.is-active {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tab-icon-wrap,
+.mobile-nav-item .m-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.desktop-tab-btn.is-active .tab-icon-wrap::after,
+.mobile-nav-item.is-active .m-icon::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hanko);
+  box-shadow: 0 0 0 1.5px var(--bg-card);
+}
+
+.mobile-bottom-nav {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+}
+
+.mobile-nav-item {
+  color: var(--text-muted);
+}
+
+.mobile-nav-item.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 3. Travel Hero Cover Card (Mockup D Style 1 Opening Viewport) */
+.hero-cover-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  box-shadow: 0 1px 2px rgba(28, 33, 39, 0.03);
+}
+
+.hero-photo-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.hero-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+.hero-cover-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0 0.25rem 0.25rem;
+}
+
+.hero-cover-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hero-cover-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.hero-cover-sub {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.hero-cover-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-cta-btn {
+  border-radius: 999px;
+  padding: 0.5625rem 1.125rem;
+}
+
+.hero-cover-actions .copy-soft-btn {
+  border-radius: 999px;
+  padding: 0.5625rem 1rem;
+}
+
+/* 4. Perforated Boarding-Pass Flight Cards (Mockup D Print Ticket Craft) */
+.flight-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(28, 33, 39, 0.03);
+  overflow: visible;
+}
+
+.flight-card::before,
+.flight-card::after {
+  content: "";
+  position: absolute;
+  bottom: 3.35rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  z-index: 2;
+}
+
+.flight-card::before {
+  left: -9px;
+  border-left-color: transparent;
+  border-top-color: transparent;
+  transform: rotate(-45deg);
+}
+
+.flight-card::after {
+  right: -9px;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  transform: rotate(-45deg);
+}
+
+.boarding-barcode-strip {
+  margin-top: 0.375rem;
+  padding-top: 0.875rem;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.boarding-barcode-bars {
+  width: 100%;
+  max-width: 15.5rem;
+  height: 1.5rem;
+  opacity: 0.86;
+  background: repeating-linear-gradient(
+    90deg,
+    #1c2127 0px,
+    #1c2127 2px,
+    transparent 2px,
+    transparent 4px,
+    #1c2127 4px,
+    #1c2127 5px,
+    transparent 5px,
+    transparent 8px,
+    #1c2127 8px,
+    #1c2127 11px,
+    transparent 11px,
+    transparent 13px,
+    #1c2127 13px,
+    #1c2127 14px,
+    transparent 14px,
+    transparent 18px,
+    #1c2127 18px,
+    #1c2127 20px,
+    transparent 20px,
+    transparent 22px
+  );
+}
+
+.boarding-barcode-code {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+/* 5. Clean Indigo Pill Primary Buttons & Uncluttered Rhythm */
+.amap-btn-primary,
+.ledger-add-btn,
+.packing-add-btn,
+.modal-save-btn {
+  border-radius: 999px;
+}
+
+.section-block {
+  gap: 1rem;
+}
+
+.section-header {
+  padding-top: 0.375rem;
+}
+
+.section-title {
+  letter-spacing: -0.02em;
+}
+
+/* Remove heavy nested-card look on flight legs & transfer boxes */
+.flight-leg {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0.75rem 0;
+}
+
+.flight-leg:last-of-type {
+  border-bottom: none;
+}
+
+.leg-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  padding: 0.375rem 0;
+}
+
+.leg-point-end {
+  text-align: right;
+}
+
+.leg-time {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.leg-code {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.leg-airport {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.transfer-banner {
+  background: var(--bg-subtle);
+  border: none;
+  border-radius: var(--radius-md);
+}
+
+/* Indigo Vertical Timeline Accent (Mockup D Day 1 Rail) */
+.timeline {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.3125rem;
+  top: 0.875rem;
+  bottom: 0.875rem;
+  width: 2px;
+  background: var(--accent-border);
+  border-radius: 2px;
+}
+
+.timeline-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+}
+
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  left: -1.25rem;
+  top: 1.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg-card);
+}
+
+/* 6. Clean Settings Modal Rows */
+.settings-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0.25rem;
+}
+
+.settings-row.is-column {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.625rem;
+}
+
+.settings-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.settings-row-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.settings-row-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.trip-status-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem 0.875rem;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.trip-status-right {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.trip-meta-sep {
+  opacity: 0.5;
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    padding-top: 1rem;
+  }
+
+  .hero-cover-card {
+    padding: 0.875rem;
+  }
+
+  .hero-cover-title {
+    font-size: 1.3125rem;
+  }
+
+  .hero-cover-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cover-actions {
+    width: 100%;
+  }
+
+  .hero-cover-actions .hero-cta-btn {
+    flex: 1;
+  }
+}
+

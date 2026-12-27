@@ -29,7 +29,7 @@ export function getMemberDisplayName(member, isEn) {
   return isEn ? member.display_name_en || member.name : member.name;
 }
 
-export function renderMemberHeaderPill({ members, currentMemberId, isEn, lucideIcon }) {
+export function renderMemberHeaderPill({ members, currentMemberId, isEn }) {
   const btn = document.getElementById("currentMemberBtn");
   if (!btn) return;
   const active = (members || []).find((m) => m.id === currentMemberId);
@@ -38,7 +38,7 @@ export function renderMemberHeaderPill({ members, currentMemberId, isEn, lucideI
     : isEn
     ? "Who are you?"
     : "选择身分";
-  btn.innerHTML = `${lucideIcon("user", "icon-sm")}<span class="member-pill-name">${label}</span>`;
+  btn.innerHTML = `<span class="member-dot" aria-hidden="true"></span><span class="member-pill-name">${label}</span>`;
   btn.title = isEn ? "Switch trip member identity" : "切换当前团员身分";
 }
 

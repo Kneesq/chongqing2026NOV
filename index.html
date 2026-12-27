@@ -15,50 +15,41 @@
   />
 </head>
 <body data-font-scale="large">
-  <!-- 顶部栏 -->
+  <!-- 极简顶部栏（东京蓝染手账风格：左团员 · 中标题 · 右设置） -->
   <header class="site-header" id="top">
     <div class="container header-inner">
+      <button type="button" class="member-pill-btn" id="currentMemberBtn" title="切换当前团员身分">
+        <span class="member-dot" aria-hidden="true"></span>
+        <span class="member-pill-name">选择身分</span>
+      </button>
+
       <a href="#top" class="brand" aria-label="返回顶部">
-        <span class="brand-badge" id="brandBadge" aria-hidden="true" data-i18n="brandBadge">重庆</span>
         <span class="brand-text" id="brandText" data-i18n="brandText">重庆临时之旅</span>
-        <span class="current-tab-pill tab-info" id="currentTabPill">资讯</span>
+        <span class="brand-sub" id="brandSub" data-i18n="brandSub">Chongqing · 8天7晚</span>
       </a>
 
-      <div class="header-controls">
-        <button type="button" class="member-pill-btn" id="currentMemberBtn" title="切换当前团员身分">
-          <i data-lucide="user" class="icon-sm" aria-hidden="true"></i>
-          <span class="member-pill-name">选择身分</span>
-        </button>
-        <div class="font-control" role="group" aria-label="字号大小切换">
-          <span class="font-control-label" data-i18n="fontLabel">字号</span>
-          <button type="button" class="font-btn is-active" data-scale="large" id="fontLargeBtn" aria-pressed="true" data-i18n="fontLarge">大</button>
-          <button type="button" class="font-btn" data-scale="medium" id="fontMediumBtn" aria-pressed="false" data-i18n="fontMedium">中</button>
-          <button type="button" class="font-btn" data-scale="small" id="fontSmallBtn" aria-pressed="false" data-i18n="fontSmall">小</button>
-        </div>
-        <button type="button" class="lang-toggle-btn" id="langToggleBtn" title="切换中文 / English" aria-label="Switch language between Chinese and English">
-          <i data-lucide="languages" class="icon-sm" aria-hidden="true"></i>
-          <span class="lang-opt is-zh">中</span><span class="lang-sep">/</span><span class="lang-opt is-en">EN</span>
-        </button>
-      </div>
+      <button type="button" class="header-icon-btn" id="openSettingsBtn" title="偏好设置（字号 / 中英文 / 同步）" aria-label="偏好设置">
+        <i data-lucide="settings" aria-hidden="true"></i>
+      </button>
     </div>
 
-    <!-- 桌面端主导航 Tabs -->
+    <!-- 桌面端极简主导航 Tabs -->
     <nav class="desktop-top-tabs" aria-label="主栏目切换">
       <div class="container desktop-tabs-inner" role="tablist">
         <button type="button" class="desktop-tab-btn is-active" role="tab" aria-selected="true" data-tab="info">
-          <i data-lucide="cloud-sun" aria-hidden="true"></i>
+          <span class="tab-icon-wrap" aria-hidden="true"><i data-lucide="cloud-sun"></i></span>
           <span data-i18n="tabInfo">资讯</span>
         </button>
         <button type="button" class="desktop-tab-btn" role="tab" aria-selected="false" data-tab="itinerary">
-          <i data-lucide="calendar-days" aria-hidden="true"></i>
+          <span class="tab-icon-wrap" aria-hidden="true"><i data-lucide="calendar-days"></i></span>
           <span data-i18n="tabItinerary">行程</span>
         </button>
         <button type="button" class="desktop-tab-btn" role="tab" aria-selected="false" data-tab="packing">
-          <i data-lucide="luggage" aria-hidden="true"></i>
+          <span class="tab-icon-wrap" aria-hidden="true"><i data-lucide="luggage"></i></span>
           <span data-i18n="tabPacking">行李</span>
         </button>
         <button type="button" class="desktop-tab-btn" role="tab" aria-selected="false" data-tab="ledger">
-          <i data-lucide="wallet" aria-hidden="true"></i>
+          <span class="tab-icon-wrap" aria-hidden="true"><i data-lucide="wallet"></i></span>
           <span data-i18n="tabLedger">账本</span>
         </button>
       </div>
@@ -67,16 +58,6 @@
 
   <main class="container main-content">
     <h1 class="sr-only">重庆临时之旅：资讯、行程、行李清单与旅行账本</h1>
-
-    <!-- 多行程路由与数据同步状态条 -->
-    <div class="trip-status-strip" id="tripStatusStrip">
-      <div class="trip-status-left">
-        <i data-lucide="globe" class="icon-sm" aria-hidden="true"></i>
-        <span class="trip-slug-code" id="tripSlugBadge">/trip/chongqing-2026-nov</span>
-        <span id="tripDataModeText">本地预设展示模式</span>
-      </div>
-      <span id="tripDateSpan" class="tabular-nums">2026-11-29 – 2026-12-06</span>
-    </div>
 
     <!-- 未找到对应行程 Slug 时的友好提示 -->
     <div class="trip-not-found-card" id="tripNotFoundCard" hidden>
@@ -89,30 +70,41 @@
     </div>
 
     <!-- ====================================================================
-         第一格：资讯（天气预报 + 往返航班 + 重庆住宿 + 折叠参考）
+         第一格：资讯（旅程封面 + 登机牌航班 + 重庆住宿 + 沿途天气 + 折叠参考）
          ==================================================================== -->
     <div id="panel-info" class="tab-panel is-active" role="tabpanel" aria-label="资讯">
-      <!-- 1. 旅行天气预报 -->
-      <section id="weather" class="section-block" aria-labelledby="weather-heading">
-        <div class="section-header section-header-row">
-          <div>
-            <div class="section-kicker">ITINERARY WEATHER</div>
-            <h2 id="weather-heading" class="section-title">
-              <i data-lucide="cloud-sun" aria-hidden="true"></i>
-              <span data-i18n="weatherHeading">行程沿途天气预报</span>
-            </h2>
-            <p class="section-desc" data-i18n="weatherDesc">按每日所在地点自动显示（槟城 · 海口 · 重庆 · 龚滩古镇 · 武隆仙女山），每 2 小时（06:00 – 24:00）查看温度曲线与晴雨。</p>
-          </div>
-          <span class="weather-source-badge" id="weatherSourceBadge" data-i18n="weatherLoading">加载预报中...</span>
+      <!-- 0. 旅程风景封面卡 -->
+      <section class="hero-cover-card" id="tripHeroCard" aria-label="旅程封面">
+        <div class="hero-photo-frame">
+          <img
+            src="./chongqing-hero.jpg"
+            alt="重庆两江清晨薄雾与跨江大桥实景"
+            class="hero-photo-img"
+            width="1280"
+            height="720"
+          />
         </div>
-
-        <div class="weather-list" id="weatherGrid" aria-live="polite"></div>
+        <div class="hero-cover-body">
+          <div class="hero-cover-meta">
+            <h2 class="hero-cover-title" id="heroTripTitle" data-i18n="heroTripTitle">重庆临时之旅</h2>
+            <p class="hero-cover-sub tabular-nums" id="heroTripSub" data-i18n="heroTripSub">11月29日 – 12月6日 · 8 天 7 晚 · 6 人同行</p>
+          </div>
+          <div class="hero-cover-actions">
+            <button type="button" class="amap-btn amap-btn-primary hero-cta-btn" data-hero-jump="itinerary">
+              <span data-i18n="heroGoItinerary">查看每日行程</span>
+              <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="copy-soft-btn" data-hero-jump="ledger">
+              <i data-lucide="wallet" class="icon-sm" aria-hidden="true"></i>
+              <span data-i18n="heroGoLedger">共享账本</span>
+            </button>
+          </div>
+        </div>
       </section>
 
-      <!-- 2. 往返航班资讯 -->
+      <!-- 1. 往返航班资讯（登机牌卡片） -->
       <section id="flights" class="section-block" aria-labelledby="flights-heading">
         <div class="section-header">
-          <div class="section-kicker">FLIGHT INFORMATION</div>
           <h2 id="flights-heading" class="section-title">
             <i data-lucide="plane" aria-hidden="true"></i>
             <span data-i18n="flightsHeading">往返航班资讯</span>
@@ -205,6 +197,10 @@
                 <span data-i18n="copyCkgBtn">复制接机航站楼</span>
               </button>
             </div>
+            <div class="boarding-barcode-strip" aria-hidden="true">
+              <div class="boarding-barcode-bars"></div>
+              <span class="boarding-barcode-code tabular-nums">HU478 · HU7271 · PEN-HAK-CKG</span>
+            </div>
           </article>
 
           <!-- 返程航班 -->
@@ -280,14 +276,17 @@
               <i data-lucide="alert-triangle" class="icon-sm" aria-hidden="true"></i>
               <span data-i18n-html="flightReminder">送机提醒：12月6日早上请提前出发，务必前往 <strong>重庆江北国际机场 T3 航站楼</strong> 值机。</span>
             </div>
+            <div class="boarding-barcode-strip" aria-hidden="true">
+              <div class="boarding-barcode-bars"></div>
+              <span class="boarding-barcode-code tabular-nums">HU7172 · HU477 · CKG-HAK-PEN</span>
+            </div>
           </article>
         </div>
       </section>
 
-      <!-- 3. 重庆住宿 -->
+      <!-- 2. 重庆住宿 -->
       <section id="stay" class="section-block" aria-labelledby="stay-heading">
         <div class="section-header">
-          <div class="section-kicker">ACCOMMODATION</div>
           <h2 id="stay-heading" class="section-title">
             <i data-lucide="home" aria-hidden="true"></i>
             <span data-i18n="stayHeading">我们的重庆住宿</span>
@@ -367,7 +366,23 @@
         </article>
       </section>
 
-      <!-- 4. 更多出行参考（shadcn Accordion 折叠收纳） -->
+      <!-- 3. 旅行天气预报 -->
+      <section id="weather" class="section-block" aria-labelledby="weather-heading">
+        <div class="section-header section-header-row">
+          <div>
+            <h2 id="weather-heading" class="section-title">
+              <i data-lucide="cloud-sun" aria-hidden="true"></i>
+              <span data-i18n="weatherHeading">行程沿途天气预报</span>
+            </h2>
+            <p class="section-desc" data-i18n="weatherDesc">按每日所在地点自动显示（槟城 · 海口 · 重庆 · 龚滩古镇 · 武隆仙女山），每 2 小时（06:00 – 24:00）查看温度曲线与晴雨。</p>
+          </div>
+          <span class="weather-source-badge" id="weatherSourceBadge" data-i18n="weatherLoading">加载预报中...</span>
+        </div>
+
+        <div class="weather-list" id="weatherGrid" aria-live="polite"></div>
+      </section>
+
+      <!-- 4. 更多出行参考（折叠收纳） -->
       <section class="section-block extra-ref-section" aria-label="更多出行参考">
         <details class="extra-ref-details">
           <summary class="extra-ref-summary">
@@ -455,7 +470,6 @@
       <section id="itinerary" class="section-block" aria-labelledby="itinerary-heading">
         <div class="section-header section-header-row">
           <div>
-            <div class="section-kicker">DAILY ITINERARY</div>
             <h2 id="itinerary-heading" class="section-title">
               <i data-lucide="calendar-days" aria-hidden="true"></i>
               <span data-i18n="itinHeading">每日行程安排</span>
@@ -509,7 +523,6 @@
     <div id="panel-packing" class="tab-panel" role="tabpanel" aria-label="行李" hidden>
       <section id="packing" class="section-block" aria-labelledby="packing-heading">
         <div class="section-header">
-          <div class="section-kicker">PACKING CHECKLIST</div>
           <h2 id="packing-heading" class="section-title">
             <i data-lucide="luggage" aria-hidden="true"></i>
             <span data-i18n="packHeading">必带行李清单</span>
@@ -560,7 +573,6 @@
       <section id="ledger" class="section-block" aria-labelledby="ledger-heading">
         <div class="section-header section-header-row">
           <div>
-            <div class="section-kicker">SHARED CLOUD LEDGER</div>
             <h2 id="ledger-heading" class="section-title">
               <i data-lucide="wallet" aria-hidden="true"></i>
               <span data-i18n="ledgerHeading">重庆共享记账本</span>
@@ -588,11 +600,10 @@
         <!-- 个人花销、全团总花费与「谁该付给谁」结清卡片 -->
         <div class="settlement-card" id="settlementCard" aria-live="polite"></div>
 
-        <!-- 旅游公费账户卡片（浅色通透纯白卡片 + #0F766E 强调） -->
+        <!-- 旅游公费账户卡片 -->
         <div class="pool-card" id="poolCard">
           <div class="pool-card-head">
             <div>
-              <span class="pool-kicker">SHARED PUBLIC FUND · CNY</span>
               <h3 class="pool-title">
                 <i data-lucide="landmark" aria-hidden="true"></i>
                 <span data-i18n="poolTitle">旅游公费账户（人民币）</span>
@@ -996,6 +1007,63 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 偏好设置弹窗（收纳字号、中英文切换、行程代码与云端同步状态） -->
+  <div class="modal-backdrop" id="settingsModal" hidden aria-modal="true" role="dialog" aria-labelledby="settingsModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="settingsModalTitle" class="modal-title">
+          <i data-lucide="settings" class="icon-sm" aria-hidden="true"></i>
+          <span data-i18n="settingsTitle">偏好设置</span>
+        </h3>
+        <button type="button" class="modal-close-btn" id="closeSettingsModalBtn" aria-label="关闭弹窗">
+          <i data-lucide="x" class="icon-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="settings-list">
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label" data-i18n="settingsFontTitle">文字大小</span>
+            <span class="settings-row-desc" data-i18n="settingsFontDesc">适合长辈或手机阅读时切换</span>
+          </div>
+          <div class="font-control" role="group" aria-label="字号大小切换">
+            <button type="button" class="font-btn is-active" data-scale="large" id="fontLargeBtn" aria-pressed="true" data-i18n="fontLarge">大</button>
+            <button type="button" class="font-btn" data-scale="medium" id="fontMediumBtn" aria-pressed="false" data-i18n="fontMedium">中</button>
+            <button type="button" class="font-btn" data-scale="small" id="fontSmallBtn" aria-pressed="false" data-i18n="fontSmall">小</button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label" data-i18n="settingsLangTitle">界面语言</span>
+            <span class="settings-row-desc" data-i18n="settingsLangDesc">中文 / English 实时切换</span>
+          </div>
+          <button type="button" class="lang-toggle-btn" id="langToggleBtn" title="切换中文 / English" aria-label="Switch language between Chinese and English">
+            <i data-lucide="languages" class="icon-sm" aria-hidden="true"></i>
+            <span class="lang-opt is-zh">中</span><span class="lang-sep">/</span><span class="lang-opt is-en">EN</span>
+          </button>
+        </div>
+
+        <div class="settings-row is-column">
+          <div class="settings-row-info">
+            <span class="settings-row-label" data-i18n="settingsSyncTitle">行程与云端状态</span>
+          </div>
+          <div class="trip-status-meta" id="tripStatusStrip">
+            <div class="trip-status-left">
+              <i data-lucide="globe" class="icon-sm" aria-hidden="true"></i>
+              <span class="trip-slug-code" id="tripSlugBadge">/trip/chongqing-2026-nov</span>
+            </div>
+            <div class="trip-status-right">
+              <span id="tripDataModeText">本地预设展示模式</span>
+              <span class="trip-meta-sep">·</span>
+              <span id="tripDateSpan" class="tabular-nums">2026-11-29 – 2026-12-06</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 

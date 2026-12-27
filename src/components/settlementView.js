@@ -87,7 +87,6 @@ export function renderSettlementPanel({
   container.innerHTML = `
     <div class="settlement-head">
       <div>
-        <span class="pool-kicker">${isEn ? "PERSONAL & SPLIT-BILL SETTLEMENT" : "个人花销与分账结算"}</span>
         <h3 class="pool-title">
           ${lucideIcon("users")}
           <span>${isEn ? `My Spending & Who Owes Whom` : `我的个人花费与「谁该付给谁」`}</span>

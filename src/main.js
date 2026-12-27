@@ -163,7 +163,8 @@ const LUCIDE_ICONS = {
   "lock": `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
   "unlock": `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>`,
   "trash-2": `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
-  "globe": `<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>`
+  "globe": `<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>`,
+  "settings": `<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>`
 };
 
 function lucideIcon(name, extraClass = "") {
@@ -355,7 +356,18 @@ const I18N_UI = {
     itinFormLoc: "地点 / 地图搜索词",
     itinFormTags: "标签（逗号分隔）",
     itinFormTip: "温馨提醒 / 避坑贴士（可选）",
-    itinFormSave: "保存行程"
+    itinFormSave: "保存行程",
+    brandSub: "Chongqing · 8天7晚",
+    heroTripTitle: "重庆临时之旅",
+    heroTripSub: "11月29日 – 12月6日 · 8 天 7 晚 · 6 人同行",
+    heroGoItinerary: "查看每日行程",
+    heroGoLedger: "共享账本",
+    settingsTitle: "偏好设置",
+    settingsFontTitle: "文字大小",
+    settingsFontDesc: "适合长辈或手机阅读时切换",
+    settingsLangTitle: "界面语言",
+    settingsLangDesc: "中文 / English 实时切换",
+    settingsSyncTitle: "行程与云端状态"
   },
   en: {
     pageTitle: "Chongqing Trip · Info · Itinerary · Packing · Ledger",
@@ -518,7 +530,18 @@ const I18N_UI = {
     itinFormLoc: "Location / Map Query",
     itinFormTags: "Tags (comma-separated)",
     itinFormTip: "Tip / Note (optional)",
-    itinFormSave: "Save Item"
+    itinFormSave: "Save Item",
+    brandSub: "重庆 · 8 Days",
+    heroTripTitle: "Chongqing Trip",
+    heroTripSub: "Nov 29 – Dec 6 · 8 Days · 6 Travelers",
+    heroGoItinerary: "View Daily Plan",
+    heroGoLedger: "Trip Ledger",
+    settingsTitle: "Preferences",
+    settingsFontTitle: "Text Size",
+    settingsFontDesc: "Adjust readability for mobile or elders",
+    settingsLangTitle: "Language",
+    settingsLangDesc: "Switch between Chinese & English",
+    settingsSyncTitle: "Trip & Cloud Sync"
   }
 };
 
@@ -1956,7 +1979,7 @@ function renderDayRouteMap(dayData) {
     const seg = (segments && segments[i]) || { mode: "car" };
     const mode = seg.mode || "car";
     const isTransit = mode === "metro" || mode === "cable" || mode === "ferry";
-    const segColor = isTransit ? "#18181b" : "#0f766e";
+    const segColor = isTransit ? "#18181b" : "#23476a";
 
     const outlineLine = L.polyline([p1, p2], {
       color: "#ffffff",
@@ -1992,7 +2015,7 @@ function renderDayRouteMap(dayData) {
     const pos = gcjPoints[idx];
     visiblePoints.push(pos);
     const isFirstVisible = visiblePoints.length === 1;
-    const pinColor = isFirstVisible ? "#0f766e" : "#18181b";
+    const pinColor = isFirstVisible ? "#23476a" : "#18181b";
 
     const stopIcon = L.divIcon({
       className: "map-teardrop-wrap",
@@ -2416,7 +2439,7 @@ function renderDayPanel() {
       ? visibleStops
           .map(({ stop, idx }, visPos) => {
             const isCurrentTop = visPos === 0;
-            const badgeBg = isCurrentTop ? "#0f766e" : "#18181b";
+            const badgeBg = isCurrentTop ? "#23476a" : "#18181b";
             return `
               <div class="map-legend-row" data-swipe-idx="${idx}">
                 <div class="map-legend-card ${isCurrentTop ? "is-next-stop" : ""}">
@@ -3204,14 +3227,14 @@ function buildTempCurveSvg(slots) {
     .map(
       (p) => `
       <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" fill="#18181b" font-size="13" font-weight="600" font-family="Inter, Noto Sans SC, sans-serif">${p.temp}°</text>
-      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="#ffffff" stroke="#23476a" stroke-width="1.8" />
     `
     )
     .join("");
 
   return `
     <svg class="weather-curve-svg" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="${d}" fill="none" stroke="#0f766e" stroke-width="1.75" stroke-linecap="round" />
+      <path d="${d}" fill="none" stroke="#23476a" stroke-width="1.75" stroke-linecap="round" />
       ${dotsAndLabels}
     </svg>
   `;
@@ -4893,11 +4916,30 @@ function initLedger() {
    多行程路由状态条、免注册团员身分选择器与 4 码 PIN 编辑模式控制
    ========================================================================== */
 function syncTripHeaderUI() {
-  const brandText = document.getElementById("brandText");
-  if (brandText && activeTrip) {
-    brandText.textContent = isEn()
+  const tripTitle = activeTrip
+    ? isEn()
       ? activeTrip.title_en || activeTrip.title
-      : activeTrip.title || I18N_UI.zh.brandText;
+      : activeTrip.title || I18N_UI.zh.brandText
+    : I18N_UI.zh.brandText;
+
+  const brandText = document.getElementById("brandText");
+  if (brandText) {
+    brandText.textContent = tripTitle;
+  }
+
+  const heroTitle = document.getElementById("heroTripTitle");
+  if (heroTitle) {
+    heroTitle.textContent = tripTitle;
+  }
+
+  const heroSub = document.getElementById("heroTripSub");
+  if (heroSub && activeTrip) {
+    const people = getActivePeopleCount();
+    if (activeTrip.subtitle || activeTrip.subtitle_en) {
+      heroSub.textContent = isEn()
+        ? activeTrip.subtitle_en || `Nov 29 – Dec 6 · 8 Days · ${people} Travelers`
+        : activeTrip.subtitle || `11月29日 – 12月6日 · 8 天 7 晚 · ${people} 人同行`;
+    }
   }
 
   const slugBadge = document.getElementById("tripSlugBadge");
@@ -5055,6 +5097,34 @@ function initMultiTripControls() {
   if (memberBtn) {
     memberBtn.addEventListener("click", () => openCurrentMemberPicker(Boolean(currentMemberId)));
   }
+
+  // 偏好设置弹窗（收纳字号、中英文与云端同步状态）
+  const openSettingsBtn = document.getElementById("openSettingsBtn");
+  const closeSettingsBtn = document.getElementById("closeSettingsModalBtn");
+  const settingsModal = document.getElementById("settingsModal");
+  if (openSettingsBtn && settingsModal) {
+    openSettingsBtn.addEventListener("click", () => {
+      settingsModal.hidden = false;
+    });
+  }
+  if (closeSettingsBtn && settingsModal) {
+    closeSettingsBtn.addEventListener("click", () => {
+      settingsModal.hidden = true;
+    });
+  }
+  if (settingsModal) {
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) settingsModal.hidden = true;
+    });
+  }
+
+  // 封面卡快捷跳转按钮
+  document.querySelectorAll("[data-hero-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switchMainTab(btn.dataset.heroJump);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
 
   const closeMemberBtn = document.getElementById("closeMemberPickerBtn");
   const memberModal = document.getElementById("memberPickerModal");
