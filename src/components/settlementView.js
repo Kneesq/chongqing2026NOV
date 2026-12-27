@@ -47,14 +47,17 @@ export function renderSettlementPanel({
   const myNetMyr = myStat ? myStat.netBalanceMyr : 0;
 
   let myNetLabel = isEn ? "Settled (RM 0.00)" : "已结清（RM 0.00）";
+  let myNetClass = "is-settled";
   if (myNetMyr > 0.01) {
     myNetLabel = isEn
       ? `Owed to you +${fmt("MYR", myNetMyr)}`
       : `应收回 +${fmt("MYR", myNetMyr)}`;
+    myNetClass = "is-credit";
   } else if (myNetMyr < -0.01) {
     myNetLabel = isEn
       ? `You owe ${fmt("MYR", Math.abs(myNetMyr))}`
       : `待支付 ${fmt("MYR", Math.abs(myNetMyr))}`;
+    myNetClass = "is-debt";
   }
 
   const transfersHtml = result.transfers.length
@@ -62,11 +65,13 @@ export function renderSettlementPanel({
         .map((t) => {
           const fromDisp = isEn ? t.fromNameEn : t.fromName;
           const toDisp = isEn ? t.toNameEn : t.toName;
-          const involvesMe = activeMember && (t.fromId === activeMember.id || t.toId === activeMember.id);
+          const isMyDebt = activeMember && t.fromId === activeMember.id;
+          const isMyCredit = activeMember && t.toId === activeMember.id;
+          const rowClass = isMyDebt ? "is-my-debt" : isMyCredit ? "is-my-credit" : "";
           return `
-            <div class="settlement-transfer-row ${involvesMe ? "is-mine" : ""}">
+            <div class="settlement-transfer-row ${rowClass}">
               <div class="settlement-parties">
-                <span class="settlement-person">${fromDisp}</span>
+                <span class="settlement-person ${isMyDebt ? "is-debtor" : ""}">${fromDisp}</span>
                 <span class="settlement-arrow">${lucideIcon("arrow-right", "icon-sm")}</span>
                 <span class="settlement-person is-creditor">${toDisp}</span>
               </div>
@@ -78,7 +83,7 @@ export function renderSettlementPanel({
           `;
         })
         .join("")
-    : `<p class="ledger-empty">${
+    : `<p class="ledger-empty is-settled-msg">${
         isEn
           ? "All personal out-of-pocket expenses are settled."
           : "目前所有个人代垫款项均已结清，无需互相转账。"
@@ -99,7 +104,7 @@ export function renderSettlementPanel({
     </div>
 
     <div class="settlement-kpi-grid">
-      <div class="settlement-kpi-box is-accent">
+      <div class="settlement-kpi-box is-money-accent">
         <span class="ledger-total-label">${isEn ? `My Personal Share (${activeName})` : `我的个人花费（${activeName}）`}</span>
         <strong class="ledger-total-amount tabular-nums" id="myPersonalShareVal">${fmt("MYR", myShareMyr)}</strong>
         <span class="ledger-total-sub tabular-nums">≈ ${fmt("CNY", myShareCny)} · ${isEn ? "Out-of-pocket paid" : "个人已代垫"} ${fmt("MYR", myPaidMyr)}</span>
@@ -107,7 +112,7 @@ export function renderSettlementPanel({
       <div class="settlement-kpi-box">
         <span class="ledger-total-label">${isEn ? "Group Combined Total" : "全团总花费（约合）"}</span>
         <strong class="ledger-total-amount tabular-nums" id="groupCombinedTotalVal">${fmt("MYR", result.groupCombinedMyr)}</strong>
-        <span class="ledger-total-sub tabular-nums">≈ ${fmt("CNY", result.groupCombinedCny)} · ${myNetLabel}</span>
+        <span class="ledger-total-sub tabular-nums">≈ ${fmt("CNY", result.groupCombinedCny)} · <strong class="settlement-net-pill ${myNetClass}">${myNetLabel}</strong></span>
       </div>
     </div>
 

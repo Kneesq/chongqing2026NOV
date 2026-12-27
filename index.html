@@ -91,10 +91,20 @@
           </div>
           <div class="hero-cover-actions">
             <button type="button" class="amap-btn amap-btn-primary hero-cta-btn" data-hero-jump="itinerary">
-              <span data-i18n="heroGoItinerary">查看每日行程</span>
+              <i data-lucide="calendar-days" class="icon-sm" aria-hidden="true"></i>
+              <span data-i18n="heroGoItinerary">看每日行程</span>
               <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
             </button>
-            <button type="button" class="copy-soft-btn" data-hero-jump="ledger">
+            <a
+              class="hero-shortcut-btn is-stay-food"
+              href="https://www.amap.com/ssr/search?query_type=TQUERY&query=%E6%B9%96%E5%B9%BF%C2%B7%E5%AF%8C%E5%B1%B1%E6%B1%9F%E6%99%AF%E7%BE%8E%E5%AE%BF(%E9%87%8D%E5%BA%86%E8%A7%A3%E6%94%BE%E7%A2%91%E5%BA%97)&city=500000"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i data-lucide="home" class="icon-sm" aria-hidden="true"></i>
+              <span data-i18n="heroGoHomeStay">导航回民宿</span>
+            </a>
+            <button type="button" class="hero-shortcut-btn is-money" data-hero-jump="ledger">
               <i data-lucide="wallet" class="icon-sm" aria-hidden="true"></i>
               <span data-i18n="heroGoLedger">共享账本</span>
             </button>
@@ -468,20 +478,12 @@
          ==================================================================== -->
     <div id="panel-itinerary" class="tab-panel" role="tabpanel" aria-label="行程" hidden>
       <section id="itinerary" class="section-block" aria-labelledby="itinerary-heading">
-        <div class="section-header section-header-row">
-          <div>
-            <h2 id="itinerary-heading" class="section-title">
-              <i data-lucide="calendar-days" aria-hidden="true"></i>
-              <span data-i18n="itinHeading">每日行程安排</span>
-            </h2>
-            <p class="section-desc" data-i18n-html="itinDesc">点击下方<strong>日期标签</strong>查看当天行程；某天结束后点右上角<strong>完成勾选图标</strong>隐藏，下次打开或刷新就会直接显示下一天。</p>
-          </div>
-          <div class="itinerary-header-actions">
-            <button type="button" class="copy-soft-btn edit-mode-toggle-btn" id="toggleEditModeBtn">
-              <i data-lucide="lock" class="icon-sm" aria-hidden="true"></i>
-              <span data-i18n="editModeBtn">编辑模式</span>
-            </button>
-          </div>
+        <div class="section-header">
+          <h2 id="itinerary-heading" class="section-title">
+            <i data-lucide="calendar-days" aria-hidden="true"></i>
+            <span data-i18n="itinHeading">每日行程安排</span>
+          </h2>
+          <p class="section-desc" data-i18n-html="itinDesc">点击下方<strong>日期标签</strong>查看当天行程；某天结束后点右上角<strong>完成勾选图标</strong>隐藏，下次打开或刷新就会直接显示下一天。</p>
         </div>
 
         <!-- PIN 编辑模式开启状态横幅 -->
@@ -512,6 +514,15 @@
           <button type="button" class="pager-btn pager-btn-next" id="nextDayBtn">
             <span data-i18n="nextDayBtn">下一天</span>
             <i data-lucide="chevron-right" class="icon-sm" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- 团长专属低干扰编辑入口（放底部防长辈误点） -->
+        <div class="organizer-edit-footer">
+          <span class="organizer-edit-hint" data-i18n="organizerEditHint">如需修改行程（团长用）：</span>
+          <button type="button" class="copy-soft-btn edit-mode-toggle-btn" id="toggleEditModeBtn">
+            <i data-lucide="lock" class="icon-sm" aria-hidden="true"></i>
+            <span data-i18n="editModeBtn">编辑模式</span>
           </button>
         </div>
       </section>
@@ -591,10 +602,16 @@
           </div>
         </div>
 
-        <div class="cloud-sync-bar" id="cloudSyncBar" aria-live="polite">
-          <span class="cloud-sync-dot" id="cloudSyncDot"></span>
-          <i data-lucide="cloud" class="icon-sm" aria-hidden="true"></i>
-          <span id="cloudSyncText">正在连接云端共享账本...</span>
+        <div class="ledger-quick-bar">
+          <button type="button" class="ledger-quick-add-btn" id="quickAddExpenseBtn">
+            <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
+            <span data-i18n="ledgerQuickAddBtn">记一笔新开销</span>
+          </button>
+          <div class="cloud-sync-bar" id="cloudSyncBar" aria-live="polite">
+            <span class="cloud-sync-dot" id="cloudSyncDot"></span>
+            <i data-lucide="cloud" class="icon-sm" aria-hidden="true"></i>
+            <span id="cloudSyncText">正在连接云端共享账本...</span>
+          </div>
         </div>
 
         <!-- 个人花销、全团总花费与「谁该付给谁」结清卡片 -->

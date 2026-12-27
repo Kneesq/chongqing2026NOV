@@ -360,8 +360,11 @@ const I18N_UI = {
     brandSub: "Chongqing · 8天7晚",
     heroTripTitle: "重庆临时之旅",
     heroTripSub: "11月29日 – 12月6日 · 8 天 7 晚 · 6 人同行",
-    heroGoItinerary: "查看每日行程",
+    heroGoItinerary: "看每日行程",
+    heroGoHomeStay: "导航回民宿",
     heroGoLedger: "共享账本",
+    ledgerQuickAddBtn: "记一笔新开销",
+    organizerEditHint: "如需修改行程（团长用）：",
     settingsTitle: "偏好设置",
     settingsFontTitle: "文字大小",
     settingsFontDesc: "适合长辈或手机阅读时切换",
@@ -534,8 +537,11 @@ const I18N_UI = {
     brandSub: "重庆 · 8 Days",
     heroTripTitle: "Chongqing Trip",
     heroTripSub: "Nov 29 – Dec 6 · 8 Days · 6 Travelers",
-    heroGoItinerary: "View Daily Plan",
+    heroGoItinerary: "Daily Plan",
+    heroGoHomeStay: "Back to Homestay",
     heroGoLedger: "Trip Ledger",
+    ledgerQuickAddBtn: "Add New Expense",
+    organizerEditHint: "Edit itinerary (Organizer):",
     settingsTitle: "Preferences",
     settingsFontTitle: "Text Size",
     settingsFontDesc: "Adjust readability for mobile or elders",
@@ -4888,6 +4894,14 @@ function initLedger() {
           if (saveLabel) saveLabel.textContent = isEn() ? "Save & Sync" : "保存并上传云端";
         }
       }
+    });
+  }
+
+  const quickAddBtn = document.getElementById("quickAddExpenseBtn");
+  if (quickAddBtn) {
+    quickAddBtn.addEventListener("click", () => {
+      const targetSec = Number.isInteger(currentDay) && currentDay >= 0 && currentDay <= 7 ? `day${currentDay}` : "day1";
+      openExpenseModal({ section: targetSec });
     });
   }
 
