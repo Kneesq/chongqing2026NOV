@@ -7,20 +7,22 @@
    ========================================================================== */
 
 :root {
-  --bg-page: #fafbfc;
+  --bg-page: #edf1f5;
   --bg-card: #ffffff;
-  --bg-subtle: #f3f5f8;
-  --bg-muted: #f7f9fb;
-  --border: #e5e7eb;
-  --border-strong: #cbd5e1;
+  --bg-subtle: #f2f5f9;
+  --bg-muted: #f5f7fa;
+  --border: #dce3ec;
+  --border-strong: #c5d0de;
   --text-primary: #1c2127;
-  --text-secondary: #4e5966;
-  --text-muted: #7c8794;
+  --text-secondary: #4a5562;
+  --text-muted: #6f7c8a;
   --accent: #23476a;
   --accent-hover: #1a3652;
-  --accent-soft: #edf2f7;
-  --accent-border: #cbd8e6;
+  --accent-soft: #e8eff7;
+  --accent-border: #c5d6e8;
   --hanko: #c93b2b;
+
+  --card-shadow: 0 2px 8px rgba(28, 33, 39, 0.05), 0 1px 2px rgba(28, 33, 39, 0.03);
 
   --radius-sm: 8px;
   --radius-md: 10px;
@@ -4713,5 +4715,42 @@ details[open] > summary .accordion-chevron-svg,
   padding: 0.375rem 0.875rem;
   font-size: 0.75rem;
 }
+
+/* G. Crisp Card-vs-Canvas Separation (#FFFFFF cards elevated over #EDF1F5 mist canvas) */
+.site-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-cover-card,
+.flight-card,
+.stay-card,
+.weather-row,
+.extra-ref-details,
+.day-tab,
+.day-panel,
+.packing-summary-card,
+.packing-group,
+.settlement-card,
+.pool-card,
+.ledger-summary-card,
+.ledger-group,
+.trip-not-found-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+.day-tab.is-active {
+  background: var(--bg-card);
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(35, 71, 106, 0.12);
+}
+
+.site-footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+}
+
 
 
